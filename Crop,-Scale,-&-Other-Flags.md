@@ -1,3 +1,7 @@
+## Image
+
+If you don't know what the input type is, but want to use some of the flags below, you can specify ```image``` as the type. For example, ```ImagePutWindow({image: a_variable, scale: 2})``` allows you to scale the image without declaring a specific type. 
+
 ## Crop
 
 Create an array with 4 members. This is normally [x, y, w, h] when all values are positive. Any negative values are interpreted as "from the edge". A width of -10 crops 10 pixels from the right of the image. If any of these values are percentages, they should be entered as strings. For example, ["-10%", "-10%", "-10%", "-10%"] would be cropping 10% from every edge. 
