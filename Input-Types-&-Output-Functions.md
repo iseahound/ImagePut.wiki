@@ -42,50 +42,50 @@ Use an object such as `{file:"pic.bmp"}`. This will skip automatic type detectio
 #### ImagePutBase64(image, extension, quality)
 
 extension - Any of the following strings. bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Optionally supports a leading dot or asterisk + dot i.e. ```.gif``` ```*.gif```
-
+\
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding. 
-
+\
 Returns a base64 string. Base64 strings are not guaranteed to be identical on the same input. Use ImageEqual() to compare strings of base64 data. 
 
-### ImagePutBitmap
+#### ImagePutBitmap(image)
 Returns a pointer to a GDI+ bitmap. You are responsible for calling `ImagePut.DisposeImage()` when finished to prevent a GDI+ object leak. Use `ImagePutBuffer` instead. 
 
-### ImagePutBuffer
+#### ImagePutBuffer(image)
 Returns a buffer object. This is a smart pointer. It will automatically dispose of the bitmap when the variable is freed, e.g. `buffer := ""`. It also contains its own GDI+ scope, meaning it is not necessary to place `pToken := Gdip_Startup()` at the top of the script. Access the raw pointer via `buffer.pBitmap`. 
 
-### ImagePutClipboard
+#### ImagePutClipboard(image)
 Returns an empty string. Puts the image onto the clipboard. 
 
-### ImagePutCursor
+#### ImagePutCursor(image)
 Returns `"A_Cursor"`. Puts the image as the cursor. Specify the cursor hotspot ("click point") using x and y coordinates. 
 
-### ImagePutDesktop
+#### ImagePutDesktop(image)
 Returns `"desktop"`. Puts the image on an invisible temporary window behind the desktop icons. This functionality relies on an unsupported and undocumented feature.
 
-### ImagePutFile
+#### ImagePutFile(image)
 Returns a filename. Supported file formats: bmp, gif, jpg, png, tiff. Quality: 0 - 100.
 
-### ImagePutHBitmap
+#### ImagePutHBitmap(image)
 Returns an hBitmap handle. The pixel format of an hBitmap is in pARGB, so any conversion between pre-multiplied ARGB and ARGB will introduce rounding errors. The result is that any image with transparency will look visually identical to the source, but not be pixel perfect causing `ImageEqual` to fail. RGB images without an alpha channel are unaffected. An alpha color can be specified as the replacement color of transparent pixels. 
 
-### ImagePutHex
+#### ImagePutHex(image)
 Puts the image into a file format and returns a hexadecimal encoded string.
 
-### ImagePutHIcon
+#### ImagePutHIcon(image)
 Puts the image into an icon and returns the handle.
 
-### ImagePutRandomAccessStream
+#### ImagePutRandomAccessStream(image)
 Puts the image into a file format and returns a pointer to a RandomAccessStream.
 
-### ImagePutScreenshot
+#### ImagePutScreenshot(image)
 Returns an `[x,y,w,h]` array. Puts the image directly on the screen's device context. Therefore the image will be drawn over by other applications. Takes an `[x,y,w,h]` array. Parameters can be omitted like `[0,0]`. An alpha color can be specified as the replacement color of transparent pixels. 
 
-### ImagePutStream
+#### ImagePutStream(image)
 Puts the image into a file format and returns a pointer to a stream.
 
-### ImagePutWallpaper
+#### ImagePutWallpaper(image)
 Returns `"wallpaper"`. Puts the image as the wallpaper. Whether the image will be streched, filled, tiled, etc. depends on your desktop personalization settings. 
 
-### ImagePutWindow
+#### ImagePutWindow(image)
 Returns a window handle. Displays the image in a window.
 
