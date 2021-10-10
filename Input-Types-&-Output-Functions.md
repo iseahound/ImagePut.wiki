@@ -68,32 +68,44 @@ Returns `"A_Cursor"`. Puts the image as the cursor. Warning! Do not use a large 
     DllCall("SystemParametersInfo", "uint", SPI_SETDESKWALLPAPER := 20, "uint", 0, "ptr", 0, "uint", 2)
 
 #### ImagePutDesktop(image)
+
 Returns `"desktop"`. Puts the image on an invisible temporary window behind the desktop icons. This functionality relies on an unsupported and undocumented feature.
 
-#### ImagePutFile(image)
+#### ImagePutFile(image, filepath, quality)
+
 Returns a filename. Supported file formats: bmp, gif, jpg, png, tiff. Quality: 0 - 100.
 
-#### ImagePutHBitmap(image)
+#### ImagePutHBitmap(image, alpha)
+
 Returns an hBitmap handle. The pixel format of an hBitmap is in pARGB, so any conversion between pre-multiplied ARGB and ARGB will introduce rounding errors. The result is that any image with transparency will look visually identical to the source, but not be pixel perfect causing `ImageEqual` to fail. RGB images without an alpha channel are unaffected. An alpha color can be specified as the replacement color of transparent pixels. 
 
-#### ImagePutHex(image)
+#### ImagePutHex(image, extension, quality)
+
 Puts the image into a file format and returns a hexadecimal encoded string.
 
 #### ImagePutHIcon(image)
+
 Puts the image into an icon and returns the handle.
 
-#### ImagePutRandomAccessStream(image)
+#### ImagePutRandomAccessStream(image, extension, quality)
+
 Puts the image into a file format and returns a pointer to a RandomAccessStream.
 
-#### ImagePutScreenshot(image)
+#### ImagePutScreenshot(image, alpha)
+
 Returns an `[x,y,w,h]` array. Puts the image directly on the screen's device context. Therefore the image will be drawn over by other applications. Takes an `[x,y,w,h]` array. Parameters can be omitted like `[0,0]`. An alpha color can be specified as the replacement color of transparent pixels. 
 
-#### ImagePutStream(image)
+#### ImagePutStream(image, extension, quality)
+
 Puts the image into a file format and returns a pointer to a stream.
 
 #### ImagePutWallpaper(image)
+
 Returns `"wallpaper"`. Puts the image as the wallpaper. Whether the image will be streched, filled, tiled, etc. depends on your desktop personalization settings. 
 
-#### ImagePutWindow(image)
+#### ImagePutWindow(image, title)
+
+title - Sets a string to be displayed on the titlebar. 
+\
 Returns a window handle. Displays the image in a window.
 
