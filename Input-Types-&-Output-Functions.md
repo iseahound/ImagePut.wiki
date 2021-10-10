@@ -39,33 +39,49 @@ Use an object such as `{file:"pic.bmp"}`. This will skip automatic type detectio
 
 ## Output Functions
 
-**ImagePutBase64** - Returns a base64 string. The image can be encoded using a specifed file format. For JPG images, a quality level can be set as well. Supported file formats: bmp, gif, jpg, png, tiff. Quality: 0 - 100. 
+### ImagePutBase64
 
-**ImagePutBitmap** - Returns a pointer to a GDI+ bitmap. You are responsible for calling `ImagePut.DisposeImage()` when finished to prevent a GDI+ object leak. Use `ImagePutBuffer` instead. 
+Returns a base64 string. The image can be encoded using a specifed file format. For JPG images, a quality level can be set as well. Supported file formats: bmp, gif, jpg, png, tiff. Quality: 0 - 100. 
 
-**ImagePutBuffer** - Returns a buffer object. This is a smart pointer. It will automatically dispose of the bitmap when the variable is freed, e.g. `buffer := ""`. It also contains its own GDI+ scope, meaning it is not necessary to place `pToken := Gdip_Startup()` at the top of the script. Access the raw pointer via `buffer.pBitmap`. 
+### ImagePutBitmap
+Returns a pointer to a GDI+ bitmap. You are responsible for calling `ImagePut.DisposeImage()` when finished to prevent a GDI+ object leak. Use `ImagePutBuffer` instead. 
 
-**ImagePutClipboard** - Returns an empty string. Puts the image onto the clipboard. 
+### ImagePutBuffer
+Returns a buffer object. This is a smart pointer. It will automatically dispose of the bitmap when the variable is freed, e.g. `buffer := ""`. It also contains its own GDI+ scope, meaning it is not necessary to place `pToken := Gdip_Startup()` at the top of the script. Access the raw pointer via `buffer.pBitmap`. 
 
-**ImagePutCursor** - Returns `"A_Cursor"`. Puts the image as the cursor. Specify the cursor hotspot ("click point") using x and y coordinates. 
+### ImagePutClipboard
+Returns an empty string. Puts the image onto the clipboard. 
 
-**ImagePutDesktop** - Returns `"desktop"`. Puts the image on an invisible temporary window behind the desktop icons. This functionality relies on an unsupported and undocumented feature.
+### ImagePutCursor
+Returns `"A_Cursor"`. Puts the image as the cursor. Specify the cursor hotspot ("click point") using x and y coordinates. 
 
-**ImagePutFile** - Returns a filename. Supported file formats: bmp, gif, jpg, png, tiff. Quality: 0 - 100.
+### ImagePutDesktop
+Returns `"desktop"`. Puts the image on an invisible temporary window behind the desktop icons. This functionality relies on an unsupported and undocumented feature.
 
-**ImagePutHBitmap** - Returns an hBitmap handle. The pixel format of an hBitmap is in pARGB, so any conversion between pre-multiplied ARGB and ARGB will introduce rounding errors. The result is that any image with transparency will look visually identical to the source, but not be pixel perfect causing `ImageEqual` to fail. RGB images without an alpha channel are unaffected. An alpha color can be specified as the replacement color of transparent pixels. 
+### ImagePutFile
+Returns a filename. Supported file formats: bmp, gif, jpg, png, tiff. Quality: 0 - 100.
 
-**ImagePutHex** - Puts the image into a file format and returns a hexadecimal encoded string.
+### ImagePutHBitmap
+Returns an hBitmap handle. The pixel format of an hBitmap is in pARGB, so any conversion between pre-multiplied ARGB and ARGB will introduce rounding errors. The result is that any image with transparency will look visually identical to the source, but not be pixel perfect causing `ImageEqual` to fail. RGB images without an alpha channel are unaffected. An alpha color can be specified as the replacement color of transparent pixels. 
 
-**ImagePutHIcon** - Puts the image into an icon and returns the handle.
+### ImagePutHex
+Puts the image into a file format and returns a hexadecimal encoded string.
 
-**ImagePutRandomAccessStream** - Puts the image into a file format and returns a pointer to a RandomAccessStream.
+### ImagePutHIcon
+Puts the image into an icon and returns the handle.
 
-**ImagePutScreenshot** - Returns an `[x,y,w,h]` array. Puts the image directly on the screen's device context. Therefore the image will be drawn over by other applications. Takes an `[x,y,w,h]` array. Parameters can be omitted like `[0,0]`. An alpha color can be specified as the replacement color of transparent pixels. 
+### ImagePutRandomAccessStream
+Puts the image into a file format and returns a pointer to a RandomAccessStream.
 
-**ImagePutStream** - Puts the image into a file format and returns a pointer to a stream.
+### ImagePutScreenshot
+Returns an `[x,y,w,h]` array. Puts the image directly on the screen's device context. Therefore the image will be drawn over by other applications. Takes an `[x,y,w,h]` array. Parameters can be omitted like `[0,0]`. An alpha color can be specified as the replacement color of transparent pixels. 
 
-**ImagePutWallpaper** - Returns `"wallpaper"`. Puts the image as the wallpaper. Whether the image will be streched, filled, tiled, etc. depends on your desktop personalization settings. 
+### ImagePutStream
+Puts the image into a file format and returns a pointer to a stream.
 
-**ImagePutWindow** - Returns a window handle. Displays the image in a window.
+### ImagePutWallpaper
+Returns `"wallpaper"`. Puts the image as the wallpaper. Whether the image will be streched, filled, tiled, etc. depends on your desktop personalization settings. 
+
+### ImagePutWindow
+Returns a window handle. Displays the image in a window.
 
