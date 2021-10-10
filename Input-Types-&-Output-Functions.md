@@ -48,6 +48,7 @@ quality - For JPEG images, a value from 0-100 denoting the quality of the encodi
 Returns a base64 string. Base64 strings are not guaranteed to be identical on the same input. Use ImageEqual() to compare strings of base64 data. 
 
 #### ImagePutBitmap(image)
+
 Returns a pointer to a GDI+ bitmap. You are responsible for calling `ImagePut.DisposeImage()` when finished to prevent a GDI+ object leak. Use `ImagePutBuffer` instead. 
 
 #### ImagePutBuffer(image)
@@ -56,8 +57,9 @@ Returns a buffer object. This is a smart pointer. It will automatically dispose 
 #### ImagePutClipboard(image)
 Returns an empty string. Puts the image onto the clipboard. 
 
-#### ImagePutCursor(image)
-Returns `"A_Cursor"`. Puts the image as the cursor. Specify the cursor hotspot ("click point") using x and y coordinates. 
+#### ImagePutCursor(image, xHotspot, yHotspot)
+xHotspot, yHotspot - Specify the cursor "click point" using x and y coordinates. The default value is the center of the image.
+Returns `"A_Cursor"`. Puts the image as the cursor. Warning! Do not use a large image, or you risk being unable to use your computer. If this is the case, log out and log back on. The following code will restore your original cursor: ```DllCall("SystemParametersInfo", "uint", SPI_SETDESKWALLPAPER := 20, "uint", 0, "ptr", 0, "uint", 2)```
 
 #### ImagePutDesktop(image)
 Returns `"desktop"`. Puts the image on an invisible temporary window behind the desktop icons. This functionality relies on an unsupported and undocumented feature.
