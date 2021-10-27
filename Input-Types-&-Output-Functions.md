@@ -49,7 +49,9 @@ quality - For JPEG images, a value from 0-100 denoting the quality of the encodi
 
 Returns a base64 string. Base64 strings are not guaranteed to be identical on the same input. Use ImageEqual() to compare strings of base64 data. 
 
-    str := ImagePutBase64()
+Converts a 1x1 pixel from base64 PNG to GIF. 
+
+    str := ImagePutBase64("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+P//PwAGBAL/VJiKjgAAAABJRU5ErkJggg==", "gif")
 
 #### ImagePutBitmap(image)
 
