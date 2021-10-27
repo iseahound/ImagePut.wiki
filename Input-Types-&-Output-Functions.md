@@ -43,7 +43,7 @@ Use an object such as `{file:"pic.bmp"}`. This will skip automatic type detectio
 
     ImagePutBase64(image, extension, quality)
 
-extension - Any of the following strings. bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Optionally supports a leading dot or asterisk + dot i.e. ```.gif``` ```*.gif```
+extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. 
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding. 
 
