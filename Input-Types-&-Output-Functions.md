@@ -39,7 +39,7 @@ Use an object such as `{file:"pic.bmp"}`. This will skip automatic type detectio
 
 ## Output Functions
 
-ImagePutBase64
+### ImagePutBase64
 
     ImagePutBase64(image, extension, quality)
 
