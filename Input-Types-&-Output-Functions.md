@@ -46,9 +46,7 @@ Scale & crop with unknown image type.
 
 ## Output Functions
 
-### ImagePutBase64
-
-    ImagePutBase64(image, extension, quality)
+### ImagePutBase64(image, extension, quality)
 
 extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. 
 
