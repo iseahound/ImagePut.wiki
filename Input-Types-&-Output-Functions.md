@@ -10,11 +10,11 @@ Scale & crop with unknown image type.
 
 ## Input Types
 
-**base64** - A base64 string, with or without tags i.e. `data:image/png;base64,`
+**base64** - Base64 string with optional tags i.e. `data:image/png;base64,`
 
-**bitmap** - A valid pointer to a GDI+ bitmap. 
+**bitmap** - Pointer to a GDI+ bitmap. 
 
-**buffer** - An object with the `.pBitmap` property. This is a smart pointer to a GDI+ bitmap that is created by `ImagePutBuffer`. 
+**buffer** - Object with the `.pBitmap` property. This is a smart pointer to a GDI+ bitmap that is created by `ImagePutBuffer`. 
 
 **clipboard** - The built-in variable `ClipboardAll` or `ClipboardAll()` in AutoHotkey v1 and v2 respectively. In AutoHotkey v1, [`ClipboardAll` is equal to the empty string when used as a function parameter](https://www.autohotkey.com/docs/misc/Clipboard.htm#limitations). 
 
@@ -22,9 +22,9 @@ Scale & crop with unknown image type.
 
 **desktop** - The case insensitive string `"desktop"`.
 
-**file** - A path to an image file. Supported file formats: bmp, gif, jpg, png, tiff. 
+**file** - A file path to an image. Supported image formats: bmp, gif, jpg, png, tiff. 
 
-**hBitmap** - A valid handle to a GDI bitmap. If using a transparent hBitmap, know that this format will create visually similar but not pixel identical images due to imprecise division when converting from pARGB to ARGB pixel formats. 
+**hBitmap** - Handle to a GDI bitmap. If using a transparent hBitmap, know that this format will create visually similar but not pixel identical images due to imprecise division when converting from pARGB to ARGB pixel formats. 
 
 **hIcon** - Handle to a GDI icon.
 
@@ -36,7 +36,7 @@ Scale & crop with unknown image type.
 
 **sprite** - Must be explicitly declared as: `{sprite:"character.bmp"}`. Can be a file or a url. This will sample the top-left pixel and set all pixels of that color as transparent. 
 
-**url** - A url that begins with `https://` or `ftp://`. To override this behavior, declare your url explicitly like `{url:"www.example.com"}`. 
+**url** - A url that begins with `https://` or `ftp://`.
 
 **wallpaper** - The case insensitive string `"wallpaper"`.
 
