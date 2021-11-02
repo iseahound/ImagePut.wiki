@@ -68,7 +68,7 @@ extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be wri
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding. 
 
-Returns a base64 string. Base64 strings are not guaranteed to be identical on the same input. Use ImageEqual() to compare strings of base64 data. 
+Returns a base64 string.
 
     ; Create a base64 string.
     base64 := ImagePutBase64("cats.jpg")
@@ -177,14 +177,16 @@ extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be wri
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding. 
 
-Encodes the image into a supported file format and returns a pointer to an IRandomAccessStream interface.
+Returns an IRandomAccessStream interface pointer.
 
     ; Create an IRandomAccessStream interface.
     pRandomAccessStream := ImagePutRandomAccessStream("cats.jpg")
 
 ### ImagePutScreenshot(image, alpha)
 
-Returns an `[x,y,w,h]` array. Puts the image directly on the screen’s device context. Therefore the image can be drawn over by other applications. Takes an `[x,y,w,h]` array. Parameters can be omitted like `[0,0]`. An alpha color can be specified as the replacement color of transparent pixels. 
+alpha - An alpha color can be specified as the replacement color for transparent pixels. 
+
+Returns an `[x,y,w,h]` array. Copies the image directly onto the screen’s device context. For temporary usage only, as the image can be drawn over by other applications. 
 
     ; Temporarily show the image on the screen.
     ImagePutScreenshot("cats.jpg")
@@ -195,14 +197,14 @@ extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be wri
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding. 
 
-Encodes the image into a supported file format and returns a pointer to an IStream interface.
+Returns an IStream interface pointer.
 
     ; Create an IStream interface.
     pStream := ImagePutStream("cats.jpg")
 
 ### ImagePutWallpaper(image)
 
-Returns `"wallpaper"`. Puts the image as the wallpaper. Your desktop personalization settings determines if the image will be stretched, filled, tiled, etc.
+Returns `"wallpaper"`. Sets the image as the wallpaper. Your desktop personalization settings determines if the image will be stretched, filled, tiled, etc.
 
     ; Set a temporary wallpaper.
     ImagePutWallpaper("cats.jpg")
@@ -216,6 +218,8 @@ Returns a window handle. Displays the image in a window. Very useful for debuggi
     ; Show the image.
     ImagePutWindow("cats.jpg")
 
-Converts a 1x1 pixel from base64 PNG to GIF. 
+## Other Examples
+
+Convert a 1x1 pixel from base64 PNG to GIF. 
 
     str := ImagePutBase64("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+P//PwAGBAL/VJiKjgAAAABJRU5ErkJggg==", "gif")
