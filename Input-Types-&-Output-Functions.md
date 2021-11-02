@@ -99,7 +99,7 @@ Copy the file to the clipboard.
 
     ImagePutClipboard("cats.jpg")
 
-#### ImagePutCursor(image, xHotspot, yHotspot)
+### ImagePutCursor(image, xHotspot, yHotspot)
 
 xHotspot, yHotspot - Specify the cursor "click point" using x and y coordinates. The default value is the center of the image.
 \
@@ -107,43 +107,43 @@ Returns `"A_Cursor"`. Puts the image as the cursor. Warning! Do not use a large 
 
     DllCall("SystemParametersInfo", "uint", SPI_SETDESKWALLPAPER := 20, "uint", 0, "ptr", 0, "uint", 2)
 
-#### ImagePutDesktop(image)
+### ImagePutDesktop(image)
 
 Returns `"desktop"`. Puts the image on an invisible temporary window behind the desktop icons. This functionality relies on an unsupported and undocumented feature.
 
-#### ImagePutFile(image, filepath, quality)
+### ImagePutFile(image, filepath, quality)
 
 Returns a filename. Supported file formats: bmp, gif, jpg, png, tiff. Quality: 0 - 100.
 
-#### ImagePutHBitmap(image, alpha)
+### ImagePutHBitmap(image, alpha)
 
 Returns an hBitmap handle. The pixel format of an hBitmap is in pARGB, so any conversion between pre-multiplied ARGB and ARGB will introduce rounding errors. The result is that any image with transparency will look visually identical to the source, but not be pixel perfect causing `ImageEqual` to fail. RGB images without an alpha channel are unaffected. An alpha color can be specified as the replacement color of transparent pixels. 
 
-#### ImagePutHex(image, extension, quality)
+### ImagePutHex(image, extension, quality)
 
 Puts the image into a file format and returns a hexadecimal encoded string.
 
-#### ImagePutHIcon(image)
+### ImagePutHIcon(image)
 
 Puts the image into an icon and returns the handle.
 
-#### ImagePutRandomAccessStream(image, extension, quality)
+### ImagePutRandomAccessStream(image, extension, quality)
 
 Puts the image into a file format and returns a pointer to a RandomAccessStream.
 
-#### ImagePutScreenshot(image, alpha)
+### ImagePutScreenshot(image, alpha)
 
 Returns an `[x,y,w,h]` array. Puts the image directly on the screen's device context. Therefore the image will be drawn over by other applications. Takes an `[x,y,w,h]` array. Parameters can be omitted like `[0,0]`. An alpha color can be specified as the replacement color of transparent pixels. 
 
-#### ImagePutStream(image, extension, quality)
+### ImagePutStream(image, extension, quality)
 
 Puts the image into a file format and returns a pointer to a stream.
 
-#### ImagePutWallpaper(image)
+### ImagePutWallpaper(image)
 
 Returns `"wallpaper"`. Puts the image as the wallpaper. Whether the image will be streched, filled, tiled, etc. depends on your desktop personalization settings. 
 
-#### ImagePutWindow(image, title)
+### ImagePutWindow(image, title)
 
 title - Sets a string to be displayed on the titlebar. 
 \
