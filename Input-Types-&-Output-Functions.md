@@ -75,20 +75,22 @@ Returns a base64 string. Base64 strings are not guaranteed to be identical on th
 
 ### ImagePutBitmap(image)
 
-Returns a pointer to a GDI+ bitmap. You are responsible for calling `ImagePut.DisposeImage()` when finished to prevent a GDI+ object leak. Use `ImagePutBuffer` instead. 
+Returns a pointer to a GDI+ bitmap. You are responsible for calling `ImageDestroy()` when finished to prevent a GDI+ object leak. Use `ImagePutBuffer` instead. 
 
-    ; Create a pBitmap. 
-    ; pToken := Gdip_Startup() ; Alternative if #include Gdip_All.ahk
-    ImagePut.gdiplusStartup() ; Initialize GDI+
-    pBitmap := ImagePutBitmap("cats.jpg")
+    ; pToken := Gdip_Startup()            ; Alternative if #include Gdip_All.ahk
+    ImagePut.gdiplusStartup()             ; Initialize GDI+
+    pBitmap := ImagePutBitmap("cats.jpg") ; Create a pBitmap
+    ImagePutWindow(pBitmap)               ; Show the image
+    ImageDestroy(pBitmap)                 ; Dispose the bitmap
 
 ### ImagePutBuffer(image)
 
-Returns a buffer object. This is a smart pointer that will automatically dispose of the bitmap when the variable is freed. It also contains its own GDI+ scope, so any calls to `pToken := Gdip_Startup()` or ImagePut.gdiplusStartup() are unnecessary. Access the raw pointer via `buffer.pBitmap`. 
+Returns a buffer object. This is a smart pointer that will automatically dispose of the bitmap when the variable is freed. It also contains its own GDI+ scope, so any calls to `pToken := Gdip_Startup()` or `ImagePut.gdiplusStartup()` are unnecessary. Access the raw pointer via `buffer.pBitmap`. 
 
     ; Create a buffer object and pass its bitmap another function.
     buffer := ImagePutBuffer("cats.jpg")
-    ImagePutWindow(buffer.pBitmap) ; Show the image. 
+    ImagePutWindow(buffer.pBitmap) ; Show the image
+    buffer := "" ; Unnecessary but shows that the bitmap is automatically disposed. 
 
 ### ImagePutClipboard(image)
 
