@@ -75,7 +75,7 @@ Returns a base64 string. Base64 strings are not guaranteed to be identical on th
 
 ### ImagePutBitmap(image)
 
-Returns a pointer to a GDI+ bitmap. You are responsible for calling `ImageDestroy()` when finished to prevent a GDI+ object leak. Use `ImagePutBuffer` instead. 
+Returns a GDI+ bitmap pointer. You are responsible for calling `ImageDestroy()` when finished to prevent a GDI+ object leak. Use `ImagePutBuffer` instead. 
 
     ; pToken := Gdip_Startup()            ; Alternative if #include Gdip_All.ahk
     ImagePut.gdiplusStartup()             ; Initialize GDI+
@@ -159,14 +159,14 @@ extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be wri
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding. 
 
-Puts the image into a file format and returns a hexadecimal encoded string.
+Returns a hexadecimal string.
 
     ; Create a hexadecimal string.
     hex := ImagePutHex("cats.jpg")
 
 ### ImagePutHIcon(image)
 
-Puts the image into an icon and returns the handle.
+Returns an hIcon handle.
 
     ; Create an hIcon.
     hIcon := ImagePutHIcon("cats.jpg")
