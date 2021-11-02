@@ -124,7 +124,7 @@ filepath - If the directory is omitted, defaults to A_ScriptDir. If the file nam
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding. 
 
-Returns a filename. Supported file formats: bmp, gif, jpg, png, tiff. Quality: 0 - 100.
+Returns the filepath.
 
     ; Create a file.
     ImagePutFile("cats.jpg")
@@ -133,7 +133,10 @@ Returns a filename. Supported file formats: bmp, gif, jpg, png, tiff. Quality: 0
     ImagePutFile("cats.jpg", "pics\")
 
     ; Create a file inside a directory as a GIF.
-    ImagePutFile("cats.jpg", "pics\.gif")
+    ImagePutFile("cats.jpg", "pics\.gif") ; or "pics\gif"
+
+    ; Create a file as a GIF.
+    ImagePutFile("cats.jpg", ".gif") ; or "gif"
 
 ### ImagePutHBitmap(image, alpha)
 
