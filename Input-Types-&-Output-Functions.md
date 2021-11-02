@@ -4,9 +4,21 @@ Skip automatic type detection and speed up your script.
 
     ImagePutWindow({file:"cats.jpg"})
 
+## Unknown Image Types
+
 Scale & crop with unknown image type. 
 
     ImagePutWindow({image:"cats.jpg", scale: 2})
+
+## Supported Image Formats
+
+* bmp,dib,rle
+* jpg,jpeg,jpe,jfif
+* gif
+* tif,tiff,
+* png
+
+Future: ico,exe,dll
 
 ## Input Types
 
