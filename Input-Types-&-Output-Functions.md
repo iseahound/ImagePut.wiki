@@ -6,7 +6,7 @@ Skip automatic type detection to speed up the function call.
 
 ## Unknown Image Types
 
-Scale & crop with unknown image type. 
+Scale & crop with an unknown image type. 
 
     ImagePutWindow({image:"cats.jpg", scale: 2})
 
