@@ -58,17 +58,30 @@ Converts a 1x1 pixel from base64 PNG to GIF.
 
     str := ImagePutBase64("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+P//PwAGBAL/VJiKjgAAAABJRU5ErkJggg==", "gif")
 
-#### ImagePutBitmap(image)
+### ImagePutBitmap(image)
 
 Returns a pointer to a GDI+ bitmap. You are responsible for calling `ImagePut.DisposeImage()` when finished to prevent a GDI+ object leak. Use `ImagePutBuffer` instead. 
 
-#### ImagePutBuffer(image)
+Create a pBitmap. 
+
+    pBitmap := ImagePutBitmap("cats.jpg")
+
+### ImagePutBuffer(image)
 
 Returns a buffer object. This is a smart pointer. It will automatically dispose of the bitmap when the variable is freed, e.g. `buffer := ""`. It also contains its own GDI+ scope, meaning it is not necessary to place `pToken := Gdip_Startup()` at the top of the script. Access the raw pointer via `buffer.pBitmap`. 
 
-#### ImagePutClipboard(image)
+Create a buffer object and pass its bitmap another function. 
 
-Returns an empty string. Puts the image onto the clipboard. 
+    buffer := ImagePutBuffer("cats.jpg")
+    ImagePutWindow(buffer.pBitmap) ; Show the image. 
+
+### ImagePutClipboard(image)
+
+Returns an empty string in v1. Returns the ClipboardAll() object in v2. Puts the image onto the clipboard. 
+
+Copy the file to the clipboard.
+
+    ImagePutClipboard("cats.jpg")
 
 #### ImagePutCursor(image, xHotspot, yHotspot)
 
