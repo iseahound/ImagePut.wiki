@@ -120,7 +120,7 @@ Returns `"desktop"`. Creates an invisible window behind the desktop icons contai
 
 ### ImagePutFile(image, filepath, quality)
 
-filepath - If the directory is omitted, defaults to A_ScriptDir. If the file name is omitted, defaults to the current time. If the extension is omitted, defaults to PNG. You may use an output directory such as `D:\Pictures\` with an ending backslash to place all pictures inside that directory. You may also use an output directory in combination with an extension such as `D:\Pictures\.gif` to convert all pictures to GIF. If the folder does not exist it will be created. If the file name is an extension such as `D:\Pictures\gif` then the filename will default to the time. 
+filepath - If the directory is omitted, defaults to A_ScriptDir. If the file name is omitted, defaults to the current time. If the extension is omitted, defaults to PNG. You may use an output directory such as `D:\Pictures\` with an ending backslash to place all pictures inside that directory. You may also use an output directory in combination with an extension such as `D:\Pictures\.gif` to convert all pictures to GIF. If the folder does not exist it will be created. If the file name is an extension such as `D:\Pictures\gif` then the filename also defaults to the current time. 
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding. 
 
@@ -128,6 +128,12 @@ Returns a filename. Supported file formats: bmp, gif, jpg, png, tiff. Quality: 0
 
     ; Create a file.
     ImagePutFile("cats.jpg")
+
+    ; Create a file inside a directory.
+    ImagePutFile("cats.jpg", "pics\")
+
+    ; Create a file inside a directory as a GIF.
+    ImagePutFile("cats.jpg", "pics\.gif")
 
 ### ImagePutHBitmap(image, alpha)
 
