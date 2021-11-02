@@ -16,11 +16,11 @@ Scale & crop with unknown image type.
 
 **buffer** - An object with the `.pBitmap` property. This is a smart pointer to a GDI+ bitmap that is created by `ImagePutBuffer`. 
 
-**clipboard** - The built-in variable `ClipboardAll` or `ClipboardAll()` for AutoHotkey v1 and v2 respectively. Note that in AutoHotkey v1, [`ClipboardAll` is equal to the empty string when used as a function parameter](https://www.autohotkey.com/docs/misc/Clipboard.htm#limitations). 
+**clipboard** - The built-in variable `ClipboardAll` or `ClipboardAll()` in AutoHotkey v1 and v2 respectively. In AutoHotkey v1, [`ClipboardAll` is equal to the empty string when used as a function parameter](https://www.autohotkey.com/docs/misc/Clipboard.htm#limitations). 
 
 **cursor** - The built-in variable `A_Cursor`. 
 
-**desktop** - The string `"desktop"`. (Case insensitive.)
+**desktop** - The case insensitive string `"desktop"`.
 
 **file** - A path to an image file. Supported file formats: bmp, gif, jpg, png, tiff. 
 
@@ -38,9 +38,9 @@ Scale & crop with unknown image type.
 
 **url** - A url that begins with `https://` or `ftp://`. To override this behavior, declare your url explicitly like `{url:"www.example.com"}`. 
 
-**wallpaper** - The current wallpaper. 
+**wallpaper** - The case insensitive string `"wallpaper"`.
 
-**window** - Any string that matches the window title. Is affected by `SetTitleMatchMode`. Use the special variable `"A"` to match the current active window. Supports `ahk_id`, `ahk_class`, `ahk_pid`, etc. See the AutoHotkey manual for details. 
+**window** - Any string that matches the window title. Is affected by `SetTitleMatchMode`. Use the special variable `"A"` to match the current active window. Supports `ahk_id`, `ahk_class`, `ahk_pid`, etc. [See the AutoHotkey manual for details](https://www.autohotkey.com/docs/misc/WinTitle.htm). 
 
 ## Output Functions
 
