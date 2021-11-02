@@ -140,10 +140,18 @@ Returns the filepath.
 
 ### ImagePutHBitmap(image, alpha)
 
-Returns an hBitmap handle. The pixel format of an hBitmap is in pARGB, so any conversion between pre-multiplied ARGB and ARGB will introduce rounding errors. The result is that any image with transparency will look visually identical to the source, but not be pixel perfect causing `ImageEqual` to fail. RGB images without an alpha channel are unaffected. An alpha color can be specified as the replacement color of transparent pixels. 
+alpha - An alpha color can be specified as the replacement color for transparent pixels. 
+
+Returns an hBitmap handle. 
+
+The pixel format of an hBitmap is pre-multiplied alpha RGB (pARGB). Therefore any conversion between pre-multiplied ARGB and ARGB will introduce rounding errors. The result is that any image with transparency will look visually identical to the source, but not be pixel perfect causing `ImageEqual` to fail. RGB images without an alpha channel are unaffected. 
 
     ; Create an HBitmap.
     hBitmap := ImagePutHBitmap("cats.jpg")
+
+    ; The following test will fail because the image has alpha transparency.
+    hBitmap := ImagePutHBitmap("https://i.imgur.com/PBy1WBT.png")
+    MsgBox % ImageEqual(hBitmap, "https://i.imgur.com/PBy1WBT.png")
 
 ### ImagePutHex(image, extension, quality)
 
