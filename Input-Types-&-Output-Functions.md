@@ -70,24 +70,21 @@ quality - For JPEG images, a value from 0-100 denoting the quality of the encodi
 
 Returns a base64 string. Base64 strings are not guaranteed to be identical on the same input. Use ImageEqual() to compare strings of base64 data. 
 
-Converts a 1x1 pixel from base64 PNG to GIF. 
-
-    str := ImagePutBase64("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+P//PwAGBAL/VJiKjgAAAABJRU5ErkJggg==", "gif")
+    ; Create a base64 string.
+    base64 := ImagePutBase64("cats.jpg")
 
 ### ImagePutBitmap(image)
 
 Returns a pointer to a GDI+ bitmap. You are responsible for calling `ImagePut.DisposeImage()` when finished to prevent a GDI+ object leak. Use `ImagePutBuffer` instead. 
 
-Create a pBitmap. 
-
+    ; Create a pBitmap. 
     pBitmap := ImagePutBitmap("cats.jpg")
 
 ### ImagePutBuffer(image)
 
 Returns a buffer object. This is a smart pointer. It will automatically dispose of the bitmap when the variable is freed, e.g. `buffer := ""`. It also contains its own GDI+ scope, meaning it is not necessary to place `pToken := Gdip_Startup()` at the top of the script. Access the raw pointer via `buffer.pBitmap`. 
 
-Create a buffer object and pass its bitmap another function. 
-
+    ; Create a buffer object and pass its bitmap another function. 
     buffer := ImagePutBuffer("cats.jpg")
     ImagePutWindow(buffer.pBitmap) ; Show the image. 
 
@@ -149,3 +146,7 @@ title - Sets a string to be displayed on the titlebar.
 \
 Returns a window handle. Displays the image in a window.
 
+
+Converts a 1x1 pixel from base64 PNG to GIF. 
+
+    str := ImagePutBase64("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+P//PwAGBAL/VJiKjgAAAABJRU5ErkJggg==", "gif")
