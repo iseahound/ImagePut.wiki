@@ -245,9 +245,15 @@ This function can be used with the return value of any of the above functions to
     cursor := ImagePutCursor("cats.jpg")
     ImageDestroy(cursor) ; Restores the cursors.
 
-### ImageEqual
+### ImageEqual(images*)
 
 Because the output of many of these functions is so varied, there needs to be a way to compare them. 
 
+    ; Ensure that cats.jpg contains valid pixel data.
+    ImageEqual("cats.jpg")
+
     ; Compares the cursor to a file.
     ImageEqual(A_Cursor, "cats.jpg") ; false
+
+    ; Compares three things.
+    ImageEqual(A_Cursor, "cats.jpg", [0,0,100,100]) ; false
