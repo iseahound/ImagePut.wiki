@@ -130,7 +130,7 @@ Returns the filepath.
     ImagePutFile("cats.jpg")
 
     ; Create a file inside a directory.
-    ImagePutFile("cats.jpg", "pics\")
+    ImagePutFile("cats.jpg", "pics\") ; Ending backslash is required for new directories.
 
     ; Create a file inside a directory as a GIF.
     ImagePutFile("cats.jpg", "pics\.gif") ; or "pics\gif"
