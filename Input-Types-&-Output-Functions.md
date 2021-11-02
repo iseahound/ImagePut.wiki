@@ -24,15 +24,15 @@ Future: ico, exe, dll
 
 **base64** - A base64 string with optional tags i.e. `data:image/png;base64,`
 
-**bitmap** - Pointer to a GDI+ bitmap. 
+bitmap - Pointer to a GDI+ bitmap. 
 
-**buffer** - Object with the `.pBitmap` property. This is a smart pointer to a GDI+ bitmap that is created by `ImagePutBuffer`. 
+buffer - Object with the `.pBitmap` property. This is a smart pointer to a GDI+ bitmap that is created by `ImagePutBuffer`. 
 
 **clipboard** - The built-in variable `ClipboardAll` or `ClipboardAll()` in AutoHotkey v1 and v2 respectively. [In AutoHotkey v1, `ClipboardAll` is equal to the empty string when used as a function parameter.](https://www.autohotkey.com/docs/misc/Clipboard.htm#limitations)
 
 **cursor** - The built-in variable `A_Cursor` or [any of its values](https://www.autohotkey.com/docs/Variables.htm#Cursor). 
 
-**dc** - Handle to a device context. The hBitmap will be automatically retrieved. 
+dc - Handle to a device context. The hBitmap will be automatically retrieved. 
 
 **desktop** - The case insensitive string `"desktop"`.
 
