@@ -78,6 +78,8 @@ Returns a base64 string. Base64 strings are not guaranteed to be identical on th
 Returns a pointer to a GDI+ bitmap. You are responsible for calling `ImagePut.DisposeImage()` when finished to prevent a GDI+ object leak. Use `ImagePutBuffer` instead. 
 
     ; Create a pBitmap. 
+    ImagePut.gdiplusStartup() ; Initialize GDI+
+    ; pToken := Gdip_Startup() ; Alternative if #include Gdip_All.ahk
     pBitmap := ImagePutBitmap("cats.jpg")
 
 ### ImagePutBuffer(image)
