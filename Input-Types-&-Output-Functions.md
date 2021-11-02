@@ -2,11 +2,11 @@
 
 Skip automatic type detection and speed up your script. 
 
-ImagePutWindow({file:"cats.jpg"})
+    ImagePutWindow({file:"cats.jpg"})
 
 Scale & crop with unknown image type. 
 
-ImagePutWindow({image:"cats.jpg", scale: 2})
+    ImagePutWindow({image:"cats.jpg", scale: 2})
 
 ## Input Types
 
