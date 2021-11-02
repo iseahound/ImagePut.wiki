@@ -12,13 +12,13 @@ Scale & crop with unknown image type.
 
 ## Supported Image Formats
 
-* bmp,dib,rle
-* jpg,jpeg,jpe,jfif
+* bmp, dib, rle
+* jpg, jpeg, jpe, jfif
 * gif
-* tif,tiff,
+* tif, tiff
 * png
 
-Future: ico,exe,dll
+Future: ico, exe, dll
 
 ## Input Types
 
