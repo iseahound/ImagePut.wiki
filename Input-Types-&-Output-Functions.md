@@ -111,6 +111,15 @@ Returns `"A_Cursor"`. The image is set as the new cursor. Warning! Do not use a 
     ImageDestroy(A_Cursor)
     ; DllCall("SystemParametersInfo", "uint", 20, "uint", 0, "ptr", 0, "uint", 2) ; Restore cursors
 
+### ImagePutDC(image, alpha)
+
+alpha - An alpha color can be specified as the replacement color for transparent pixels. 
+
+Returns a GDI device context handle. 
+
+    ; Create a device context with a pre-selected image.
+    hdc := ImagePutDC("cats.jpg")
+
 ### ImagePutDesktop(image)
 
 Returns `"desktop"`. Creates an invisible window behind the desktop icons containing the image. Warning! This functionality relies on an unsupported and undocumented feature.
@@ -218,8 +227,27 @@ Returns a window handle. Displays the image in a window. Very useful for debuggi
     ; Show the image.
     ImagePutWindow("cats.jpg")
 
-## Other Examples
+## Other Functions
 
-Convert a 1x1 pixel from base64 PNG to GIF. 
+### ImageDestroy(image)
 
-    str := ImagePutBase64("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+P//PwAGBAL/VJiKjgAAAABJRU5ErkJggg==", "gif")
+This function can be used with the return value of any of the above functions to clean up any effects. 
+
+    ; Cleanup a hBitmap.
+    hBitmap := ImagePutHBitmap("cats.jpg")
+    ImageDestroy(hBitmap) ; Calls DeleteObject.
+
+    ; Cleanup a stream.
+    pStream := ImagePutStream("cats.jpg")
+    ImageDestroy(pStream) ; Calls ObjRelease.
+
+    ; Cleanup the cursor.
+    cursor := ImagePutCursor("cats.jpg")
+    ImageDestroy(cursor) ; Restores the cursors.
+
+### ImageEqual
+
+Because the output of many of these functions is so varied, there needs to be a way to compare them. 
+
+    ; Compares the cursor to a file.
+    ImageEqual(A_Cursor, "cats.jpg") ; false
