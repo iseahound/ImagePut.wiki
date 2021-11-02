@@ -28,8 +28,6 @@ Scale & crop with unknown image type.
 
 **hIcon** - A valid handle to a GDI icon.
 
-**object** - A custom object (made by you) that implements a `.Bitmap()` method returning a pointer to a GDI+ bitmap. 
-
 **RandomAccessStream** - A pointer to an IRandomAccessStream interface.
 
 **screenshot** - `[x,y,w,h]` array. 
