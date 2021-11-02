@@ -48,7 +48,7 @@ Future: ico, exe, dll
 
 **RandomAccessStream** - Pointer to an IRandomAccessStream interface.
 
-**screenshot** - `[x,y,w,h]` array. 
+**screenshot** - Screen coordinates in an `[x,y,w,h]` array. 
 
 **stream** - Pointer to an IStream interface.
 
