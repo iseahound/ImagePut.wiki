@@ -78,8 +78,8 @@ Returns a base64 string. Base64 strings are not guaranteed to be identical on th
 Returns a pointer to a GDI+ bitmap. You are responsible for calling `ImagePut.DisposeImage()` when finished to prevent a GDI+ object leak. Use `ImagePutBuffer` instead. 
 
     ; Create a pBitmap. 
-    ImagePut.gdiplusStartup() ; Initialize GDI+
     ; pToken := Gdip_Startup() ; Alternative if #include Gdip_All.ahk
+    ImagePut.gdiplusStartup() ; Initialize GDI+
     pBitmap := ImagePutBitmap("cats.jpg")
 
 ### ImagePutBuffer(image)
@@ -94,17 +94,19 @@ Returns a buffer object. This is a smart pointer. It will automatically dispose 
 
 Returns an empty string in v1. Returns the ClipboardAll() object in v2. Puts the image onto the clipboard. 
 
-Copy the file to the clipboard.
-
+    ; Copy the file onto the clipboard.
     ImagePutClipboard("cats.jpg")
 
 ### ImagePutCursor(image, xHotspot, yHotspot)
 
 xHotspot, yHotspot - Specify the cursor "click point" using x and y coordinates. The default value is the center of the image.
-\
-Returns `"A_Cursor"`. Puts the image as the cursor. Warning! Do not use a large image, or you risk being unable to use your computer. If this is the case, log out and log back on. The following code will restore your original cursor: 
 
-    DllCall("SystemParametersInfo", "uint", SPI_SETDESKWALLPAPER := 20, "uint", 0, "ptr", 0, "uint", 2)
+Returns `"A_Cursor"`. Puts the image as the cursor. Warning! Do not use a large image, or you risk being unable to use your computer.
+
+    ; Sets an image as the cursor.
+    ImagePutCursor("cats.jpg")
+    Sleep 20000
+    DllCall("SystemParametersInfo", "uint", SPI_SETDESKWALLPAPER := 20, "uint", 0, "ptr", 0, "uint", 2) ; Restore Cursor.
 
 ### ImagePutDesktop(image)
 
