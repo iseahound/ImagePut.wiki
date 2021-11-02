@@ -64,7 +64,7 @@ Future: ico, exe, dll
 
 ### ImagePutBase64(image, extension, quality)
 
-extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. 
+extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. Defaults to the original extension or PNG if otherwise.
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding. 
 
@@ -120,7 +120,7 @@ Returns `"desktop"`. Creates an invisible window behind the desktop icons contai
 
 ### ImagePutFile(image, filepath, quality)
 
-filepath - If the directory is omitted, defaults to A_ScriptDir. If the file name is omitted, defaults to the current time. If the extension is omitted, defaults to PNG. You may use an output directory such as `D:\Pictures\` with an ending backslash to place all pictures inside that directory. You may also use an output directory in combination with an extension such as `D:\Pictures\.gif` to convert all pictures to GIF. If the folder does not exist it will be created. If the file name is an extension such as `D:\Pictures\gif` then the filename also defaults to the current time. 
+filepath - If the directory is omitted, defaults to A_ScriptDir. If the file name is omitted, defaults to the current time. If the extension is omitted, defaults to the original extension or PNG if otherwise. You may use an output directory such as `D:\Pictures\` with an ending backslash to place all pictures inside that directory. You may also use an output directory in combination with an extension such as `D:\Pictures\.gif` to convert all pictures to GIF. If the folder does not exist it will be created. If the file name is an extension such as `D:\Pictures\gif` then the filename also defaults to the current time. 
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding. 
 
@@ -155,7 +155,7 @@ The pixel format of an hBitmap is pre-multiplied alpha RGB (pARGB). Therefore an
 
 ### ImagePutHex(image, extension, quality)
 
-extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. 
+extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. Defaults to the original extension or PNG if otherwise.
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding. 
 
@@ -173,7 +173,7 @@ Returns an hIcon handle.
 
 ### ImagePutRandomAccessStream(image, extension, quality)
 
-extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. 
+extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. Defaults to the original extension or PNG if otherwise.
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding. 
 
@@ -191,7 +191,7 @@ Returns an `[x,y,w,h]` array. Puts the image directly on the screen’s device c
 
 ### ImagePutStream(image, extension, quality)
 
-extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. 
+extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. Defaults to the original extension or PNG if otherwise.
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding. 
 
