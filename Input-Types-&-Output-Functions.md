@@ -1,6 +1,6 @@
 ## Specifying Input Types
 
-Skip automatic type detection and speed up your script. 
+Skip automatic type detection to speed up the function call. 
 
     ImagePutWindow({file:"cats.jpg"})
 
