@@ -84,15 +84,15 @@ Returns a pointer to a GDI+ bitmap. You are responsible for calling `ImagePut.Di
 
 ### ImagePutBuffer(image)
 
-Returns a buffer object. This is a smart pointer. It will automatically dispose of the bitmap when the variable is freed, e.g. `buffer := ""`. It also contains its own GDI+ scope, meaning it is not necessary to place `pToken := Gdip_Startup()` at the top of the script. Access the raw pointer via `buffer.pBitmap`. 
+Returns a buffer object. This is a smart pointer that will automatically dispose of the bitmap when the variable is freed. It also contains its own GDI+ scope, so any calls to `pToken := Gdip_Startup()` or ImagePut.gdiplusStartup() are unnecessary. Access the raw pointer via `buffer.pBitmap`. 
 
-    ; Create a buffer object and pass its bitmap another function. 
+    ; Create a buffer object and pass its bitmap another function.
     buffer := ImagePutBuffer("cats.jpg")
     ImagePutWindow(buffer.pBitmap) ; Show the image. 
 
 ### ImagePutClipboard(image)
 
-Returns an empty string in v1. Returns the ClipboardAll() object in v2. Puts the image onto the clipboard. 
+Returns an empty string in v1. Returns the ClipboardAll() object in v2. The image is placed onto the clipboard. 
 
     ; Copy the file onto the clipboard.
     ImagePutClipboard("cats.jpg")
@@ -117,6 +117,10 @@ Returns `"desktop"`. Puts the image on an invisible temporary window behind the 
 
 ### ImagePutFile(image, filepath, quality)
 
+extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. 
+
+quality - For JPEG images, a value from 0-100 denoting the quality of the encoding. 
+
 Returns a filename. Supported file formats: bmp, gif, jpg, png, tiff. Quality: 0 - 100.
 
     ; Create a file.
@@ -130,6 +134,10 @@ Returns an hBitmap handle. The pixel format of an hBitmap is in pARGB, so any co
     hBitmap := ImagePutHBitmap("cats.jpg")
 
 ### ImagePutHex(image, extension, quality)
+
+extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. 
+
+quality - For JPEG images, a value from 0-100 denoting the quality of the encoding. 
 
 Puts the image into a file format and returns a hexadecimal encoded string.
 
@@ -145,6 +153,10 @@ Puts the image into an icon and returns the handle.
 
 ### ImagePutRandomAccessStream(image, extension, quality)
 
+extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. 
+
+quality - For JPEG images, a value from 0-100 denoting the quality of the encoding. 
+
 Encodes the image into a supported file format and returns a pointer to an IRandomAccessStream interface.
 
     ; Create an IRandomAccessStream interface.
@@ -152,12 +164,16 @@ Encodes the image into a supported file format and returns a pointer to an IRand
 
 ### ImagePutScreenshot(image, alpha)
 
-Returns an `[x,y,w,h]` array. Puts the image directly on the screen's device context. Therefore the image will be drawn over by other applications. Takes an `[x,y,w,h]` array. Parameters can be omitted like `[0,0]`. An alpha color can be specified as the replacement color of transparent pixels. 
+Returns an `[x,y,w,h]` array. Puts the image directly on the screen's device context. Therefore the image can be drawn over by other applications. Takes an `[x,y,w,h]` array. Parameters can be omitted like `[0,0]`. An alpha color can be specified as the replacement color of transparent pixels. 
 
     ; Temporarily show the image on the screen.
     ImagePutScreenshot("cats.jpg")
 
 ### ImagePutStream(image, extension, quality)
+
+extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. 
+
+quality - For JPEG images, a value from 0-100 denoting the quality of the encoding. 
 
 Encodes the image into a supported file format and returns a pointer to an IStream interface.
 
