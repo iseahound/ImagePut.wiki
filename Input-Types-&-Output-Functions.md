@@ -103,12 +103,13 @@ Returns an empty string in v1. Returns the ClipboardAll() object in v2. The imag
 
 xHotspot, yHotspot - Specify the cursor’s “click point” using x and y coordinates. The default value is the center of the image.
 
-Returns `"A_Cursor"`. Puts the image as the cursor. Warning! Do not use a large image, or you risk being unable to use your computer.
+Returns `"A_Cursor"`. The image is set as the new cursor. Warning! Do not use a large image, as you risk being unable to use your computer.
 
     ; Sets an image as the cursor.
     ImagePutCursor("cats.jpg")
     Sleep 20000
-    DllCall("SystemParametersInfo", "uint", SPI_SETDESKWALLPAPER := 20, "uint", 0, "ptr", 0, "uint", 2) ; Restore Cursor.
+    ImageDestroy(A_Cursor)
+    ; DllCall("SystemParametersInfo", "uint", 20, "uint", 0, "ptr", 0, "uint", 2) ; Restore cursor.
 
 ### ImagePutDesktop(image)
 
