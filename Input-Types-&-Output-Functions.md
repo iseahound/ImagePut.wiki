@@ -112,44 +112,73 @@ Returns `"A_Cursor"`. Puts the image as the cursor. Warning! Do not use a large 
 
 Returns `"desktop"`. Puts the image on an invisible temporary window behind the desktop icons. This functionality relies on an unsupported and undocumented feature.
 
+    ; Show the image behind the desktop icons.
+    ImagePutDesktop("cats.jpg")
+
 ### ImagePutFile(image, filepath, quality)
 
 Returns a filename. Supported file formats: bmp, gif, jpg, png, tiff. Quality: 0 - 100.
+
+    ; Create a file.
+    ImagePutFile("cats.jpg")
 
 ### ImagePutHBitmap(image, alpha)
 
 Returns an hBitmap handle. The pixel format of an hBitmap is in pARGB, so any conversion between pre-multiplied ARGB and ARGB will introduce rounding errors. The result is that any image with transparency will look visually identical to the source, but not be pixel perfect causing `ImageEqual` to fail. RGB images without an alpha channel are unaffected. An alpha color can be specified as the replacement color of transparent pixels. 
 
+    ; Create an HBitmap.
+    hBitmap := ImagePutHBitmap("cats.jpg")
+
 ### ImagePutHex(image, extension, quality)
 
 Puts the image into a file format and returns a hexadecimal encoded string.
+
+    ; Create a hexadecimal string.
+    hex := ImagePutHex("cats.jpg")
 
 ### ImagePutHIcon(image)
 
 Puts the image into an icon and returns the handle.
 
+    ; Create an hIcon.
+    hIcon := ImagePutHIcon("cats.jpg")
+
 ### ImagePutRandomAccessStream(image, extension, quality)
 
-Puts the image into a file format and returns a pointer to a RandomAccessStream.
+Encodes the image into a supported file format and returns a pointer to an IRandomAccessStream interface.
+
+    ; Create an IRandomAccessStream interface.
+    pRandomAccessStream := ImagePutRandomAccessStream("cats.jpg")
 
 ### ImagePutScreenshot(image, alpha)
 
 Returns an `[x,y,w,h]` array. Puts the image directly on the screen's device context. Therefore the image will be drawn over by other applications. Takes an `[x,y,w,h]` array. Parameters can be omitted like `[0,0]`. An alpha color can be specified as the replacement color of transparent pixels. 
 
+    ; Temporarily show the image on the screen.
+    ImagePutScreenshot("cats.jpg")
+
 ### ImagePutStream(image, extension, quality)
 
-Puts the image into a file format and returns a pointer to a stream.
+Encodes the image into a supported file format and returns a pointer to an IStream interface.
+
+    ; Create an IStream interface.
+    pStream := ImagePutStream("cats.jpg")
 
 ### ImagePutWallpaper(image)
 
-Returns `"wallpaper"`. Puts the image as the wallpaper. Whether the image will be streched, filled, tiled, etc. depends on your desktop personalization settings. 
+Returns `"wallpaper"`. Puts the image as the wallpaper. Your desktop personalization settings determines if the image will be stretched, filled, tiled, etc.
+
+    ; Set a temporary wallpaper.
+    ImagePutWallpaper("cats.jpg")
 
 ### ImagePutWindow(image, title)
 
-title - Sets a string to be displayed on the titlebar. 
-\
-Returns a window handle. Displays the image in a window.
+title - A string to be displayed on the titlebar. 
 
+Returns a window handle. Displays the image in a window. Very useful for debugging. 
+
+    ; Show the image.
+    ImagePutWindow("cats.jpg")
 
 Converts a 1x1 pixel from base64 PNG to GIF. 
 
