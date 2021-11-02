@@ -101,7 +101,7 @@ Returns an empty string in v1. Returns the ClipboardAll() object in v2. The imag
 
 ### ImagePutCursor(image, xHotspot, yHotspot)
 
-xHotspot, yHotspot - Specify the cursor "click point" using x and y coordinates. The default value is the center of the image.
+xHotspot, yHotspot - Specify the cursor’s "click point" using x and y coordinates. The default value is the center of the image.
 
 Returns `"A_Cursor"`. Puts the image as the cursor. Warning! Do not use a large image, or you risk being unable to use your computer.
 
@@ -166,7 +166,7 @@ Encodes the image into a supported file format and returns a pointer to an IRand
 
 ### ImagePutScreenshot(image, alpha)
 
-Returns an `[x,y,w,h]` array. Puts the image directly on the screen's device context. Therefore the image can be drawn over by other applications. Takes an `[x,y,w,h]` array. Parameters can be omitted like `[0,0]`. An alpha color can be specified as the replacement color of transparent pixels. 
+Returns an `[x,y,w,h]` array. Puts the image directly on the screen’s device context. Therefore the image can be drawn over by other applications. Takes an `[x,y,w,h]` array. Parameters can be omitted like `[0,0]`. An alpha color can be specified as the replacement color of transparent pixels. 
 
     ; Temporarily show the image on the screen.
     ImagePutScreenshot("cats.jpg")
