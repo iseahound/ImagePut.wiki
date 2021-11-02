@@ -16,9 +16,9 @@ Scale & crop with unknown image type.
 
 **buffer** - An object with the `.pBitmap` property. This is a smart pointer to a GDI+ bitmap that is created by `ImagePutBuffer`. 
 
-**clipboard** - The special variable `ClipboardAll` or an empty string `""`. 
+**clipboard** - The built-in variable `ClipboardAll` or `ClipboardAll()` for AutoHotkey v1 and v2 respectively. Note that in AutoHotkey v1, [`ClipboardAll` is equal to the empty string when used as a function parameter](https://www.autohotkey.com/docs/misc/Clipboard.htm#limitations). 
 
-**cursor** - The special variable `A_Cursor`. 
+**cursor** - The built-in variable `A_Cursor`. 
 
 **desktop** - The string `"desktop"`. (Case insensitive.)
 
@@ -26,13 +26,13 @@ Scale & crop with unknown image type.
 
 **hBitmap** - A valid handle to a GDI bitmap. If using a transparent hBitmap, know that this format will create visually similar but not pixel identical images due to imprecise division when converting from pARGB to ARGB pixel formats. 
 
-**hIcon** - A valid handle to a GDI icon.
+**hIcon** - Handle to a GDI icon.
 
-**RandomAccessStream** - A pointer to an IRandomAccessStream interface.
+**RandomAccessStream** - Pointer to an IRandomAccessStream interface.
 
 **screenshot** - `[x,y,w,h]` array. 
 
-**stream** - A pointer to an IStream interface.
+**stream** - Pointer to an IStream interface.
 
 **sprite** - Must be explicitly declared as: `{sprite:"character.bmp"}`. Can be a file or a url. This will sample the top-left pixel and set all pixels of that color as transparent. 
 
