@@ -10,7 +10,7 @@ Scale & crop with unknown image type.
 
 ## Input Types
 
-**base64** - Base64 string with optional tags i.e. `data:image/png;base64,`
+**base64** - A base64 string with optional tags i.e. `data:image/png;base64,`
 
 **bitmap** - Pointer to a GDI+ bitmap. 
 
@@ -18,15 +18,21 @@ Scale & crop with unknown image type.
 
 **clipboard** - The built-in variable `ClipboardAll` or `ClipboardAll()` in AutoHotkey v1 and v2 respectively. [In AutoHotkey v1, `ClipboardAll` is equal to the empty string when used as a function parameter.](https://www.autohotkey.com/docs/misc/Clipboard.htm#limitations)
 
-**cursor** - The built-in variable `A_Cursor`. 
+**cursor** - The built-in variable `A_Cursor` or [any of its values](https://www.autohotkey.com/docs/Variables.htm#Cursor). 
+
+**dc** - Handle to a device context. The hBitmap will be automatically retrieved. 
 
 **desktop** - The case insensitive string `"desktop"`.
 
 **file** - A file path to an image. Supported image formats: bmp, gif, jpg, png, tiff. 
 
-**hBitmap** - Handle to a GDI bitmap. If using a transparent hBitmap, know that this format will create visually similar but not pixel identical images due to imprecise division when converting from pARGB to ARGB pixel formats. 
+**hBitmap** - Handle to a GDI bitmap. If using a transparent hBitmap, know that this format will create visually similar but not pixel identical images due to imprecise division when converting from pre-multiplied alpha RGB to ARGB pixel formats. 
+
+**hex** - A hexadecimal string that encodes an image.
 
 **hIcon** - Handle to a GDI icon.
+
+**monitor** - The monitor number. The number `0` denotes the entire virtual screen. 
 
 **RandomAccessStream** - Pointer to an IRandomAccessStream interface.
 
@@ -34,9 +40,9 @@ Scale & crop with unknown image type.
 
 **stream** - Pointer to an IStream interface.
 
-**sprite** - Must be explicitly declared as: `{sprite:"character.bmp"}`. Can be a file or a url. This will sample the top-left pixel and set all pixels of that color as transparent. 
+**sprite** - Must be explicitly declared as: `{sprite:"character.bmp"}`. Can be a file path or a url. This will sample the top-left pixel and set all pixels of that color as transparent. 
 
-**url** - A url that begins with `https://` or `ftp://`.
+**url** - A url must begin with `https://` or `ftp://`.
 
 **wallpaper** - The case insensitive string `"wallpaper"`.
 
