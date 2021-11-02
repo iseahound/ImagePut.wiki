@@ -26,7 +26,7 @@ Future: ico, exe, dll
 
 **bitmap** - Pointer to a GDI+ bitmap. 
 
-**buffer** - Object with the `.pBitmap` property. This is a smart pointer to a GDI+ bitmap that is created by `ImagePutBuffer`. 
+**buffer** - Any object with a `.pBitmap` property. This can be a smart pointer created by `ImagePutBuffer`. 
 
 **clipboard** - The built-in variable `ClipboardAll` or `ClipboardAll()` in AutoHotkey v1 and v2 respectively. [In AutoHotkey v1, `ClipboardAll` is equal to the empty string when used as a function parameter.](https://www.autohotkey.com/docs/misc/Clipboard.htm#limitations)
 
