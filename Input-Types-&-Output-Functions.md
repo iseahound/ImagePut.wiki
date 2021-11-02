@@ -1,3 +1,13 @@
+## Specifying Input Types
+
+Skip automatic type detection and speed up your script. 
+
+ImagePutWindow({file:"cats.jpg"})
+
+Scale & crop with unknown image type. 
+
+ImagePutWindow({image:"cats.jpg", scale: 2})
+
 ## Input Types
 
 **base64** - A base64 string, with or without tags i.e. `data:image/png;base64,`
@@ -33,9 +43,6 @@
 **wallpaper** - The current wallpaper. 
 
 **window** - Any string that matches the window title. Is affected by `SetTitleMatchMode`. Use the special variable `"A"` to match the current active window. Supports `ahk_id`, `ahk_class`, `ahk_pid`, etc. See the AutoHotkey manual for details. 
-
-### Overriding Input Types
-Use an object such as `{file:"pic.bmp"}`. This will skip automatic type detection and speed up your script. 
 
 ## Output Functions
 
