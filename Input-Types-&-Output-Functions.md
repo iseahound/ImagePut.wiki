@@ -101,7 +101,7 @@ Returns an empty string in v1. Returns the ClipboardAll() object in v2. The imag
 
 ### ImagePutCursor(image, xHotspot, yHotspot)
 
-xHotspot, yHotspot - Specify the cursor’s "click point" using x and y coordinates. The default value is the center of the image.
+xHotspot, yHotspot - Specify the cursor’s “click point” using x and y coordinates. The default value is the center of the image.
 
 Returns `"A_Cursor"`. Puts the image as the cursor. Warning! Do not use a large image, or you risk being unable to use your computer.
 
