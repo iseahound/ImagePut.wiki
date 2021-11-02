@@ -109,18 +109,18 @@ Returns `"A_Cursor"`. The image is set as the new cursor. Warning! Do not use a 
     ImagePutCursor("cats.jpg")
     Sleep 20000
     ImageDestroy(A_Cursor)
-    ; DllCall("SystemParametersInfo", "uint", 20, "uint", 0, "ptr", 0, "uint", 2) ; Restore cursor.
+    ; DllCall("SystemParametersInfo", "uint", 20, "uint", 0, "ptr", 0, "uint", 2) ; Restore cursors
 
 ### ImagePutDesktop(image)
 
-Returns `"desktop"`. Puts the image on an invisible temporary window behind the desktop icons. This functionality relies on an unsupported and undocumented feature.
+Returns `"desktop"`. Creates an invisible window behind the desktop icons containing the image. Warning! This functionality relies on an unsupported and undocumented feature.
 
     ; Show the image behind the desktop icons.
     ImagePutDesktop("cats.jpg")
 
 ### ImagePutFile(image, filepath, quality)
 
-extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. 
+filepath - If the directory is omitted, defaults to A_ScriptDir. If the file name is omitted, defaults to the current time. If the extension is omitted, defaults to PNG. You may use an output directory such as `D:\Pictures\` with an ending backslash to place all pictures inside that directory. You may also use an output directory in combination with an extension such as `D:\Pictures\.gif` to convert all pictures to GIF. If the folder does not exist it will be created. If the file name is an extension such as `D:\Pictures\gif` then the filename will default to the time. 
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding. 
 
