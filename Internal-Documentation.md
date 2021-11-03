@@ -70,4 +70,6 @@ These functions always convert to a pStream.
 
 These functions always convert from a stream into some type. 
 
-##
+### Streams vs. MemoryStreams
+
+SHCreateMemStream creates a memorystream. CreateStreamOnHGlobal creates a stream. The difference between the two outputs is that only GetHGlobalFromStream is supported by streams. Therefore to maximize compatibility, all set_XXX functions will create streams without the shlwapi functions. And all get_XXX functions will read both streams and memorystreams by never calling GetHGlobalFromStream. 
