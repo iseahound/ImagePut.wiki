@@ -1,5 +1,3 @@
-## ImagePut
-
 Calling `ImagePut("file", "cats.jpg")` is the same as calling `ImagePutFile("cats.jpg")`.
 
 There are 3 steps:
