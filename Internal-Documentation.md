@@ -1,10 +1,18 @@
 ## ImagePut
 
-    ImagePut("file", "cats.jpg")
+Calling `ImagePut("file", "cats.jpg")` is the same as calling `ImagePutFile("cats.jpg")`. 
 
-is the same as
+There are 3 steps:
 
-    ImagePutFile("cats.jpg")
+1. Calling ImageType on the input image. 
+2. Passing the type and input image to ToBitmap. 
+3. Passing the Bitmap and any optional arguments to BitmapToCoimage. 
+
+    #include ImagePut.ahk
+    ImagePut.gdiplusStartup()                                   ; Allow handling of GDI+ bitmaps. 
+    image_type := ImagePut.ImageType("cats.jpg")                ; Get the image_type as "file".
+    pBitmap := ImagePut.ToBitmap(image_type, "cats.jpg")        ; Convert to pixel data.
+    hwnd := ImagePut.BitmapToCoimage("window", pBitmap, "Cat!") ; Show the image on-screen with a caption.
 
 
 #### DontVerifyImageType
