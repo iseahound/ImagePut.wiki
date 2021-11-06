@@ -133,7 +133,7 @@ filepath - If the directory is omitted, defaults to A_ScriptDir. If the file nam
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding. 
 
-Returns the filepath. The returned filepath may contain doubled backslashes.
+Returns the filepath.
 
     ; Create a file.
     ImagePutFile("cats.jpg")
