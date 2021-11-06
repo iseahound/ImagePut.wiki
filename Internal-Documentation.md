@@ -8,6 +8,7 @@ There are 3 steps:
 2. Passing the type and input image to ToBitmap. 
 3. Passing the Bitmap and any optional arguments to BitmapToCoimage. 
 
+
     #include ImagePut.ahk
     ImagePut.gdiplusStartup()                                   ; Allow handling of GDI+ bitmaps. 
     image_type := ImagePut.ImageType("cats.jpg")                ; Get the image_type as "file".
