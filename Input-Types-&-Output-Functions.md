@@ -46,6 +46,14 @@ Future: ico, exe, dll
 
 **monitor** - The monitor number. The number `0` denotes the entire virtual screen. 
 
+**pdf** - A pdf file.
+
+    ; Process a PDF document.
+    ImagePutWindow("document.pdf")
+
+    ; Using a page number.
+    ImagePutWindow({pdf:"document.pdf", index:2}) ; page 2. 
+
 **RandomAccessStream** - Pointer to an IRandomAccessStream interface.
 
 **screenshot** - Screen coordinates in an `[x,y,w,h]` array. 
