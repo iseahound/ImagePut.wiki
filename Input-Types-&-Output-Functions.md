@@ -50,7 +50,7 @@ Future: ico, exe, dll
 
     ImagePutWindow("cats.jpg")
 
-**hBitmap** - Handle to a GDI bitmap. If using a transparent hBitmap, know that this format will create visually similar but not pixel identical images due to imprecise division when converting from pre-multiplied alpha RGB to ARGB pixel formats.
+**hBitmap** - Handle to a GDI bitmap. When converting a hBitmap with transparency, visually similar but not pixel perfect images are created due to the impreciseness of division. This is a result of converting from a pre-multiplied ARGB to an ARGB pixel format.
 
 **hex** - A hexadecimal string that encodes an image.
 
