@@ -24,19 +24,31 @@ Future: ico, exe, dll
 
 **base64** - A base64 string with optional tags i.e. `data:image/png;base64,`
 
+    ; Transparent green pixel. 
+    ImagePutWindow("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==")
+
 **bitmap** - Pointer to a GDI+ bitmap. 
 
 **buffer** - Any object with a `.pBitmap` property. This can be a smart pointer created by `ImagePutBuffer`. 
 
 **clipboard** - The built-in variable `ClipboardAll` or `ClipboardAll()` in AutoHotkey v1 and v2 respectively. [In AutoHotkey v1, `ClipboardAll` is equal to the empty string when used as a function parameter.](https://www.autohotkey.com/docs/misc/Clipboard.htm#limitations)
 
+    ImagePutWindow(ClipboardAll)   ; v1 only
+    ImagePutWindow(ClipboardAll()) ; v2 only
+
 **cursor** - The built-in variable `A_Cursor` or [any of its values](https://www.autohotkey.com/docs/Variables.htm#Cursor). 
+
+    ImagePutWindow(A_Cursor)
 
 **dc** - Handle to a device context. The hBitmap is automatically retrieved from the device context.
 
 **desktop** - The case insensitive string `"desktop"`.
 
+    ImagePutWindow("desktop")
+
 **file** - A file path to an image. Supported image formats: bmp, gif, jpg, png, tiff. 
+
+    ImagePutWindow("cats.jpg")
 
 **hBitmap** - Handle to a GDI bitmap. If using a transparent hBitmap, know that this format will create visually similar but not pixel identical images due to imprecise division when converting from pre-multiplied alpha RGB to ARGB pixel formats. 
 
@@ -45,6 +57,10 @@ Future: ico, exe, dll
 **hIcon** - Handle to a GDI icon.
 
 **monitor** - The monitor number. The number `0` denotes the entire virtual screen. 
+
+    ImagePutWindow(0) ; Whole screen
+    ImagePutWindow(1) ; First monitor
+    ImagePutWindow(2) ; Second monitor
 
 **pdf** - A pdf file.
 
@@ -58,15 +74,33 @@ Future: ico, exe, dll
 
 **screenshot** - Screen coordinates in an `[x,y,w,h]` array. 
 
+    ImagePutWindow([0, 0, 200, 200])
+
 **stream** - Pointer to an IStream interface.
 
 **sprite** - Must be explicitly declared as: `{sprite:"character.bmp"}`. Can be a file path or a url. This will sample the top-left pixel and set all pixels of that color as transparent. 
 
+    ImagePutWindow({sprite: "character.bmp"})
+
 **url** - A url must begin with `https://` or `ftp://`.
+
+    ImagePutWindow("https://picsum.photos/200") ; A random 200px square image.
 
 **wallpaper** - The case insensitive string `"wallpaper"`.
 
+    ImagePutWindow("wallpaper")
+
 **window** - Any string that matches the window title. Is affected by `SetTitleMatchMode`. Use the special variable `"A"` to match the current active window. Supports `ahk_id`, `ahk_class`, `ahk_pid`, etc. [See the AutoHotkey manual for details](https://www.autohotkey.com/docs/misc/WinTitle.htm). 
+
+    ; Window Title
+    ImagePutWindow("Untitled - Notepad")
+
+    ; Window Handle
+    ImagePutWindow("ahk_id" 0x1234)
+    ImagePutWindow(0x1234) ; Recommended.
+
+    ; Window Class
+    ImagePutWindow("ahk_exe" notepad)
 
 ## Output Functions
 
