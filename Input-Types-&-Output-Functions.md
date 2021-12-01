@@ -1,12 +1,12 @@
 ## Specifying Input Types
 
-Skip automatic type detection to speed up the function call. 
+Skip automatic type detection to speed up the function call.
 
     ImagePutWindow({file:"cats.jpg"})
 
 ## Unknown Image Types
 
-Scale & crop with an unknown image type. 
+Scale & crop with an unknown image type.
 
     ImagePutWindow({image:"cats.jpg", scale: 2})
 
@@ -24,19 +24,19 @@ Future: ico, exe, dll
 
 **base64** - A base64 string with optional tags i.e. `data:image/png;base64,`
 
-    ; Transparent green pixel. 
+    ; Transparent green pixel.
     ImagePutWindow("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==")
 
-**bitmap** - Pointer to a GDI+ bitmap. 
+**bitmap** - Pointer to a GDI+ bitmap.
 
-**buffer** - Any object with a `.pBitmap` property. This can be a smart pointer created by `ImagePutBuffer`. 
+**buffer** - Any object with a `.pBitmap` property. This can be a smart pointer created by `ImagePutBuffer`.
 
 **clipboard** - The built-in variable `ClipboardAll` or `ClipboardAll()` in AutoHotkey v1 and v2 respectively. [In AutoHotkey v1, `ClipboardAll` is equal to the empty string when used as a function parameter.](https://www.autohotkey.com/docs/misc/Clipboard.htm#limitations)
 
     ImagePutWindow(ClipboardAll)   ; v1 only
     ImagePutWindow(ClipboardAll()) ; v2 only
 
-**cursor** - The built-in variable `A_Cursor` or [any of its values](https://www.autohotkey.com/docs/Variables.htm#Cursor). 
+**cursor** - The built-in variable `A_Cursor` or [any of its values](https://www.autohotkey.com/docs/Variables.htm#Cursor).
 
     ImagePutWindow(A_Cursor)
 
@@ -46,17 +46,17 @@ Future: ico, exe, dll
 
     ImagePutWindow("desktop")
 
-**file** - A file path to an image. Supported image formats: bmp, gif, jpg, png, tiff. 
+**file** - A file path to an image. Supported image formats: bmp, gif, jpg, png, tiff.
 
     ImagePutWindow("cats.jpg")
 
-**hBitmap** - Handle to a GDI bitmap. If using a transparent hBitmap, know that this format will create visually similar but not pixel identical images due to imprecise division when converting from pre-multiplied alpha RGB to ARGB pixel formats. 
+**hBitmap** - Handle to a GDI bitmap. If using a transparent hBitmap, know that this format will create visually similar but not pixel identical images due to imprecise division when converting from pre-multiplied alpha RGB to ARGB pixel formats.
 
 **hex** - A hexadecimal string that encodes an image.
 
 **hIcon** - Handle to a GDI icon.
 
-**monitor** - The monitor number. The number `0` denotes the entire virtual screen. 
+**monitor** - The monitor number. The number `0` denotes the entire virtual screen.
 
     ImagePutWindow(0) ; Whole screen
     ImagePutWindow(1) ; First monitor
@@ -68,17 +68,17 @@ Future: ico, exe, dll
     ImagePutWindow("document.pdf")
 
     ; Using a page number.
-    ImagePutWindow({pdf:"document.pdf", index:2}) ; page 2. 
+    ImagePutWindow({pdf:"document.pdf", index:2}) ; page 2.
 
 **RandomAccessStream** - Pointer to an IRandomAccessStream interface.
 
-**screenshot** - Screen coordinates in an `[x,y,w,h]` array. 
+**screenshot** - Screen coordinates in an `[x,y,w,h]` array.
 
     ImagePutWindow([0, 0, 200, 200])
 
 **stream** - Pointer to an IStream interface.
 
-**sprite** - Must be explicitly declared as: `{sprite:"character.bmp"}`. Can be a file path or a url. This will sample the top-left pixel and set all pixels of that color as transparent. 
+**sprite** - Must be explicitly declared as: `{sprite:"character.bmp"}`. Can be a file path or a url. This will sample the top-left pixel and set all pixels of that color as transparent.
 
     ImagePutWindow({sprite: "character.bmp"})
 
@@ -90,7 +90,7 @@ Future: ico, exe, dll
 
     ImagePutWindow("wallpaper")
 
-**window** - Any string that matches the window title. Is affected by `SetTitleMatchMode`. Use the special variable `"A"` to match the current active window. Supports `ahk_id`, `ahk_class`, `ahk_pid`, etc. [See the AutoHotkey manual for details](https://www.autohotkey.com/docs/misc/WinTitle.htm). 
+**window** - Any string that matches the window title. Is affected by `SetTitleMatchMode`. Use the special variable `"A"` to match the current active window. Supports `ahk_id`, `ahk_class`, `ahk_pid`, etc. [See the AutoHotkey manual for details](https://www.autohotkey.com/docs/misc/WinTitle.htm).
 
     ; Window Title
     ImagePutWindow("Untitled - Notepad")
@@ -108,7 +108,7 @@ Future: ico, exe, dll
 
 extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. Defaults to the original extension or PNG if otherwise.
 
-quality - For JPEG images, a value from 0-100 denoting the quality of the encoding. 
+quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
 Returns a base64 string.
 
@@ -117,7 +117,7 @@ Returns a base64 string.
 
 ### ImagePutBitmap(image)
 
-Returns a GDI+ bitmap pointer. You are responsible for calling `ImageDestroy()` when finished to prevent a GDI+ object leak. Use `ImagePutBuffer` instead. 
+Returns a GDI+ bitmap pointer. You are responsible for calling `ImageDestroy()` when finished to prevent a GDI+ object leak. Use `ImagePutBuffer` instead.
 
     ; pToken := Gdip_Startup()            ; Alternative if #include Gdip_All.ahk
     ImagePut.gdiplusStartup()             ; Initialize GDI+
@@ -127,16 +127,16 @@ Returns a GDI+ bitmap pointer. You are responsible for calling `ImageDestroy()` 
 
 ### ImagePutBuffer(image)
 
-Returns a buffer object. This is a smart pointer that will automatically dispose of the bitmap when the variable is freed. It also contains its own GDI+ scope, so any calls to `pToken := Gdip_Startup()` or `ImagePut.gdiplusStartup()` are unnecessary. Access the raw pointer via `buffer.pBitmap`. 
+Returns a buffer object. This is a smart pointer that will automatically dispose of the bitmap when the variable is freed. It also contains its own GDI+ scope, so any calls to `pToken := Gdip_Startup()` or `ImagePut.gdiplusStartup()` are unnecessary. Access the raw pointer via `buffer.pBitmap`.
 
     ; Create a buffer object and pass its bitmap another function.
     buffer := ImagePutBuffer("cats.jpg")
     ImagePutWindow(buffer.pBitmap) ; Show the image
-    buffer := "" ; Unnecessary but shows that the bitmap is automatically disposed. 
+    buffer := "" ; Unnecessary but shows that the bitmap is automatically disposed.
 
 ### ImagePutClipboard(image)
 
-Returns an empty string in v1. Returns the ClipboardAll() object in v2. The image is placed onto the clipboard. 
+Returns an empty string in v1. Returns the ClipboardAll() object in v2. The image is placed onto the clipboard.
 
     ; Copy the file onto the clipboard.
     ImagePutClipboard("cats.jpg")
@@ -155,9 +155,9 @@ Returns `"A_Cursor"`. The image is set as the new cursor. Warning! Do not use a 
 
 ### ImagePutDC(image, alpha)
 
-alpha - An alpha color can be specified as the replacement color for transparent pixels. 
+alpha - An alpha color can be specified as the replacement color for transparent pixels.
 
-Returns a GDI device context handle. 
+Returns a GDI device context handle.
 
     ; Create a device context with a pre-selected image.
     hdc := ImagePutDC("cats.jpg")
@@ -171,9 +171,9 @@ Returns `"desktop"`. Creates an invisible window behind the desktop icons contai
 
 ### ImagePutFile(image, filepath, quality)
 
-filepath - If the directory is omitted, defaults to A_ScriptDir. If the file name is omitted, defaults to the current time. If the extension is omitted, defaults to the original extension or PNG if otherwise. You may use an output directory such as `D:\Pictures\` with an ending backslash to place all pictures inside that directory. You may also use an output directory in combination with an extension such as `D:\Pictures\.gif` to convert all pictures to GIF. If the folder does not exist it will be created. If the file name is an extension such as `D:\Pictures\gif` then the filename also defaults to the current time. 
+filepath - If the directory is omitted, defaults to A_ScriptDir. If the file name is omitted, defaults to the current time. If the extension is omitted, defaults to the original extension or PNG if otherwise. You may use an output directory such as `D:\Pictures\` with an ending backslash to place all pictures inside that directory. You may also use an output directory in combination with an extension such as `D:\Pictures\.gif` to convert all pictures to GIF. If the folder does not exist it will be created. If the file name is an extension such as `D:\Pictures\gif` then the filename also defaults to the current time.
 
-quality - For JPEG images, a value from 0-100 denoting the quality of the encoding. 
+quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
 Returns the filepath.
 
@@ -191,11 +191,11 @@ Returns the filepath.
 
 ### ImagePutHBitmap(image, alpha)
 
-alpha - An alpha color can be specified as the replacement color for transparent pixels. 
+alpha - An alpha color can be specified as the replacement color for transparent pixels.
 
-Returns an hBitmap handle. 
+Returns an hBitmap handle.
 
-The pixel format of an hBitmap is pre-multiplied alpha RGB (pARGB). Therefore any conversion between pre-multiplied ARGB and ARGB will introduce rounding errors. The result is that any image with transparency will look visually identical to the source, but not be pixel perfect causing `ImageEqual` to fail. RGB images without an alpha channel are unaffected. 
+The pixel format of an hBitmap is pre-multiplied alpha RGB (pARGB). Therefore any conversion between pre-multiplied ARGB and ARGB will introduce rounding errors. The result is that any image with transparency will look visually identical to the source, but not be pixel perfect causing `ImageEqual` to fail. RGB images without an alpha channel are unaffected.
 
     ; Create an HBitmap.
     hBitmap := ImagePutHBitmap("cats.jpg")
@@ -208,7 +208,7 @@ The pixel format of an hBitmap is pre-multiplied alpha RGB (pARGB). Therefore an
 
 extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. Defaults to the original extension or PNG if otherwise.
 
-quality - For JPEG images, a value from 0-100 denoting the quality of the encoding. 
+quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
 Returns a hexadecimal string.
 
@@ -226,7 +226,7 @@ Returns an hIcon handle.
 
 extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. Defaults to the original extension or PNG if otherwise.
 
-quality - For JPEG images, a value from 0-100 denoting the quality of the encoding. 
+quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
 Returns an IRandomAccessStream interface pointer.
 
@@ -235,9 +235,9 @@ Returns an IRandomAccessStream interface pointer.
 
 ### ImagePutScreenshot(image, alpha)
 
-alpha - An alpha color can be specified as the replacement color for transparent pixels. 
+alpha - An alpha color can be specified as the replacement color for transparent pixels.
 
-Returns an `[x,y,w,h]` array. Copies the image directly onto the screen’s device context. For temporary usage only, as the image can be drawn over by other applications. 
+Returns an `[x,y,w,h]` array. Copies the image directly onto the screen’s device context. For temporary usage only, as the image can be drawn over by other applications.
 
     ; Temporarily show the image on the screen.
     ImagePutScreenshot("cats.jpg")
@@ -246,7 +246,7 @@ Returns an `[x,y,w,h]` array. Copies the image directly onto the screen’s devi
 
 extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. Defaults to the original extension or PNG if otherwise.
 
-quality - For JPEG images, a value from 0-100 denoting the quality of the encoding. 
+quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
 Returns an IStream interface pointer.
 
@@ -262,9 +262,9 @@ Returns `"wallpaper"`. Sets the image as the wallpaper. Your desktop personaliza
 
 ### ImagePutWindow(image, title)
 
-title - A string to be displayed on the titlebar. 
+title - A string to be displayed on the titlebar.
 
-Returns a window handle. Displays the image in a window. Very useful for debugging. 
+Returns a window handle. Displays the image in a window. Very useful for debugging.
 
     ; Show the image.
     ImagePutWindow("cats.jpg")
@@ -273,7 +273,7 @@ Returns a window handle. Displays the image in a window. Very useful for debuggi
 
 ### ImageDestroy(image)
 
-This function can be used with the return value of any of the above functions to clean up any effects. 
+This function can be used with the return value of any of the above functions to clean up any effects.
 
     ; Cleanup a hBitmap.
     hBitmap := ImagePutHBitmap("cats.jpg")
@@ -289,7 +289,7 @@ This function can be used with the return value of any of the above functions to
 
 ### ImageEqual(images*)
 
-Because the output of many of these functions is so varied, there needs to be a way to compare them. 
+Because the output of many of these functions is so varied, there needs to be a way to compare them.
 
     ; Ensure that cats.jpg contains valid pixel data.
     ImageEqual("cats.jpg")
