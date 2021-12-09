@@ -244,7 +244,7 @@ Returns an `[x,y,w,h]` array. Copies the image directly onto the screen’s devi
 
 ### ImagePutStream(image, extension, quality)
 
-extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. Defaults to the original extension or PNG if otherwise.
+extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. Defaults to the original extension or TIFF if otherwise.
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
