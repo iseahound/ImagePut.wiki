@@ -28,7 +28,7 @@ To scale to a specific width and height, use a 2-member array.
 
     ImagePutWindow({image: 0, scale: [640, 480]}) ; Resize to 640 x 480. 
 
-To calculate a missing edge, use a size array and replace one of the parameters with a string. 
+To calculate a missing edge, use a size array and replace one of the parameters with a string. This keeps the original aspect ratio. 
 
     ImagePutWindow({image: 0, scale: ["", 480]}) ; Resize to a height of 480.
 
