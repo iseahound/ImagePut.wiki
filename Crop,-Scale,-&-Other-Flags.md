@@ -1,14 +1,36 @@
-## Image
+## Format
 
-If you don't know what the input type is, but want to use some of the flags below, you can specify ```image``` as the type. For example, ```ImagePutWindow({image: a_variable, scale: 2})``` allows you to scale the image without declaring a specific type. 
+The format for passing flags is to use an object. Specify `image` as the type to cover all possible inputs. 
+
+    ImagePutWindow({image: "cats.jpg", scale: 2})
 
 ## Crop
 
-Create an array with 4 members. This is normally [x, y, w, h] when all values are positive. Any negative values are interpreted as "from the edge". A width of -10 crops 10 pixels from the right of the image. If any of these values are percentages, they should be entered as strings. For example, ["-10%", "-10%", "-10%", "-10%"] would be cropping 10% from every edge. 
+Create an array with 4 members. The crop array is [x, y, w, h] when all values are positive. 
+
+    ImagePutWindow({image: 0, crop: [100, 100, 250, 250]})
+
+Any negative values are interpreted as "from the edge". For example, a width of -10 crops 10 pixels from the right of the image. 
+
+    ImagePutWindow({image: 0, crop: [-10, -10, -10, -10]})
+
+If any of these values are percentages, they should be entered as strings. The following code crops 10% from the edge. 
+
+    ImagePutWindow({image: 0, crop: ["-10%", "-10%", "-10%", "-10%"]})
 
 ## Scale
 
-This is a real number starting from zero. This uses GDI+ HighQualityBicubic. 
+The scaling algorithm uses GDI+ HighQualityBicubic. This can be a real number starting from zero. 
+
+    ImagePutWindow({image: 0, scale: 2.5}) ; Scale by a factor of 2.5x. 
+
+To scale to a specific width and height, use a 2-member array. 
+
+    ImagePutWindow({image: 0, scale: [640, 480]}) ; Resize to 640 x 480. 
+
+To calculate a missing edge, use a size array and replace one of the parameters with a string. 
+
+    ImagePutWindow({image: 0, scale: ["", 480]}) ; Resize to a height of 480.
 
 ## ForceDecodeImagePixels
 
