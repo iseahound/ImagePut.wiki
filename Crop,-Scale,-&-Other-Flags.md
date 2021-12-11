@@ -34,8 +34,20 @@ To calculate a missing edge, use a size array and replace one of the parameters 
 
 ## Decode
 
-Defaults to false. This value can be set globally. If this value is true, then the image will be decompressed into pixels, from the input file format, and then recompressed if required. Because there are two compression steps, by default ImagePut will attempt to send the file as-is. The benefits of enabling this flag is to validate that only images are being sent. Disabling this flag may cause a 10-50x slowdown for some functions. 
+Forces the image to be converted into a bitmap during processing. This ensures the image will be decompressed into pixels. This prevents the default behavior of attempting to send the file as-is. The benefit of enabling this flag is to ensure that only images with valid pixel data are being sent. Setting this flag to true may cause an extreme 10-50x slowdown for some conversions, in exchange for increased security. Defaults to false.
+
+    ; Set default behavior.
+    ImagePut.decode := false
+
+    ; Override default behavior.
+    ImagePutWindow({image: "cats.jpg", decode: true})
 
 ## Validate
 
-Defaults to false. This value can be set globally. If this value is true, then the image will be loaded into memory. This is generally useful if your return type is a pointer to a bitmap, as it will ask that the image data be copied immediately. Enabling this flag may increase peak memory usage, but not significantly (unless bitmap pointers are being kept). 
+Forces the image to be loaded into memory. This is generally useful if your return type is a pointer to a GDI+ bitmap, as it will ask that the image data be copied immediately, instead of returning a reference to the image data. Enabling this flag may increase peak memory usage. If you are referencing the returned bitmap, you should enable this flag, as using a reference to a reference may cause undefined behavior. Defaults to false.
+
+    ; Set default behavior.
+    ImagePut.validate := false
+
+    ; Override default behavior.
+    ImagePutWindow({image: "cats.jpg", validate: true})
