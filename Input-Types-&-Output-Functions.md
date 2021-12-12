@@ -62,7 +62,7 @@ Future: ico, exe, dll
     ImagePutWindow(1) ; First monitor
     ImagePutWindow(2) ; Second monitor
 
-**pdf** - A pdf file can be either a file path or a url (slow). 
+**pdf** - A pdf file can be either a file path or a url (slow) ending in .pdf. 
 
     ; Process a PDF document.
     ImagePutWindow("document.pdf")
