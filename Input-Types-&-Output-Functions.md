@@ -62,13 +62,19 @@ Future: ico, exe, dll
     ImagePutWindow(1) ; First monitor
     ImagePutWindow(2) ; Second monitor
 
-**pdf** - A pdf file.
+**pdf** - A pdf file can be either a file path or a url (slow). 
 
     ; Process a PDF document.
     ImagePutWindow("document.pdf")
 
     ; Using a page number.
     ImagePutWindow({pdf:"document.pdf", index:2}) ; page 2.
+
+    ; Process every page.
+    loop
+        try ImagePutWindow({pdf:"document.pdf", index:A_Index})
+        catch
+            break
 
 **RandomAccessStream** - Pointer to an IRandomAccessStream interface.
 
