@@ -61,6 +61,7 @@ Future: ico, exe, dll
     ImagePutWindow(0) ; Whole screen
     ImagePutWindow(1) ; First monitor
     ImagePutWindow(2) ; Second monitor
+    ImagePutWindow({monitor: 3}) ; Safe checking of valid monitor number.
 
 **pdf** - A pdf file can be either a file path or a url (slow) ending in `.pdf`. 
 
