@@ -102,8 +102,8 @@ Future: ico, exe, dll
     ImagePutWindow("Untitled - Notepad")
 
     ; Window Handle
-    ImagePutWindow(0x1234)          ; Recommended.
-    ImagePutWindow("ahk_id" 0x1234) ; For compatibility with AutoHotkey v1. 
+    ImagePutWindow(0x1234)
+    ImagePutWindow("ahk_id" 0x1234) ; Recommended for compatibility with AutoHotkey v1. 
 
     ; Window Class
     ImagePutWindow("ahk_exe" notepad)
