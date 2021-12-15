@@ -108,6 +108,9 @@ Future: ico, exe, dll
     ; Window Class
     ImagePutWindow("ahk_exe" notepad)
 
+    ; Active Window
+    ImagePutWindow("A")
+
 ## Output Functions
 
 ### ImagePutBase64(image, extension, quality)
