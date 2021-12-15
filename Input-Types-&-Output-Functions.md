@@ -157,7 +157,7 @@ xHotspot, yHotspot - Specify the cursor’s “click point” using x and y coor
 Returns `"A_Cursor"`. The image is set as the new cursor. Warning! Do not use a large image, as you risk being unable to use your computer.
 
     ; Sets an image as the cursor.
-    ImagePutCursor("cats.jpg")
+    ImagePutCursor("cats.jpg", 0, 0)
     Sleep 20000
     ImageDestroy(A_Cursor)
     ; DllCall("SystemParametersInfo", "uint", 20, "uint", 0, "ptr", 0, "uint", 2) ; Restore cursors
