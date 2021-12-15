@@ -103,7 +103,7 @@ Future: ico, exe, dll
 
     ; Window Handle
     ImagePutWindow(0x1234)
-    ImagePutWindow("ahk_id" 0x1234) ; Recommended for compatibility with AutoHotkey v1. 
+    ImagePutWindow("ahk_id" 0x1234) ; Recommended for safe checking of hwnd. 
 
     ; Window Class
     ImagePutWindow("ahk_exe" notepad)
