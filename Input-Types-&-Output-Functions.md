@@ -106,7 +106,7 @@ Future: ico, exe, dll
     ImagePutWindow("ahk_id" 0x1234) ; Recommended for safe checking of valid hwnd. 
 
     ; Window Class
-    ImagePutWindow("ahk_exe" notepad)
+    ImagePutWindow("ahk_class" notepad)
 
     ; Active Window
     ImagePutWindow("A")
