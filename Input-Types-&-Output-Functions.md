@@ -308,3 +308,5 @@ Because the output of many of these functions is so varied, there needs to be a 
 
     ; Compares three things.
     ImageEqual(A_Cursor, "cats.jpg", [0,0,100,100]) ; false
+
+Warning! When using ImageEqual to validate pointers, it is up to the user to ensure that they are valid! A critical error will be thrown for integer values outside of the range 0-4095 and 0-65535 for AutoHotkey v1 and v2 respectively. Using ImageEqual to check for valid monitor numbers is therefore safe. 
