@@ -280,7 +280,9 @@ Returns a window handle. Displays the image in a window. Very useful for debuggi
 
 ## Other Functions
 
-### ImageShow(image) Used to show an image on the screen, similar to ImagePutWindow except without the titlebar. 
+### ImageShow(image)
+
+Used to show an image on the screen, similar to ImagePutWindow except without the titlebar. 
 
 ### ImageDestroy(image)
 
