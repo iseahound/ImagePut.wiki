@@ -145,7 +145,7 @@ Returns a buffer object. This is a smart pointer that will automatically dispose
 
 ### ImagePutClipboard(image)
 
-Returns an empty string in v1. Returns the ClipboardAll() object in v2. The image is placed onto the clipboard.
+Returns an empty string in v1. Returns the ClipboardAll() object in v2. The image is placed onto the clipboard as a PNG stream and as a HBitmap.
 
     ; Copy the file onto the clipboard.
     ImagePutClipboard("cats.jpg")
