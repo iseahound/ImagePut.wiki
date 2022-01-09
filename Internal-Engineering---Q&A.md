@@ -30,5 +30,5 @@ A: No. Although it cannot be retrieved via `GetStockObject`, it can be retrieved
 
     ; Get a pointer to the mysterious stock bitmap.
     ; See: https://devblogs.microsoft.com/oldnewthing/20100416-00/?p=14313
-    MsgBox % ob2 := DllCall("CreateBitmap", "int", 0, "int", 0, "uint", 1, "uint", 1, "ptr", 0, "ptr")
+    MsgBox % obm := DllCall("CreateBitmap", "int", 0, "int", 0, "uint", 1, "uint", 1, "ptr", 0, "ptr")
 
