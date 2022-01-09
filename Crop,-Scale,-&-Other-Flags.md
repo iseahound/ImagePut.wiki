@@ -1,8 +1,10 @@
-## Format
+## Passing Custom Flags
 
-The format for passing flags is to use an object. Specify `image` as the type to cover all possible inputs. 
+Step 1. Use an object. Specify `image` as the type to cover all possible inputs. 
 
     ImagePutWindow({image: "cats.jpg", scale: 2})
+
+Done!
 
 ## Crop
 
