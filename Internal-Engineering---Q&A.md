@@ -57,3 +57,7 @@ Words:
 5) For the second trick we'll use something special, a hidden flag in GdipBitmapLockBits that lets us determine where the return data will be buffered. You see, we get to choose where the output of the function will be, and I choose to put it where my DIB is. Importantly, I set another flag to display the output data as PARGB, the same format as a DIB.
 6) Do the following in order: Create a DIB. Create a Bitmap. Lock the Bitmap and point the output to the DIB. Use Trick #1 - copy the pixels to the DIB, erasing any top-down/bottom-up distinctions. Use Trick #2 - Unlock the bits, which copies the 24-bit pARGB data in a DIB into 32-bit ARGB pixels.
 7) Clean up and return the bitmap.
+
+### Q: What is the subtle distinction between a MemoryStream and a Stream?
+
+A: MemoryStream are created by `SHCreateMemStream` and Streams from `CreateStreamOnHGlobal`. The subtle difference is that only regular streams can be locked to retrieve the hidden `HGLOBAL` supporting it. MemoryStreams have completely abstracted away the concept of physical memory backing the data. However, some smart people will attempt to call `GetHGlobalFromStream` on ImagePut stream outputs, so to maximize expectations, `GetHGlobalFromStream` will work on all stream outputs. Likewise, all incoming streams are never locked to memory. 
