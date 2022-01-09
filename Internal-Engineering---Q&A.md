@@ -71,7 +71,7 @@ Note how the second stream has a reference count of +1 the first stream. They ar
     p1 := ImagePutRandomAccessStream("https://picsum.photos/500")
     MsgBox % "pRandomAccessStream References: " GetRefCount(p1) ; Displays 1.
 
-    p2 := ImagePut.get_RandomAccessStream(p1)
+    p2 := get_RandomAccessStream(p1)
     ObjAddRef(p2)
     ObjAddRef(p2)
     ObjAddRef(p2)
@@ -79,7 +79,7 @@ Note how the second stream has a reference count of +1 the first stream. They ar
     ObjAddRef(p2)
     MsgBox % "First pStream References: " GetRefCount(p2) ; Displays 7.
 
-    p3 := ImagePut.get_RandomAccessStream(p1)
+    p3 := get_RandomAccessStream(p1)
     MsgBox % "Second pStream References: " GetRefCount(p3) ; Displays 8.
 
     GetRefCount(p) {
@@ -87,12 +87,18 @@ Note how the second stream has a reference count of +1 the first stream. They ar
         return ObjRelease(p)
     }
 
+    get_RandomAccessStream(image) {
+        DllCall("ole32\CLSIDFromString", "wstr", "{0000000C-0000-0000-C000-000000000046}", "ptr", &CLSID := VarSetCapacity(CLSID, 16), "uint")
+        DllCall("ShCore\CreateStreamOverRandomAccessStream", "ptr", image, "ptr", &CLSID, "ptr*", pStream:=0, "uint")
+        return pStream
+    }
+
 Yet creating a RandomAccessStream over a Stream returns a new RandomAccessStream each time! Each RandomAccessStream starts with a reference count of 1.
 
     p1 := ImagePutStream("https://picsum.photos/500")
     MsgBox % "pStream References: " GetRefCount(p1) ; Displays 1. 
 
-    p2 := ImagePut.set_RandomAccessStream(p1)
+    p2 := set_RandomAccessStream(p1)
     ObjAddRef(p2)
     ObjAddRef(p2)
     ObjAddRef(p2)
@@ -100,10 +106,21 @@ Yet creating a RandomAccessStream over a Stream returns a new RandomAccessStream
     ObjAddRef(p2)
     MsgBox % "First pRandomAccessStream References: " GetRefCount(p2) ; Displays 6. 
 
-    p3 := ImagePut.set_RandomAccessStream(p1)
+    p3 := set_RandomAccessStream(p1)
     MsgBox % "Second pRandomAccessStream References: " GetRefCount(p3) ; Displays 1. 
 
     GetRefCount(p) {
         ObjAddRef(p)
         return ObjRelease(p)
+    }
+
+    set_RandomAccessStream(pStream) {
+        DllCall("ole32\CLSIDFromString", "wstr", "{905A0FE1-BC53-11DF-8C49-001E4FC686DA}", "ptr", &CLSID := VarSetCapacity(CLSID, 16), "uint")
+        DllCall("ShCore\CreateRandomAccessStreamOverStream"
+                    ,    "ptr", pStream
+                    ,   "uint", BSOS_PREFERDESTINATIONSTREAM := 1
+                    ,    "ptr", &CLSID
+                    ,   "ptr*", pRandomAccessStream:=0
+                    ,   "uint")
+        return pRandomAccessStream
     }
