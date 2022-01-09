@@ -20,13 +20,15 @@ If any of these values are percentages, they should be entered as strings. The f
 
     ImagePutWindow({image: 0, crop: ["-10%", "-10%", "-10%", "-10%"]})
 
+Erroneous values that are out of bounds will be substituted with default values. For example, if you want to crop all files in a folder to 500 x 500 pixels, and one of your inputs is an image of the size 200 x 300, that file will not be cropped.
+
 ## Scale
 
 The scaling algorithm uses GDI+ HighQualityBicubic. This can be a real number starting from zero. 
 
     ImagePutWindow({image: 0, scale: 2.5}) ; Scale by a factor of 2.5x. 
 
-To scale to a specific width and height, use a 2-member array. 
+To scale to a specific width and height, use a 2-member array. Width and height must be integer values.
 
     ImagePutWindow({image: 0, scale: [640, 480]}) ; Resize to 640 x 480. 
 
