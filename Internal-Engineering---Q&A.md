@@ -124,3 +124,5 @@ Yet creating a RandomAccessStream over a Stream returns a new RandomAccessStream
                     ,   "uint")
         return pRandomAccessStream
     }
+
+Q: What happens when multiple bitmaps are created from a single stream?. 
