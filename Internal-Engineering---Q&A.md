@@ -68,26 +68,26 @@ A: A RandomAccessStream is always created over a Stream despite any attempt to i
 
 Note how the second stream has a reference count of +1 the first stream. They are the same stream!
 
-        p1 := ImagePutRandomAccessStream("https://picsum.photos/500")
-        MsgBox % "pRandomAccessStream References: " GetRefCount(p1) ; Displays 1.
+    p1 := ImagePutRandomAccessStream("https://picsum.photos/500")
+    MsgBox % "pRandomAccessStream References: " GetRefCount(p1) ; Displays 1.
 
-        p2 := ImagePut.get_RandomAccessStream(p1)
-        ObjAddRef(p2)
-        ObjAddRef(p2)
-        ObjAddRef(p2)
-        ObjAddRef(p2)
-        ObjAddRef(p2)
-        MsgBox % "First pStream References: " GetRefCount(p2) ; Displays 7.
+    p2 := ImagePut.get_RandomAccessStream(p1)
+    ObjAddRef(p2)
+    ObjAddRef(p2)
+    ObjAddRef(p2)
+    ObjAddRef(p2)
+    ObjAddRef(p2)
+    MsgBox % "First pStream References: " GetRefCount(p2) ; Displays 7.
 
-        p3 := ImagePut.get_RandomAccessStream(p1)
-        MsgBox % "Second pStream References: " GetRefCount(p3) ; Displays 8.
+    p3 := ImagePut.get_RandomAccessStream(p1)
+    MsgBox % "Second pStream References: " GetRefCount(p3) ; Displays 8.
 
-        GetRefCount(p) {
-            ObjAddRef(p)
-            return ObjRelease(p)
-        }
+    GetRefCount(p) {
+        ObjAddRef(p)
+        return ObjRelease(p)
+    }
 
-    Yet creating a RandomAccessStream over a Stream returns a new RandomAccessStream each time!
+Yet creating a RandomAccessStream over a Stream returns a new RandomAccessStream each time! Each RandomAccessStream starts with a reference count of 1.
 
     p1 := ImagePutStream("https://picsum.photos/500")
     MsgBox % "pStream References: " GetRefCount(p1) ; Displays 1. 
