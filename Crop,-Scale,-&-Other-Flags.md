@@ -4,7 +4,7 @@ Step 1. Use an object. Specify `image` as the type to cover all possible inputs.
 
     ImagePutWindow({image: "cats.jpg", scale: 2})
 
-Done!
+Step 2. Done!
 
 ## Crop
 
