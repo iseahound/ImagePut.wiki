@@ -129,6 +129,28 @@ Yet creating a RandomAccessStream over a Stream returns a new RandomAccessStream
 
 A: Each created bitmap increments the reference count of the stream by 3. The resulting bitmap is a wrapper around the stream. Image data is only copied on `LockBits` with the read flag set, in addition to being drawn on through a graphics object. When copying image data from the stream to the bitmap's internal buffer, the stream is locked. 
 
+### Q: How to clone a bitmap?
+
+A: Call `CloneImageArea` on the bitmap to preserve the original image pixel format. Note that cloning creates a wrapper. See: https://stackoverflow.com/a/13935966
+
+### Q: How to push image data into a bitmap?
+
+A: To force the read operation immediately after bitmap creation call `GdipImageForceValidation`. Note that this operation fails silently if not called immediately.
+
+    ; Incorrect. The following code will fail.
+    pStream := ImagePutStream("https://picsum.photos/500")
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap1:=0)
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap2:=0)
+    DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap1)
+    DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap2)
+
+    ; Correct. Validation must be collated to each creation of the bitmap.
+    pStream := ImagePutStream("https://picsum.photos/500")
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap1:=0)
+    DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap1)
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap2:=0)
+    DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap2)
+
 ### Q: What happens when multiple bitmaps are created from a single stream?
 
-A: 
+A: A data race occurs if multiple bitmaps pointing to the same stream are accessed simultaneously. The cause of this is that the copying operation is interrupted by subsequent copying operations, and those original operations are never completed. 
