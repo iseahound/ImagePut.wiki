@@ -137,14 +137,16 @@ A: Call `CloneImageArea` on the bitmap to preserve the original image pixel form
 
 A: To force the read operation immediately after bitmap creation call `GdipImageForceValidation`. Note that this operation fails silently if not called immediately.
 
-    ; Incorrect. The following code will fail.
+Incorrect. The following code will fail.
+
     pStream := ImagePutStream("https://picsum.photos/500")
     DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap1:=0)
     DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap2:=0)
     DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap1)
     DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap2)
 
-    ; Correct. Validation must be collated to each creation of the bitmap.
+Correct. Validation must be collated to each creation of the bitmap.
+
     pStream := ImagePutStream("https://picsum.photos/500")
     DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap1:=0)
     DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap1)
