@@ -125,4 +125,10 @@ Yet creating a RandomAccessStream over a Stream returns a new RandomAccessStream
         return pRandomAccessStream
     }
 
-Q: What happens when multiple bitmaps are created from a single stream?. 
+### Q: How does creating a bitmap from a stream work?
+
+A: Each created bitmap increments the reference count of the stream by 3. The resulting bitmap is a wrapper around the stream. Image data is only copied on `LockBits` with the read flag set, in addition to being drawn on through a graphics object. When copying image data from the stream to the bitmap's internal buffer, the stream is locked. 
+
+### Q: What happens when multiple bitmaps are created from a single stream?
+
+A: 
