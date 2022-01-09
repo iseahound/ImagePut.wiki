@@ -60,4 +60,31 @@ Words:
 
 ### Q: What is the subtle distinction between a MemoryStream and a Stream?
 
-A: MemoryStream are created by `SHCreateMemStream` and Streams from `CreateStreamOnHGlobal`. The subtle difference is that only regular streams can be locked to retrieve the hidden `HGLOBAL` supporting it. MemoryStreams have completely abstracted away the concept of physical memory backing the data. However, some smart people will attempt to call `GetHGlobalFromStream` on ImagePut stream outputs, so to maximize expectations, `GetHGlobalFromStream` will work on all stream outputs. Likewise, all incoming streams are never locked to memory. 
+A: MemoryStream are created by `SHCreateMemStream` and Streams from `CreateStreamOnHGlobal`. The subtle difference is that only regular streams can be locked to retrieve the hidden `HGLOBAL` supporting it. MemoryStreams have completely abstracted away the concept of physical memory backing the data. However, some smart people will attempt to call `GetHGlobalFromStream` on ImagePut stream outputs, so to maximize expectations, `GetHGlobalFromStream` will work on all stream outputs. Likewise, all incoming streams are never locked to memory, permitting MemoryStream inputs. 
+
+### Q: How does reference counting work with Streams and RandomAccessStreams?
+
+A: A RandomAccessStream is always created over a Stream despite any attempt to imply otherwise. So, when creating a Stream from a RandomAccessStream, the internal stream is returned. As such, this internal stream always starts with a reference count of 2, 1 for the RandomAccessStream, and another for itself. 
+
+Note how the second stream has a reference count of +1 the first stream. They are the same stream!
+
+    p1 := ImagePutRandomAccessStream("https://picsum.photos/500")
+    MsgBox % "pRandomAccessStream References: " GetRefCount(p1)
+
+    p2 := ImagePut.get_RandomAccessStream(p1)
+    ObjAddRef(p2)
+    ObjAddRef(p2)
+    ObjAddRef(p2)
+    ObjAddRef(p2)
+    ObjAddRef(p2)
+    MsgBox % "First pStream References: " GetRefCount(p2)
+
+    p3 := ImagePut.get_RandomAccessStream(p1)
+    MsgBox % "Second pStream References: " GetRefCount(p3)
+
+    GetRefCount(p) {
+        ObjAddRef(p)
+        return ObjRelease(p)
+    }
+
+
