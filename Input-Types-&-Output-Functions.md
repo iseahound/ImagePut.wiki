@@ -257,7 +257,7 @@ extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be wri
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
-Returns an IStream interface pointer.
+Returns an IStream interface pointer. Do not call `GlobalFree`, ObjRelease will free the underlying memory when the reference count reaches zero. 
 
     ; Create an IStream interface.
     pStream := ImagePutStream("cats.jpg")
