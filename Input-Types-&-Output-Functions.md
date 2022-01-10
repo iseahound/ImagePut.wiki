@@ -264,7 +264,7 @@ Returns an IStream interface pointer. Do not call `GlobalFree`, ObjRelease will 
 
 ### ImagePutWallpaper(image)
 
-Returns `"wallpaper"`. Sets the image as the wallpaper. Your desktop personalization settings determines if the image will be stretched, filled, fitted, tiled, centered, or spanned.
+Returns `"wallpaper"`. Sets the image as the wallpaper. Your desktop personalization settings determines if the image will be stretched, filled, fitted, centered, tiled or spanned.
 
     ; Set a temporary wallpaper.
     ImagePutWallpaper("cats.jpg")
