@@ -140,7 +140,7 @@ A: Call `GdipImageForceValidation` after bitmap creation. This operation fails s
 The following code will fail silently. All `DllCall`s return 0 indicating success. This outcome will not change even if sleeps are added between lines, or asynchronous non-blocking timers are used. 
 
     ; Incorrect code. 
-pStream := ImagePutStream("https://picsum.photos/500")
+    pStream := ImagePutStream("https://picsum.photos/500")
     DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap1:=0)
     DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap2:=0)
     DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap1)
