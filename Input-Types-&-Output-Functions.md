@@ -269,20 +269,28 @@ Returns `"wallpaper"`. Sets the image as the wallpaper. Your desktop personaliza
     ; Set a temporary wallpaper.
     ImagePutWallpaper("cats.jpg")
 
-### ImagePutWindow(image, title)
+### ImagePutWindow(image, title, pos, style, styleEx, parent)
 
-title - A string to be displayed on the titlebar.
+title - A string to be shown on the titlebar.
 
-Returns a window handle. Displays the image in a window. Very useful for debugging.
+pos - An `[x,y,w,h]` coordinate array with optional elements describes the initial window position. 
+
+style - A hexadecimal value describing the window style. 
+
+styleEx - A hexadecimal value describing the extended window style.
+
+parent - The hwnd of the parent window. Defaults to A_ScriptHwnd.  
+
+Returns a window handle. Displays the image in a window on a transparent background with a titlebar surrounded by a thin border. Move the window by dragging the image. Right click the window to close. Scales to fit the primary screen.
 
     ; Show the image.
     ImagePutWindow("cats.jpg")
 
 ## Other Functions
 
-### ImageShow(image)
+### ImageShow(image, title, pos, style, styleEx, parent)
 
-Used to show an image on the screen, similar to ImagePutWindow except without the titlebar. 
+Returns a window handle. Shows the image on screen without a titlebar or borders. See ImagePutWindow. 
 
 ### ImageDestroy(image)
 
