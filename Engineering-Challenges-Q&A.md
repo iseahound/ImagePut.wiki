@@ -60,7 +60,7 @@ Words:
 
 ### Q: What is the subtle distinction between a MemoryStream and a Stream?
 
-A: MemoryStream are created by `SHCreateMemStream` and Streams from `CreateStreamOnHGlobal`. The subtle difference is that only regular streams can be locked to retrieve the hidden `HGLOBAL` supporting it. MemoryStreams have completely abstracted away the concept of physical memory backing the data. However, some smart people will attempt to call `GetHGlobalFromStream` on ImagePut stream outputs, so to maximize expectations, `GetHGlobalFromStream` will work on all stream outputs. Likewise, all incoming streams are never locked to memory, permitting MemoryStream inputs. 
+A: MemoryStream are created by `SHCreateMemStream` and Streams from `CreateStreamOnHGlobal`. The subtle difference is that only regular streams can be locked to retrieve the hidden `HGLOBAL` supporting it. MemoryStreams have completely abstracted away the concept of physical memory backing the data. However, some smart people will attempt to call `GetHGlobalFromStream` on ImagePut stream outputs, so to maximize expectations, all stream outputs will be regular Streams. Likewise, all incoming streams are never locked to memory, permitting MemoryStream inputs. 
 
 ### Q: How does reference counting work with Streams and RandomAccessStreams?
 
