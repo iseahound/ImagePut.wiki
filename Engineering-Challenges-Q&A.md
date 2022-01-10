@@ -137,13 +137,15 @@ A: Call `CloneImageArea` on the bitmap to preserve the original image pixel form
 
 A: To force the read operation immediately after bitmap creation call `GdipImageForceValidation`. Note that this operation fails silently if not called immediately.
 
-Incorrect. The following code will fail.
+Incorrect. The following code will fail silently. All `DllCall`s return 0 indicating success. This outcome will not change even if sleeps are added between lines, or asynchronous non-blocking timers are used. 
 
     pStream := ImagePutStream("https://picsum.photos/500")
     DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap1:=0)
     DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap2:=0)
     DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap1)
     DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap2)
+    ImagePut.show(pBitmap1, "1")
+    ImagePut.show(pBitmap2, "2") ; This image is corrupted or blurred.
 
 Correct. Validation must be collated to each creation of the bitmap.
 
@@ -152,6 +154,10 @@ Correct. Validation must be collated to each creation of the bitmap.
     DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap1)
     DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap2:=0)
     DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap2)
+    ImagePut.show(pBitmap1, "1")
+    ImagePut.show(pBitmap2, "2")
+
+Note that the second bitmap is corrupted / blurred. This implies that the first bitmap has the superior lock (?). It is unknown why the first bitmap is not corrupted, as I expected. (The use of ImagePut.show() over ImagePutShow() bypasses the use of `CloneImage` on the input bitmap.)
 
 ### Q: What happens when multiple bitmaps are created from a single stream?
 
