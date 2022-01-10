@@ -135,11 +135,12 @@ A: Call `CloneImageArea` on the bitmap to preserve the original image pixel form
 
 ### Q: How to push image data into a bitmap?
 
-A: To force the read operation immediately after bitmap creation call `GdipImageForceValidation`. Note that this operation fails silently if not called immediately.
+A: Call `GdipImageForceValidation` after bitmap creation. This operation fails silently if not called immediately following bitmap creation. 
 
-Incorrect. The following code will fail silently. All `DllCall`s return 0 indicating success. This outcome will not change even if sleeps are added between lines, or asynchronous non-blocking timers are used. 
+The following code will fail silently. All `DllCall`s return 0 indicating success. This outcome will not change even if sleeps are added between lines, or asynchronous non-blocking timers are used. 
 
-    pStream := ImagePutStream("https://picsum.photos/500")
+    ; Incorrect code. 
+pStream := ImagePutStream("https://picsum.photos/500")
     DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap1:=0)
     DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap2:=0)
     DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap1)
