@@ -1,4 +1,4 @@
-## Problems encountered when writing ImagePut
+## Challenges encountered when developing ImagePut
 
 ### Q: Why does the following regex `([a])+` fail for long strings? 
 
@@ -125,6 +125,12 @@ Yet creating a RandomAccessStream over a Stream returns a new RandomAccessStream
         return pRandomAccessStream
     }
 
+### Q: What is an image and what is a bitmap?
+
+A: Within the context of GDI+, an image is either a metafile or a bitmap. Under the Liskov substitution principle, all image functions work on bitmaps. 
+
+For this project, an image is a base64, stream, clipboard, file, etc. And a bitmap refers to a GDI+ bitmap and a hbitmap to a GDI bitmap. Occasionally the BMP file format which is closely related to an hbitmap may pop up as well.  
+
 ### Q: How does creating a bitmap from a stream work?
 
 A: Each created bitmap increments the reference count of the stream by 3. The resulting bitmap is a wrapper around the stream. Image data is only copied on `LockBits` with the read flag set, in addition to being drawn on through a graphics object. When copying image data from the stream to the bitmap's internal buffer, the stream is locked. 
@@ -132,6 +138,16 @@ A: Each created bitmap increments the reference count of the stream by 3. The re
 ### Q: How to clone a bitmap?
 
 A: Call `CloneImageArea` on the bitmap to preserve the original image pixel format. Note that cloning creates a wrapper. See: https://stackoverflow.com/a/13935966
+
+### Q: Can the original bitmap be deleted before the clone?
+
+A: Yes! This isn't C#, where there is a lock on the original bitmap.
+
+    ImagePut.gdiplusStartup()
+    DllCall("gdiplus\GdipCreateBitmapFromFile", "wstr", "cats.jpg", "ptr*", pBitmap:=0)
+    DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap, "ptr*", pBitmapClone:=0)
+    DllCall("gdiplus\GdipDisposeImage", "ptr", pBitmap)
+    ImagePut.show(pBitmapClone)
 
 ### Q: How to push image data into a bitmap?
 
