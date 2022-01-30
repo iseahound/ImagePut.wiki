@@ -139,6 +139,17 @@ A: Each created bitmap increments the reference count of the stream by 3. The re
 
 A: Call `CloneImageArea` on the bitmap to preserve the original image pixel format. Note that cloning creates a wrapper. See: https://stackoverflow.com/a/13935966
 
+### Q: Can I clone a bitmap clone?
+
+A: Yes! In fact, clones of clones reference the original. 
+
+    pStream := ImagePutStream("https://picsum.photos/500")
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap1:=0)
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap2:=0)
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap3:=0)
+
+Although the 3 bitmaps above are not equal, you can clone them, and they will somehow reference the original stream.
+
 ### Q: Can the original bitmap be deleted before the clone?
 
 A: Yes! This isn't C#, where there is a lock on the original bitmap.
@@ -147,11 +158,11 @@ A: Yes! This isn't C#, where there is a lock on the original bitmap.
     DllCall("gdiplus\GdipCreateBitmapFromFile", "wstr", "cats.jpg", "ptr*", pBitmap:=0)
     DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap, "ptr*", pBitmapClone:=0)
     DllCall("gdiplus\GdipDisposeImage", "ptr", pBitmap)
-    ImagePut.show(pBitmapClone)
+    ImagePut.Show(pBitmapClone)
 
 ### Q: How to push image data into a bitmap?
 
-A: Call `GdipImageForceValidation` after bitmap creation. This operation fails silently if not called immediately following bitmap creation. 
+A: Call `GdipImageForceValidation` immediately after bitmap creation. This operation fails silently if not called immediately following bitmap creation. 
 
 The following code will fail silently. All `DllCall`s return 0 indicating success. This outcome will not change even if sleeps are added between lines, or asynchronous non-blocking timers are used. 
 
@@ -161,8 +172,8 @@ The following code will fail silently. All `DllCall`s return 0 indicating succes
     DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap2:=0)
     DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap1)
     DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap2)
-    ImagePut.show(pBitmap1, "1")
-    ImagePut.show(pBitmap2, "2") ; This image is corrupted or blurred.
+    ImagePut.Show(pBitmap1, "1") ; ImagePut.Show() does not clone the bitmap.
+    ImagePut.Show(pBitmap2, "2") ; This image is corrupted or blurred.
 
 Correct. Validation must be collated to each creation of the bitmap.
 
@@ -171,11 +182,26 @@ Correct. Validation must be collated to each creation of the bitmap.
     DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap1)
     DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap2:=0)
     DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap2)
-    ImagePut.show(pBitmap1, "1")
-    ImagePut.show(pBitmap2, "2")
+    ImagePut.Show(pBitmap1, "1") ; ImagePut.Show() does not clone the bitmap.
+    ImagePut.Show(pBitmap2, "2")
 
-Note that the second bitmap is corrupted / blurred. This implies that the first bitmap has the superior lock (?). It is unknown why the first bitmap is not corrupted, as I expected. (The use of ImagePut.show() over ImagePutShow() bypasses the use of `CloneImage` on the input bitmap.)
+Note that the second bitmap is corrupted / blurred. This implies that the first bitmap has the superior lock (?). It is unknown why the first bitmap is not corrupted, as I expected. (The use of ImagePut.Show() over ImagePutShow() bypasses the use of `CloneImage` on the input bitmap.)
 
 ### Q: What happens when multiple bitmaps are created from a single stream?
 
-A: A data race occurs if multiple bitmaps pointing to the same stream are accessed simultaneously. The cause of this is that the copying operation is interrupted by subsequent copying operations, and those original operations are never completed. 
+A: Each bitmap after the first contains corrupted image data. To regain the original image data as long as the stream is still alive, create a clone of the given bitmap. 
+
+    pStream := ImagePutStream("https://picsum.photos/500")
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap1:=0)
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap2:=0) ; Corrupted
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap3:=0) ; Corrupted
+    DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap, "ptr*", pClone1:=0)
+    DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap, "ptr*", pClone2:=0)
+    DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap, "ptr*", pClone3:=0)
+    ImagePut.Show(pBitmap1, "1") ; ImagePut.Show() does not clone the bitmap.
+    ImagePut.Show(pBitmap2, "2")
+    ImagePut.Show(pBitmap3, "3")
+    ImagePut.Show(pClone1, "Clone 1")
+    ImagePut.Show(pClone2, "Clone 2")
+    ImagePut.Show(pClone3, "Clone 1")
+    
