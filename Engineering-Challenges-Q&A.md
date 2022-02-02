@@ -204,4 +204,8 @@ A: Each bitmap after the first contains corrupted image data. To regain the orig
     ImagePut.Show(pClone1, "Clone 1")
     ImagePut.Show(pClone2, "Clone 2")
     ImagePut.Show(pClone3, "Clone 1")
+
+### Q: Can a DC or a BITMAP be retrieved from a Graphics object?
+
+A: Yes, but they will be write-only as a graphics object is write-only. Any drawn pixels cannot be retrieved.
     
