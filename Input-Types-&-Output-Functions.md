@@ -180,13 +180,13 @@ Returns `"desktop"`. Creates an invisible window behind the desktop icons contai
 
 ### ImagePutFile(image, filepath, quality)
 
-filepath - If the directory is omitted, defaults to A_ScriptDir. If the file name is omitted, defaults to the current time. If the extension is omitted, defaults to the original extension or PNG if otherwise. You may use an output directory such as `D:\Pictures\` with an ending backslash to place all pictures inside that directory. You may also use an output directory in combination with an extension such as `D:\Pictures\.gif` to convert all pictures to GIF. If the folder does not exist it will be created. If the file name is an extension such as `D:\Pictures\gif` then the filename also defaults to the current time.
+filepath - If the directory is omitted, defaults to A_ScriptDir. If the filename is omitted, defaults to the current time. If the filename is `0` or `1`, filenames will be an ascending sequence of natural numbers. All other filenames with the exception of `""`, `0`, and `1` will overwrite existing files. If the extension is omitted, defaults to the original encoding or PNG if no encoding is specifed. An output directory such as `D:\Pictures\` with an ending backslash will place all pictures inside that directory. An output directory can be used in combination with a file extension such as `D:\Pictures\.gif` to output all GIF conversions to that directory. If the folder does not exist it will be created. If the file name is an extension such as `D:\Pictures\gif` then the filename also defaults to the current time.
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
 Returns the filepath.
 
-    ; Create a file.
+    ; Create a file using the current timestamp.
     ImagePutFile("cats.jpg")
 
     ; Create a file inside a directory.
