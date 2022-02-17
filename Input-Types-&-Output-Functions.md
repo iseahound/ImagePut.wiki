@@ -62,7 +62,7 @@ Future: ico, exe, dll
     ImagePutWindow(1) ; First monitor
     ImagePutWindow(2) ; Second monitor
 
-**pdf** - A pdf file can be either a file path or a url (slow) ending in `.pdf`. 
+**pdf** - A pdf file can be either a file path or a url (slow) ending in `.pdf`.
 
     ; Process a PDF document.
     ImagePutWindow("document.pdf")
@@ -103,7 +103,7 @@ Future: ico, exe, dll
 
     ; Window Handle
     ImagePutWindow(0x1234)
-    ImagePutWindow("ahk_id" 0x1234) ; Recommended for safe checking of valid hwnd. 
+    ImagePutWindow("ahk_id" 0x1234) ; Recommended for safe checking of valid hwnd.
 
     ; Window Class
     ImagePutWindow("ahk_class" notepad)
@@ -190,11 +190,11 @@ Returns the filepath.
     ImagePutFile("cats.jpg")
 
     ; Create a file using numbers starting from 0 or 1.
-    ImagePutFile("cats.jpg", 0) ; or 1.
-    ImagePutFile("cats.jpg", "0.gif") ; or 1. 
+    ImagePutFile("cats.jpg", 0) ; or 1
+    ImagePutFile("cats.jpg", "0.gif") ; or "1.gif"
 
     ; Create a file inside a directory.
-    ImagePutFile("cats.jpg", "pics\") ; Ending backslash is required for new directories.
+    ImagePutFile("cats.jpg", "pics\") ; Ending backslash is required to create new directories.
 
     ; Create a file inside a directory as a GIF.
     ImagePutFile("cats.jpg", "pics\.gif") ; or "pics\gif"
@@ -261,7 +261,7 @@ extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be wri
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
-Returns an IStream interface pointer. Do not call `GlobalFree`, ObjRelease will free the underlying memory when the reference count reaches zero. 
+Returns an IStream interface pointer. Do not call `GlobalFree`, ObjRelease will free the underlying memory when the reference count reaches zero.
 
     ; Create an IStream interface.
     pStream := ImagePutStream("cats.jpg")
@@ -277,13 +277,13 @@ Returns `"wallpaper"`. Sets the image as the wallpaper. Your desktop personaliza
 
 title - A string to be shown on the titlebar.
 
-pos - An `[x,y,w,h]` coordinate array with optional elements describes the initial window position. 
+pos - An `[x,y,w,h]` coordinate array with optional elements describes the initial window position.
 
-style - A hexadecimal value describing the window style. 
+style - A hexadecimal value describing the window style.
 
 styleEx - A hexadecimal value describing the extended window style.
 
-parent - The hwnd of the parent window. Defaults to A_ScriptHwnd.  
+parent - The hwnd of the parent window. Defaults to A_ScriptHwnd.
 
 Returns a window handle. Displays the image in a window on a transparent background with a titlebar surrounded by a thin border. Move the window by dragging the image. Right click the window to close. Scales to fit the primary screen.
 
@@ -294,7 +294,7 @@ Returns a window handle. Displays the image in a window on a transparent backgro
 
 ### ImageShow(image, title, pos, style, styleEx, parent)
 
-Returns a window handle. Shows the image on screen without a titlebar or borders. See ImagePutWindow. 
+Returns a window handle. Shows the image on screen without a titlebar or borders. See ImagePutWindow.
 
 ### ImageDestroy(image)
 
@@ -325,4 +325,4 @@ Because the output of many of these functions is so varied, there needs to be a 
     ; Compares three things.
     ImageEqual(A_Cursor, "cats.jpg", [0,0,100,100]) ; false
 
-Warning! When using ImageEqual to validate pointers, it is up to the user to ensure that they are valid! A critical error will be thrown for integer values outside of the range 0-4095 and 0-65535 for AutoHotkey v1 and v2 respectively. Using ImageEqual to check for valid monitor numbers is therefore safe. 
+Warning! When using ImageEqual to validate pointers, it is up to the user to ensure that they are valid! A critical error will be thrown for integer values outside of the range 0-4095 and 0-65535 for AutoHotkey v1 and v2 respectively. Using ImageEqual to check for valid monitor numbers is therefore safe.
