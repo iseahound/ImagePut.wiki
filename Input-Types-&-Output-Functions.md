@@ -290,7 +290,7 @@ Returns a window handle. Displays the image in a window on a transparent backgro
     ; Show the image.
     ImagePutWindow("cats.jpg")
 
-## Other Functions
+## Additional Functions
 
 ### ImageShow(image, title, pos, style, styleEx, parent)
 
