@@ -226,4 +226,10 @@ A: Yes, but they will be write-only as a graphics object is write-only. Any draw
         return pBitmap
     }
 
-A: No, it's actually a little slower than using GlobalAlloc and CreateStreamOnHGlobal.
+A: In order of fastest to slowest:
+
+1. GlobalAlloc and CreateStreamOnHGlobal.
+2. SHCreateStreamOnFileEx
+3. GdipCreateBitmapFromFile
+
+#3 was rather surprising!
