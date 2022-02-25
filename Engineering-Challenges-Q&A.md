@@ -209,3 +209,21 @@ A: Each bitmap after the first contains corrupted image data. To regain the orig
 
 A: Yes, but they will be write-only as a graphics object is write-only. Any drawn pixels cannot be retrieved.
     
+
+### Q: Is SHCreateStreamOnFileEx fast?
+
+    from_file(filepath) {
+        DllCall("shlwapi\SHCreateStreamOnFileEx"
+                    ,   "wstr", filepath
+                    ,   "uint", 0               ; STGM_READ | STGM_FAILIFTHERE
+                    ,   "uint", 0x80            ; FILE_ATTRIBUTE_NORMAL
+                    ,    "int", False           ; fCreate should be False to open the file.
+                    ,    "ptr", 0               ; pstmTemplate (reserved)
+                    ,   "ptr*", pFileStream:=0
+                    ,   "uint")
+        DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pFileStream, "ptr*", pBitmap:=0)
+        ObjRelease(pFileStream)
+        return pBitmap
+    }
+
+A: No, it's actually slower than using GlobalAlloc and CreateStreamOnHGlobal.
