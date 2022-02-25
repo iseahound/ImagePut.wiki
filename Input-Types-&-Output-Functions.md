@@ -296,6 +296,14 @@ Returns a window handle. Displays the image in a window on a transparent backgro
 
 Returns a window handle. Shows the image on screen without a titlebar or borders. See ImagePutWindow.
 
+### ImageWidth(image)
+
+Returns the image width.
+
+### ImageHeight(image)
+
+Returns the image height.
+
 ### ImageDestroy(image)
 
 This function can be used with the return value of any of the above functions to clean up any effects.
