@@ -210,7 +210,7 @@ A: Each bitmap after the first contains corrupted image data. To regain the orig
 A: Yes, but they will be write-only as a graphics object is write-only. Any drawn pixels cannot be retrieved.
     
 
-### Q: Is SHCreateStreamOnFileEx fast?
+### Q: Is SHCreateStreamOnFileEx the fastest way to convert a file to a bitmap?
 
     from_file(filepath) {
         DllCall("shlwapi\SHCreateStreamOnFileEx"
