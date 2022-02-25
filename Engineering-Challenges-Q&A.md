@@ -226,4 +226,4 @@ A: Yes, but they will be write-only as a graphics object is write-only. Any draw
         return pBitmap
     }
 
-A: No, it's actually slower than using GlobalAlloc and CreateStreamOnHGlobal.
+A: No, it's actually a little slower than using GlobalAlloc and CreateStreamOnHGlobal.
