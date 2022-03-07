@@ -136,7 +136,7 @@ Returns a GDI+ bitmap pointer. You are responsible for calling `ImageDestroy()` 
 
 Note: The fastest way to reduce overhead is by calling the internal ImagePut function. 
 
-    pBitmap := ImagePutBitmap("cats.jpg")        ; 1500 fps
+    pBitmap := ImagePutBitmap("cats.jpg")        ; 1500 fps (same speed as ImagePutBuffer)
     pBitmap := ImagePutBitmap({file:"cats.jpg"}) ; 2600 fps (skip inference)
     pBitmap := ImagePut.from_file("cats.jpg")    ; 4356 fps (built-in function)
 
