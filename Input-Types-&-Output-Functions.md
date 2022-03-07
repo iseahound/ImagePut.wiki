@@ -134,6 +134,12 @@ Returns a GDI+ bitmap pointer. You are responsible for calling `ImageDestroy()` 
     ImagePutWindow(pBitmap)               ; Show the image
     ImageDestroy(pBitmap)                 ; Dispose the bitmap
 
+Note: The fastest way to reduce overhead is by calling the internal ImagePut function. 
+
+    pBitmap := ImagePutBitmap("cats.jpg")        ; 1500 fps
+    pBitmap := ImagePutBitmap({file:"cats.jpg"}) ; 2600 fps (skip inference)
+    pBitmap := ImagePut.from_file("cats.jpg")    ; 4356 fps (built-in function)
+
 ### ImagePutBuffer(image)
 
 Returns a buffer object. This is a smart pointer that will automatically dispose of the bitmap when the variable is freed. It also contains its own GDI+ scope, so any calls to `pToken := Gdip_Startup()` or `ImagePut.gdiplusStartup()` are unnecessary. Access the raw pointer via `buffer.pBitmap`.
