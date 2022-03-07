@@ -226,9 +226,7 @@ A: Yes, but they will be write-only as a graphics object is write-only. Any draw
         return pBitmap
     }
 
-A: No! Use a simple GlobalAlloc instead.
-
-In order of fastest to slowest:
+A: No! In order of fastest to slowest:
 
 1. GlobalAlloc and CreateStreamOnHGlobal.
 2. SHCreateStreamOnFileEx
