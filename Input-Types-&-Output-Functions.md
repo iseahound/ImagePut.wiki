@@ -134,7 +134,7 @@ Returns a GDI+ bitmap pointer. You are responsible for calling `ImageDestroy()` 
     ImagePutWindow(pBitmap)               ; Show the image
     ImageDestroy(pBitmap)                 ; Dispose the bitmap
 
-Note: The fastest way to reduce overhead is by calling the internal ImagePut function. 
+Note: The fastest way to reduce overhead is by calling the internal ImagePut.from_XXX function. 
 
     pBitmap := ImagePutBitmap("cats.jpg")        ; 1500 fps (same speed as ImagePutBuffer)
     pBitmap := ImagePutBitmap({file:"cats.jpg"}) ; 2600 fps (skip inference)
