@@ -157,7 +157,7 @@ Returns a buffer object. This is a smart pointer that will automatically dispose
 
 ### ImagePutClipboard(image)
 
-Returns an empty string in AutoHotkey v1, and the ClipboardAll() object in AutoHotkey v2. The image is placed onto the clipboard as a PNG stream with transparency and as a bottom-up hBitmap.
+Returns an empty string in AutoHotkey v1, and the ClipboardAll() object in AutoHotkey v2. The image is placed onto the clipboard twice, once as a PNG stream supporting transparency and another as a bottom-up hBitmap.
 
     ; Saves the file onto the clipboard.
     ImagePutClipboard("cats.jpg")
@@ -166,7 +166,9 @@ Returns an empty string in AutoHotkey v1, and the ClipboardAll() object in AutoH
 
 xHotspot, yHotspot - Specify the cursor’s “click point” using x and y coordinates. The default value is the center of the image.
 
-Returns `"A_Cursor"`. The image is set as the new cursor. Warning! Do not use a large image, as you risk being unable to use your computer.
+Returns `"A_Cursor"`. The image is set as the new cursor. 
+
+#### Warning! Do not use a large image, as you risk being unable to use your computer.
 
     ; Sets an image as the cursor.
     ImagePutCursor("cats.jpg", 0, 0)
