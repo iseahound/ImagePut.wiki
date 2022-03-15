@@ -168,7 +168,7 @@ xHotspot, yHotspot - Specify the cursor’s “click point” using x and y coor
 
 Returns `"A_Cursor"`. The image is set as the new cursor. 
 
-#### Warning! Do not use a large image, as you risk being unable to use your computer.
+###### Warning! Setting your cursor to a large image may cover the entire screen.
 
     ; Sets an image as the cursor.
     ImagePutCursor("cats.jpg", 0, 0)
@@ -187,7 +187,9 @@ Returns a GDI device context handle.
 
 ### ImagePutDesktop(image)
 
-Returns `"desktop"`. Creates an invisible window behind the desktop icons containing the image. Warning! This functionality relies on an unsupported and undocumented feature.
+Returns `"desktop"`. Creates an invisible window behind the desktop icons containing the image. 
+
+###### Warning! This functionality relies on an unsupported and undocumented feature.
 
     ; Show the image behind the desktop icons.
     ImagePutDesktop("cats.jpg")
@@ -347,4 +349,4 @@ Because the output of many of these functions is so varied, there needs to be a 
     ; Compares three things.
     ImageEqual(A_Cursor, "cats.jpg", [0,0,100,100]) ; false
 
-Warning! When using ImageEqual to validate pointers, it is up to the user to ensure that they are valid! A critical error will be thrown for integer values outside of the range 0-4095 and 0-65535 for AutoHotkey v1 and v2 respectively. Using ImageEqual to check for valid monitor numbers is therefore safe.
+###### Warning! When using ImageEqual to validate pointers, it is up to the user to ensure that they are valid! A critical error will be thrown for integer values outside of the range 0-4095 and 0-65535 for AutoHotkey v1 and v2 respectively. Using ImageEqual to check for valid monitor numbers is therefore safe.
