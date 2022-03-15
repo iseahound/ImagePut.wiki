@@ -42,7 +42,7 @@ Future: ico, exe, dll
 
     ImagePutWindow(A_Cursor)
 
-**dc** - Handle to a device context. The hBitmap can be set using [SelectObject](https://docs.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-selectobject).
+**dc** - Handle to a device context. An hBitmap should be selected onto the device context.
 
 **desktop** - The case insensitive string `"desktop"`.
 
