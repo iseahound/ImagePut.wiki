@@ -117,7 +117,7 @@ Future: ico, exe, dll
 
 ### ImagePutBase64(image, extension, quality)
 
-extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. Keeps the original extension if possible. Defaults to PNG.
+extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as `.gif` or `*.gif`. Keeps the original extension if possible. Defaults to PNG.
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
@@ -128,7 +128,7 @@ Returns a base64 string.
 
 ### ImagePutBitmap(image)
 
-Returns a GDI+ bitmap pointer. You are responsible for calling `ImageDestroy()` when finished to prevent a GDI+ object leak. Use `ImagePutBuffer` instead.
+Returns a GDI+ bitmap pointer. Must call `ImageDestroy()` when finished to prevent a GDI+ object leak. Consider using ImagePutBuffer() instead.
 
     ; pToken := Gdip_Startup()            ; Alternative if #include Gdip_All.ahk
     ImagePut.gdiplusStartup()             ; Initialize GDI+
@@ -227,7 +227,7 @@ The pixel format of an hBitmap is pre-multiplied alpha RGB (pARGB). Therefore an
 
 ### ImagePutHex(image, extension, quality)
 
-extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. Keeps the original extension if possible. Defaults to PNG.
+extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as `.gif` or `*.gif`. Keeps the original extension if possible. Defaults to PNG.
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
@@ -245,7 +245,7 @@ Returns an hIcon handle.
 
 ### ImagePutRandomAccessStream(image, extension, quality)
 
-extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. Keeps the original extension if possible. Defaults to TIFF for speed.
+extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as `.gif` or `*.gif`. Keeps the original extension if possible. Defaults to TIFF for speed.
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
@@ -265,7 +265,7 @@ Returns an `[x,y,w,h]` array. Copies the image directly onto the screen’s devi
 
 ### ImagePutStream(image, extension, quality)
 
-extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. Keeps the original extension if possible. Defaults to TIFF for speed.
+extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as `.gif` or `*.gif`. Keeps the original extension if possible. Defaults to TIFF for speed.
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
