@@ -110,7 +110,7 @@ Future: ico, exe, dll
     ; Window Class
     ImagePutWindow("ahk_class" notepad)
 
-    ; Active Window
+    ; Current Active Window
     ImagePutWindow("A")
 
 ## Output Functions
