@@ -255,9 +255,9 @@ extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be wri
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
-Returns an IRandomAccessStream interface pointer.
+Returns an interface pointer to a RandomAccessStream.
 
-    ; Create an IRandomAccessStream interface.
+    ; Create an IRandomAccessStream.
     pRandomAccessStream := ImagePutRandomAccessStream("cats.jpg")
 
 ### ImagePutScreenshot(image, alpha)
@@ -275,9 +275,9 @@ extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be wri
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
-Returns an IStream interface pointer. Do not call `GlobalFree`, ObjRelease will free the underlying memory when the reference count reaches zero.
+Returns an interface pointer to a stream. Do not call `GlobalFree`, ObjRelease will free the underlying memory when the reference count reaches zero.
 
-    ; Create an IStream interface.
+    ; Create an IStream.
     pStream := ImagePutStream("cats.jpg")
 
 ### ImagePutWallpaper(image)
