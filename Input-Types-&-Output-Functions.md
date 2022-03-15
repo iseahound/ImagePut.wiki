@@ -54,7 +54,7 @@ Future: ico, exe, dll
 
 **hBitmap** - Handle to a GDI bitmap. When converting a hBitmap with transparency, visually similar but not pixel perfect images are created due to the impreciseness of division. This is a result of converting from a pre-multiplied ARGB to an ARGB pixel format.
 
-**hex** - A hexadecimal string that encodes an image.
+**hex** - An encoded image represented as a hexadecimal string.
 
 **hIcon** - Handle to a GDI icon.
 
@@ -78,13 +78,13 @@ Future: ico, exe, dll
         catch
             break
 
-**RandomAccessStream** - Pointer to an IRandomAccessStream interface.
+**RandomAccessStream** - Pointer to a RandomAccessStream interface.
 
 **screenshot** - Screen coordinates in an `[x,y,w,h]` array.
 
     ImagePutWindow([0, 0, 200, 200])
 
-**stream** - Pointer to an IStream interface.
+**stream** - Pointer to an stream interface.
 
 **sprite** - Must be explicitly declared as: `{sprite:"character.bmp"}`. Can be a file path or a url. This will sample the top-left pixel and set all pixels of that color as transparent.
 
