@@ -173,9 +173,8 @@ Returns `"A_Cursor"`. The image is set as the new cursor.
     ; Sets an image as the cursor.
     ImagePutCursor("cats.jpg", 0, 0)
     Sleep 20000
-    ImageDestroy(A_Cursor)
-    ; DllCall("SystemParametersInfo", "uint", 20, "uint", 0, "ptr", 0, "uint", 2) ; Restore cursors
-
+    ImageDestroy(A_Cursor) ; Same as: DllCall("SystemParametersInfo", "uint", 20, "uint", 0, "ptr", 0, "uint", 2)
+    
 ### ImagePutDC(image, alpha)
 
 alpha - An alpha color can be specified as the replacement color for transparent pixels.
@@ -334,7 +333,7 @@ This function can be used with the return value of any of the above functions to
 
     ; Cleanup the cursor.
     cursor := ImagePutCursor("cats.jpg")
-    ImageDestroy(cursor) ; Restores the cursors.
+    ImageDestroy(cursor)  ; Same as: DllCall("SystemParametersInfo", "uint", 20, "uint", 0, "ptr", 0, "uint", 2)
 
 ### ImageEqual(images*)
 
