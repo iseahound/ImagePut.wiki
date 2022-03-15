@@ -98,6 +98,8 @@ Future: ico, exe, dll
 
     ImagePutWindow("wallpaper")
 
+**wicBitmap** - Pointer to a Windows Imaging Component bitmap.  
+
 **window** - Any string that matches the window title. Is affected by [SetTitleMatchMode](https://www.autohotkey.com/docs/commands/SetTitleMatchMode.htm). Use the special variable [`"A"`](https://www.autohotkey.com/docs/misc/WinTitle.htm#ActiveWindow) to match the current active window. Supports `ahk_id`, `ahk_class`, `ahk_pid`, etc. See [WinTitle](https://www.autohotkey.com/docs/misc/WinTitle.htm) for details.
 
     ; Window Title
