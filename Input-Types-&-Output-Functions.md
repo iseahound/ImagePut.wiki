@@ -337,15 +337,17 @@ This function can be used with the return value of any of the above functions to
 
 ### ImageEqual(images*)
 
-Because the output of many of these functions is so varied, there needs to be a way to compare them.
+Compares the pixel data of multiple images. Calling ImageEqual with one parameter will validate the image. Returns True if all images have the same pixel values, or False upon reaching the first different image.
 
     ; Ensure that cats.jpg contains valid pixel data.
     ImageEqual("cats.jpg")
 
     ; Compares the cursor to a file.
-    ImageEqual(A_Cursor, "cats.jpg") ; false
+    ImageEqual(A_Cursor, "cats.jpg")
 
     ; Compares three things.
-    ImageEqual(A_Cursor, "cats.jpg", [0,0,100,100]) ; false
+    ImageEqual(A_Cursor, "cats.jpg", [0,0,100,100])
 
 ###### Warning! When using ImageEqual to validate pointers, it is up to the user to ensure that they are valid! A critical error will be thrown for integer values outside of the range 0-4095 and 0-65535 for AutoHotkey v1 and v2 respectively. Using ImageEqual to check for valid monitor numbers is therefore safe.
+
+###### Note: Calling ImageEqual on an transparent hBitmap may return False. This is because comparing pre-multiplied alpha values introduces floating point precision errors. Consider 136/255 * 138 = 73.6. Now round 73.6 to 74. From the equation 136/255 * x = 74 find x. The value of x becomes 138.75, and is rounded to 139. Is the original value of 138 equal to 139?
