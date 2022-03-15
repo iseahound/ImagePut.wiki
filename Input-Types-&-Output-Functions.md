@@ -22,7 +22,7 @@ Future: ico, exe, dll
 
 ## Input Types
 
-**base64** - A base64 string with optional tags i.e. `data:image/png;base64,`
+**base64** - A base64 string with an optional data URI scheme i.e. starts with `data:image/png;base64,`
 
     ; Transparent green pixel.
     ImagePutWindow("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==")
