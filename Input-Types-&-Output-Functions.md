@@ -54,7 +54,7 @@ Future: ico, exe, dll
 
 **hBitmap** - Handle to a GDI bitmap. When converting a hBitmap with transparency, visually similar but not pixel perfect images are created due to the impreciseness of division. This is a result of converting from a pre-multiplied ARGB to an ARGB pixel format.
 
-**hex** - An encoded image represented as a hexadecimal string.
+**hex** - A hexadecimal string representing an encoded image.
 
 **hIcon** - Handle to a GDI icon.
 
