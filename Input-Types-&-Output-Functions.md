@@ -146,10 +146,14 @@ Note: The fastest way to reduce overhead is by calling the internal ImagePut.fro
 
 Returns a buffer object. This is a smart pointer that will automatically dispose of the bitmap when the variable is freed. It also contains its own GDI+ scope, so any calls to `pToken := Gdip_Startup()` or `ImagePut.gdiplusStartup()` are unnecessary. Access the raw pointer via `buffer.pBitmap`.
 
-    ; Create a buffer object and pass its bitmap another function.
-    buffer := ImagePutBuffer("cats.jpg")
-    ImagePutWindow(buffer.pBitmap) ; Show the image
-    buffer := "" ; Unnecessary but shows that the bitmap is automatically disposed.
+    ; Create a buffer object.
+    buf := ImagePutBuffer("cats.jpg")
+    
+    ; Get the pBitmap pointer.
+    ImagePutWindow(buf.pBitmap)
+
+    ; Get bitmap width and height.
+    width := buf.width, height := buf.height
 
 ### ImagePutClipboard(image)
 
