@@ -245,7 +245,7 @@ Returns an hIcon handle.
 
 ### ImagePutRandomAccessStream(image, extension, quality)
 
-extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. Keeps the original extension if possible. Defaults to PNG.
+extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. Keeps the original extension if possible. Defaults to TIFF for speed.
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
@@ -265,7 +265,7 @@ Returns an `[x,y,w,h]` array. Copies the image directly onto the screen’s devi
 
 ### ImagePutStream(image, extension, quality)
 
-extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. Keeps the original extension if possible. Defaults to TIFF.
+extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. Keeps the original extension if possible. Defaults to TIFF for speed.
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
