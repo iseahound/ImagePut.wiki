@@ -38,7 +38,7 @@ Future: ico, exe, dll
     ImagePutWindow(ClipboardAll)   ; AutoHotkey v1
     ImagePutWindow(ClipboardAll()) ; AutoHotkey v2
 
-**cursor** - The built-in variable `A_Cursor` or [any of its values](https://www.autohotkey.com/docs/Variables.htm#Cursor).
+**cursor** - The built-in variable `A_Cursor` or [any of its values.](https://www.autohotkey.com/docs/Variables.htm#Cursor)
 
     ImagePutWindow(A_Cursor)
 
