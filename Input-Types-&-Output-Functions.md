@@ -22,7 +22,7 @@ Future: ico, exe, dll
 
 ## Input Types
 
-**base64** - A base64 string with an optional data URI scheme i.e. starts with `data:image/png;base64,`
+**base64** - A base64 string with an optional data URI scheme. Can start with `data:image/png;base64,`
 
     ; Transparent green pixel.
     ImagePutWindow("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==")
@@ -31,16 +31,18 @@ Future: ico, exe, dll
 
 **buffer** - Any object with a `.pBitmap` property. This can be a smart pointer created by `ImagePutBuffer`.
 
-**clipboard** - The built-in variable `ClipboardAll` or `ClipboardAll()` in AutoHotkey v1 and v2 respectively. [In AutoHotkey v1, `ClipboardAll` is equal to the empty string when used as a function parameter.](https://www.autohotkey.com/docs/misc/Clipboard.htm#limitations)
+**clipboard** - The built-in `ClipboardAll` variable. Use `ClipboardAll()` for AutoHotkey v2.
 
-    ImagePutWindow(ClipboardAll)   ; v1 only
-    ImagePutWindow(ClipboardAll()) ; v2 only
+###### Note: In AutoHotkey v1, `ClipboardAll` is equal to the empty string [when used as a function parameter.](https://www.autohotkey.com/docs/misc/Clipboard.htm#limitations)
 
-**cursor** - The built-in variable `A_Cursor` or [any of its values](https://www.autohotkey.com/docs/Variables.htm#Cursor).
+    ImagePutWindow(ClipboardAll)   ; AutoHotkey v1
+    ImagePutWindow(ClipboardAll()) ; AutoHotkey v2
+
+**cursor** - The built-in `A_Cursor` variable or [any of its values](https://www.autohotkey.com/docs/Variables.htm#Cursor).
 
     ImagePutWindow(A_Cursor)
 
-**dc** - Handle to a device context. The hBitmap is automatically retrieved from the device context.
+**dc** - Handle to a device context. The hBitmap can be set using [SelectObject](https://docs.microsoft.com/en-us/windows/win32/api/wingdi/nf-wingdi-selectobject).
 
 **desktop** - The case insensitive string `"desktop"`.
 
@@ -134,7 +136,7 @@ Returns a GDI+ bitmap pointer. You are responsible for calling `ImageDestroy()` 
     ImagePutWindow(pBitmap)               ; Show the image
     ImageDestroy(pBitmap)                 ; Dispose the bitmap
 
-Note: The fastest way to reduce overhead is by calling the internal ImagePut.from_XXX function. 
+Note: The fastest way to reduce overhead is by calling the internal ImagePut.from_XXX function.
 
     pBitmap := ImagePutBitmap("cats.jpg")        ; 1500 fps (same speed as ImagePutBuffer)
     pBitmap := ImagePutBitmap({file:"cats.jpg"}) ; 2600 fps (skip inference)
