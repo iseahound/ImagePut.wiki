@@ -86,7 +86,7 @@ Future: ico, exe, dll
 
 **stream** - Pointer to a stream interface. This can be a memory stream, a file stream, an IWICStream, or anything that inherits from IStream.
 
-**sprite** - Must be explicitly declared as: `{sprite:"character.bmp"}`. Can be a file path or a url. This will sample the top-left pixel and set all pixels of that color as transparent.
+**sprite** - Must be explicitly declared as: `{sprite:"character.bmp"}`. Can be a file path or a url. Samples the top-left pixel and set all pixels of that color as transparent.
 
     ImagePutWindow({sprite: "character.bmp"})
 
@@ -98,7 +98,7 @@ Future: ico, exe, dll
 
     ImagePutWindow("wallpaper")
 
-**window** - Any string that matches the window title. Is affected by [SetTitleMatchMode](https://www.autohotkey.com/docs/commands/SetTitleMatchMode.htm). Use the special variable [`"A"`](https://www.autohotkey.com/docs/misc/WinTitle.htm#ActiveWindow) to match the current active window. Supports `ahk_id`, `ahk_class`, `ahk_pid`, etc. See the [AutoHotkey manual](https://www.autohotkey.com/docs/misc/WinTitle.htm) for details.
+**window** - Any string that matches the window title. Is affected by [SetTitleMatchMode](https://www.autohotkey.com/docs/commands/SetTitleMatchMode.htm). Use the special variable [`"A"`](https://www.autohotkey.com/docs/misc/WinTitle.htm#ActiveWindow) to match the current active window. Supports `ahk_id`, `ahk_class`, `ahk_pid`, etc. See the AutoHotkey [manual](https://www.autohotkey.com/docs/misc/WinTitle.htm) for details.
 
     ; Window Title
     ImagePutWindow("Untitled - Notepad")
