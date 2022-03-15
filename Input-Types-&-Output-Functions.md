@@ -204,9 +204,8 @@ Returns the filepath.
     ; Create a file using the current timestamp.
     ImagePutFile("cats.jpg")
 
-    ; Create a file using numbers starting from 0 or 1.
-    ImagePutFile("cats.jpg", 0) ; or 1
-    ImagePutFile("cats.jpg", "0.gif") ; or "1.gif"
+    ; Create a file as a GIF.
+    ImagePutFile("cats.jpg", ".gif") ; or "gif"
 
     ; Create a file inside a directory.
     ImagePutFile("cats.jpg", "pics\") ; Ending backslash is required to create new directories.
@@ -214,8 +213,8 @@ Returns the filepath.
     ; Create a file inside a directory as a GIF.
     ImagePutFile("cats.jpg", "pics\.gif") ; or "pics\gif"
 
-    ; Create a file as a GIF.
-    ImagePutFile("cats.jpg", ".gif") ; or "gif"
+    ; Create a file using an ascending sequence of numbers starting from 0 or 1.
+    ImagePutFile("cats.jpg", 0) ; or "1.gif"
 
 ### ImagePutHBitmap(image, alpha)
 
