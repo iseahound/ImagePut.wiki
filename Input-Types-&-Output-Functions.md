@@ -117,7 +117,7 @@ Future: ico, exe, dll
 
 ### ImagePutBase64(image, extension, quality)
 
-extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. Defaults to the original extension or PNG if otherwise.
+extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. Keeps the original extension if possible. Defaults to PNG.
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
@@ -227,7 +227,7 @@ The pixel format of an hBitmap is pre-multiplied alpha RGB (pARGB). Therefore an
 
 ### ImagePutHex(image, extension, quality)
 
-extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. Defaults to the original extension or PNG if otherwise.
+extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. Keeps the original extension if possible. Defaults to PNG.
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
@@ -245,7 +245,7 @@ Returns an hIcon handle.
 
 ### ImagePutRandomAccessStream(image, extension, quality)
 
-extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. Defaults to the original extension or PNG if otherwise.
+extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. Keeps the original extension if possible. Defaults to PNG.
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
@@ -265,7 +265,7 @@ Returns an `[x,y,w,h]` array. Copies the image directly onto the screen’s devi
 
 ### ImagePutStream(image, extension, quality)
 
-extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. Defaults to the original extension or TIFF if otherwise.
+extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as ```.gif``` or ```*.gif```. Keeps the original extension if possible. Defaults to TIFF.
 
 quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
