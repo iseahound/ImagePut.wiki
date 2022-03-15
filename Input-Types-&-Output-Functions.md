@@ -64,7 +64,7 @@ Future: ico, exe, dll
     ImagePutWindow(1) ; First monitor
     ImagePutWindow(2) ; Second monitor
 
-**pdf** - A pdf file can be either a file path or a url (slow) ending in `.pdf`.
+**pdf** - A file path to a pdf file.
 
     ; Process a PDF document.
     ImagePutWindow("document.pdf")
@@ -84,7 +84,7 @@ Future: ico, exe, dll
 
     ImagePutWindow([0, 0, 200, 200])
 
-**stream** - Pointer to an stream interface.
+**stream** - Pointer to a stream interface. This can be a memory stream, a file stream, an IWICStream, or anything that inherits from IStream.
 
 **sprite** - Must be explicitly declared as: `{sprite:"character.bmp"}`. Can be a file path or a url. This will sample the top-left pixel and set all pixels of that color as transparent.
 
