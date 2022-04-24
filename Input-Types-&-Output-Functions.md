@@ -157,6 +157,9 @@ Returns a buffer object. This is a smart pointer that will automatically dispose
     ; Get bitmap width and height.
     width := buf.width, height := buf.height
 
+    ; Show color of pixel at x, y.
+    MsgBox % buf[20, 33] ; Returns a ARGB value. 
+
     ; Find a white pixel using pixel search.
     if xy := image.PixelSearch(0xFFFFFF)
         MsgBox % xy.x ", " xy.y
