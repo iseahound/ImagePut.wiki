@@ -98,7 +98,7 @@ Future: ico, exe, dll
 
     ImagePutWindow("wallpaper")
 
-**wicBitmap** - Pointer to a Windows Imaging Component bitmap.  
+**wicBitmap** - Pointer to a Windows Imaging Component bitmap.
 
 **window** - Any string that matches the window title. Is affected by [SetTitleMatchMode](https://www.autohotkey.com/docs/commands/SetTitleMatchMode.htm). Use the special variable [`"A"`](https://www.autohotkey.com/docs/misc/WinTitle.htm#ActiveWindow) to match the current active window. Supports `ahk_id`, `ahk_class`, `ahk_pid`, etc. See [WinTitle](https://www.autohotkey.com/docs/misc/WinTitle.htm) for details.
 
@@ -150,12 +150,18 @@ Returns a buffer object. This is a smart pointer that will automatically dispose
 
     ; Create a buffer object.
     buf := ImagePutBuffer("cats.jpg")
-    
+
     ; Get the pBitmap pointer.
     ImagePutWindow(buf.pBitmap)
 
     ; Get bitmap width and height.
     width := buf.width, height := buf.height
+
+    ; Find a white pixel using pixel search.
+    if xy := image.PixelSearch(0xFFFFFF)
+        MsgBox % xy.x ", " xy.y
+    else
+        MsgBox % "Try again. No white pixel was found!"
 
 ### ImagePutClipboard(image)
 
@@ -168,7 +174,7 @@ Returns an empty string in AutoHotkey v1, and the ClipboardAll() object in AutoH
 
 xHotspot, yHotspot - Specify the cursor’s “click point” using x and y coordinates. The default value is the center of the image.
 
-Returns `"A_Cursor"`. The image is set as the new cursor. 
+Returns `"A_Cursor"`. The image is set as the new cursor.
 
 ###### Warning! Setting your cursor to a large image may cover the entire screen.
 
@@ -176,7 +182,7 @@ Returns `"A_Cursor"`. The image is set as the new cursor.
     ImagePutCursor("cats.jpg", 0, 0)
     Sleep 20000
     ImageDestroy(A_Cursor) ; Same as: DllCall("SystemParametersInfo", "uint", 20, "uint", 0, "ptr", 0, "uint", 2)
-    
+
 ### ImagePutDC(image, alpha)
 
 alpha - An alpha color can be specified as the replacement color for transparent pixels.
@@ -188,7 +194,7 @@ Returns a GDI device context handle.
 
 ### ImagePutDesktop(image)
 
-Returns `"desktop"`. Creates an invisible window behind the desktop icons containing the image. 
+Returns `"desktop"`. Creates an invisible window behind the desktop icons containing the image.
 
 ###### Warning! This functionality relies on an unsupported and undocumented feature.
 
@@ -290,6 +296,10 @@ Returns `"wallpaper"`. Sets the image as the wallpaper. Your desktop personaliza
 
     ; Set a temporary wallpaper.
     ImagePutWallpaper("cats.jpg")
+
+### ImagePutWICBitmap(image)
+
+Returns a pointer to a WICBitmap interface. 
 
 ### ImagePutWindow(image, title, pos, style, styleEx, parent)
 
