@@ -38,17 +38,17 @@ To calculate a missing edge, use a size array and replace one of the parameters 
 
 ## Decode
 
-Forces the image to be converted into a bitmap during processing. This ensures the image will be decompressed into pixels. This prevents the default behavior of attempting to send the file as-is. The benefit of enabling this flag is to ensure that only images with valid pixel data are being sent. Setting this flag to true may cause an extreme 10-50x slowdown for some conversions, in exchange for increased security. Defaults to false.
+If this flag is enabled, the image will be decoded into pixels, losing its original file encoding. Generally, this increases the file size and outputs a PNG. Can be enabled to ensure that valid pixel data is being passed. This flag only affects streams: pdf, url, file, stream, randomaccessstream, base64, and hex. Will increase file size and decrease conversion speed. Defaults to false.
 
     ; Set default behavior.
-    ImagePut.decode := false
+    ImagePut.decode := True
 
-    ; Override default behavior.
-    ImagePutWindow({image: "cats.jpg", decode: true})
+    ; Creates a PNG file.
+    ImagePutFile({image: "cats.jpg", decode: true})
 
 ## Validate
 
-Forces the image to be loaded into memory. This is generally useful if your return type is a pointer to a GDI+ bitmap, as it will ask that the image data be copied immediately, instead of returning a reference to the image data. Enabling this flag may increase peak memory usage. If you are referencing the returned bitmap, you should enable this flag, as using a reference to a reference may cause undefined behavior. Defaults to false.
+Calls GdipValidateImage on the bitmap. Forces the image to be loaded into memory, tripping any copy-on-read or copy-on-write data types. This is generally useful if your return type is a pointer to a GDI+ bitmap, as it will ask that the image data be copied immediately, instead of returning a reference to the image data. Enabling this flag may increase peak memory usage. If you are referencing the returned bitmap, you should enable this flag, as using a reference to a reference may cause undefined behavior. Defaults to false.
 
     ; Set default behavior.
     ImagePut.validate := false
