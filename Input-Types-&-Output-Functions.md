@@ -162,7 +162,7 @@ Returns a buffer object. This is a smart pointer that will automatically dispose
 
     ; Find a white pixel using pixel search.
     if xy := image.PixelSearch(0xFFFFFF)
-        MsgBox % xy.x ", " xy.y
+        MsgBox % xy[1] ", " xy[2]
     else
         MsgBox % "Try again. No white pixel was found!"
 
