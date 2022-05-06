@@ -293,6 +293,17 @@ Returns an interface pointer to a stream. Do not call `GlobalFree`, ObjRelease w
     ; Create an IStream.
     pStream := ImagePutStream("cats.jpg")
 
+### ImagePutURI(image, extension, quality)
+
+extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as `.gif` or `*.gif`. Keeps the original extension if possible. Defaults to PNG.
+
+quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
+
+Returns a base64 string with a URI header. Same as ImagePutBase64. Can be used on all files, not just images.
+
+    ; Create a base64 string.
+    URI := ImagePutURI("cats.jpg")
+
 ### ImagePutWallpaper(image)
 
 Returns `"wallpaper"`. Sets the image as the wallpaper. Your desktop personalization settings determines if the image will be stretched, filled, fitted, centered, tiled or spanned.
