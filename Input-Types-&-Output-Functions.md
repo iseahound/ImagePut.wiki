@@ -330,13 +330,15 @@ Returns a window handle. Displays the image in a window on a transparent backgro
 
 Same as ImagePutWindow except it shows the image without a titlebar or borders. Returns a window handle.
 
+    ImageShow("cats.jpg")
+
 ### ImageWidth(image)
 
-Returns the image width.
+    width := ImageWidth("cats.jpg")
 
 ### ImageHeight(image)
 
-Returns the image height.
+    height := ImageWidth("cats.jpg")
 
 ### ImageDestroy(image)
 
