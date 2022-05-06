@@ -301,7 +301,7 @@ quality - For JPEG images, a value from 0-100 denoting the quality of the encodi
 
 Returns a base64 string with a URI header. Same as ImagePutBase64. Can be used on all files, not just images.
 
-    ; Create a base64 string.
+    ; Create a URI base64 string.
     URI := ImagePutURI("cats.jpg")
 
 ### ImagePutWallpaper(image)
