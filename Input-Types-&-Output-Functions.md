@@ -304,6 +304,9 @@ Returns `"wallpaper"`. Sets the image as the wallpaper. Your desktop personaliza
 
 Returns a pointer to a WICBitmap interface. 
 
+    ; Create a WICBitmap.
+    wicBitmap := ImagePutWICBitmap("cats.jpg")
+
 ### ImagePutWindow(image, title, pos, style, styleEx, parent)
 
 title - A string to be shown on the titlebar.
@@ -325,7 +328,7 @@ Returns a window handle. Displays the image in a window on a transparent backgro
 
 ### ImageShow(image, title, pos, style, styleEx, parent)
 
-Returns a window handle. Shows the image on screen without a titlebar or borders. See ImagePutWindow.
+Same as ImagePutWindow except it shows the image without a titlebar or borders. Returns a window handle.
 
 ### ImageWidth(image)
 
