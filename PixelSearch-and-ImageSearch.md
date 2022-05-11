@@ -1,15 +1,30 @@
+## Buffers
+
 Use ImagePutBuffer to create a pixel buffer.
 
     ; Capture the screen.
     pic := ImagePutBuffer(0)
 
-Display the image and move the cursor to the found pixel.
+#### Properties
 
+* width, height - Returns the width and height of the image.
+* ptr - The pointer to the byte array holding the image.
+* size - The size of the internal byte array.
+* pBitmap - A GDI+ Bitmap reference to the byte array.
+
+#### Basic Methods
+* crop(x, y, w, h) - Returns a new BitmapBuffer.
+* show() - Shows the image on screen. For parameters, see [ImageShow](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent).
+
+
+## PixelSearch
+
+    ; Display the image and move the cursor to the found pixel.
     xy := pic.PixelSearch(0x1235FF)
     ImageShow(pic)
     MouseMove xy[1], xy[2]
 
-Imagesearch Example
+## ImageSearch
 
     xy := pic.ImageSearch("test_image.png")
     ImageShow(pic)
@@ -21,3 +36,17 @@ If you need to run image search multiple times, create a buffer for the second i
     xy := pic.ImageSearch(test_image)
     ImageShow(pic)
     MouseMove xy[1], xy[2]
+
+## PixelGetColor
+
+    ; Returns the color of the pixel.
+    pic := ImagePutBuffer("https://picsum.photos/300/300")
+    pic.show()
+    MsgBox % pic[0, 0] ; Top Left pixel
+    MsgBox % pic[100, 100]
+
+## Other Functions
+
+* Colorkey(color, replacement) - Replaces one *ARGB* color with another *ARGB* color.
+* SetAlpha(alpha) - Sets the alpha channel of the entire image.
+* Transcolor(color, alpha) - Changes the alpha of a single RGB color. Sets all transparent pixels of the same RGB value to a single alpha value. 
