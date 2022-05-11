@@ -16,6 +16,13 @@ Use ImagePutBuffer to create a pixel buffer.
 * crop(x, y, w, h) - Returns a new BitmapBuffer.
 * show() - Shows the image on screen. For parameters, see [ImageShow](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent).
 
+## PixelGetColor
+
+    ; Returns the color of the pixel.
+    pic := ImagePutBuffer("https://picsum.photos/300/300")
+    pic.show()
+    MsgBox % pic[0, 0] ; Top Left pixel
+    MsgBox % pic[100, 100]
 
 ## PixelSearch
 
@@ -36,14 +43,6 @@ If you need to run image search multiple times, create a buffer for the second i
     xy := pic.ImageSearch(test_image)
     ImageShow(pic)
     MouseMove xy[1], xy[2]
-
-## PixelGetColor
-
-    ; Returns the color of the pixel.
-    pic := ImagePutBuffer("https://picsum.photos/300/300")
-    pic.show()
-    MsgBox % pic[0, 0] ; Top Left pixel
-    MsgBox % pic[100, 100]
 
 ## Other Functions
 
