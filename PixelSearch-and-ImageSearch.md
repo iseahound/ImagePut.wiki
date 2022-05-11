@@ -1,9 +1,10 @@
 ## Buffers
 
 Use ImagePutBuffer to create a pixel buffer.
-
-    ; Capture the screen.
-    pic := ImagePutBuffer(0)
+    
+    pic := ImagePutBuffer(0) ; Screen Capture.
+    pic := ImagePutBuffer("A") ; Window Capture.
+    pic := ImagePutBuffer("cats.jpg") ; Open a file.
 
 #### Properties
 
