@@ -8,7 +8,7 @@ Use ImagePutBuffer to create a pixel buffer.
 
 #### [Getter and Setter](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelgetcolor)
 * Get pixel: `pic[x, y]`
-* Set pixel: `pic[x, y] := 0x00FF00`
+* Set pixel: `pic[x, y] := 0x00FF00` (RGB values are converted to ARGB)
 
 #### Properties
 
