@@ -19,7 +19,7 @@ Use ImagePutBuffer to create a pixel buffer.
 
 #### Basic Methods
 * crop(x, y, w, h) - Returns a new BitmapBuffer.
-* show(window, title, pos, style, styleEx, parent) - Shows the image on screen. To show window borders, use `show(1)`. For other parameters, see [ImageShow](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent).
+* show(window, title, pos, style, styleEx, parent) - Shows the image on screen. For window borders, use `show(1)`. For other parameters, see [ImageShow](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent).
 
 #### Advanced Methods
 * [PixelSearch](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelgetcolor)
@@ -39,12 +39,14 @@ Use ImagePutBuffer to create a pixel buffer.
 ## PixelSearch
 
     ; Display the image and move the cursor to the found pixel.
+    pic := ImagePutBuffer(0)
     xy := pic.PixelSearch(0x1235FF)
     ImageShow(pic)
     MouseMove xy[1], xy[2]
 
 ## ImageSearch
 
+    pic := ImagePutBuffer(0)
     xy := pic.ImageSearch("test_image.png")
     ImageShow(pic)
     MouseMove xy[1], xy[2]
