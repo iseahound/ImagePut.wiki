@@ -6,6 +6,10 @@ Use ImagePutBuffer to create a pixel buffer.
     pic := ImagePutBuffer("A") ; Window Capture.
     pic := ImagePutBuffer("cats.jpg") ; Open a file.
 
+#### [Getter and Setter](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelgetcolor)
+* Get pixel: `pic[x, y]`
+* Set pixel: `pic[x, y] := 0x00FF00`
+
 #### Properties
 
 * width, height - Returns the width and height of the image.
@@ -18,8 +22,6 @@ Use ImagePutBuffer to create a pixel buffer.
 * show() - Shows the image on screen. For parameters, see [ImageShow](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent).
 
 #### Advanced Methods
-
-* [Get color from x, y coordinate](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelgetcolor)
 * [PixelSearch](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelgetcolor)
 * [ImageSearch](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#imagesearch)
 * Colorkey(color, replacement) - Replaces one *ARGB* color with another *ARGB* color.
