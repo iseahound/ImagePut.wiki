@@ -16,6 +16,15 @@ Use ImagePutBuffer to create a pixel buffer.
 * crop(x, y, w, h) - Returns a new BitmapBuffer.
 * show() - Shows the image on screen. For parameters, see [ImageShow](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent).
 
+#### Advanced Methods
+
+* [Get color from x, y coordinate](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelgetcolor)
+* [PixelSearch](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelgetcolor)
+* [ImageSearch](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#imagesearch)
+* Colorkey(color, replacement) - Replaces one *ARGB* color with another *ARGB* color.
+* SetAlpha(alpha) - Sets the alpha channel of the entire image.
+* Transcolor(color, alpha) - Changes the alpha of a single RGB color. Sets all transparent pixels of the same RGB value to a single alpha value. 
+
 ## PixelGetColor
 
     ; Returns the color of the pixel.
@@ -43,9 +52,3 @@ If you need to run image search multiple times, create a buffer for the second i
     xy := pic.ImageSearch(test_image)
     ImageShow(pic)
     MouseMove xy[1], xy[2]
-
-## Other Functions
-
-* Colorkey(color, replacement) - Replaces one *ARGB* color with another *ARGB* color.
-* SetAlpha(alpha) - Sets the alpha channel of the entire image.
-* Transcolor(color, alpha) - Changes the alpha of a single RGB color. Sets all transparent pixels of the same RGB value to a single alpha value. 
