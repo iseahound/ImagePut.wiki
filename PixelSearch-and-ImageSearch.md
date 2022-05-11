@@ -24,11 +24,11 @@ Use ImagePutBuffer to create a pixel buffer.
 #### Advanced Methods
 * [PixelSearch](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelgetcolor)
 * [ImageSearch](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#imagesearch)
-* Colorkey(color, replacement) - Replaces one *ARGB* color with another *ARGB* color.
+* Colorkey(color, replacement) - Replaces one **ARGB** color with another **ARGB** color.
 * SetAlpha(alpha) - Sets the alpha channel of the entire image.
 * Transcolor(color, alpha) - Changes the alpha of a single RGB color. Sets all transparent pixels of the same RGB value to a single alpha value. 
 
-## PixelGetColor
+## PixelGetColor / PixelSetColor
 
     ; Returns the color of the pixel.
     pic := ImagePutBuffer("https://picsum.photos/300/300")
