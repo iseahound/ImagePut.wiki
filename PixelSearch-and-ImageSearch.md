@@ -44,6 +44,11 @@ Use ImagePutBuffer to create a pixel buffer.
     ImageShow(pic)
     MouseMove xy[1], xy[2]
 
+    ; Using variation.
+    xy := pic.PixelSearch2(0x1235FF, 3) ; variation of 3. 
+    ImageShow(pic)
+    MouseMove xy[1], xy[2]
+
 ## ImageSearch
 
     pic := ImagePutBuffer(0)
