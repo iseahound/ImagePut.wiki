@@ -46,7 +46,7 @@ Converts an (x, y) coordinate into a color.
 
 ## PixelSearch
 
-Check if the image contains a color. If the color is found, an array of [x, y] is returned.
+Check if the image contains a color. If the color is found, return an array of [x, y].
 
     ; Search image for 0x1235FF
     pic := ImagePutBuffer("https://picsum.photos/300/300")
