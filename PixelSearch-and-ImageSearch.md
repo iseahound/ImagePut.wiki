@@ -34,12 +34,15 @@ Converts an (x, y) coordinate into a color.
 
     ; Get color from (x, y)
     pic := ImagePutBuffer("https://picsum.photos/300/300")
-    pic.show() ; or ImageShow(pic)
     MsgBox % "The color at (100, 100) is " pic[100, 100]
 
     ; Set color at (x, y)
     pic[100, 100] := 0xFF0000 ; Red
     MsgBox % "The new color at (100, 100) is " pic[100, 100]
+
+    ; Make the red pixel easier to see.
+    pic[101, 101] := pic[101, 100] := pic[100, 101] := 0xFF0000
+    pic.show() ; or ImageShow(pic)
 
 ## PixelSearch
 
@@ -53,12 +56,13 @@ Check if the image contains a color. If the color is found, an array of [x, y] i
 
     ; Search image for a color similar to 0x1235FF.
     pic := ImagePutBuffer("https://picsum.photos/300/300")
-    pic.show() ; or ImageShow(pic)
-    if xy := pic.PixelSearch2(0x1235FF, 30) ; variation of 30.
+    if xy := pic.PixelSearch2(0x1235FF, 100) ; variation of 100.
     {
-        MouseMove xy[1], xy[2]
         MsgBox % "The color found is " pic[xy*]
+        pic.show() ; or ImageShow(pic)
+        MouseMove xy[1], xy[2]
     }
+    else MsgBox % "Try again"
 
 Note that the syntax `pic[xy*]` uses the unpacking operator `*` and is equal to `pic[xy[1], xy[2]]`
 
