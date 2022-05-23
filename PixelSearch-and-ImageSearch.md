@@ -54,6 +54,8 @@ Check if the image contains a color. If the color is found, an array of [x, y] i
     if xy := pic.PixelSearch(0x1235FF)
         MouseMove xy[1], xy[2]
 
+Using variation.
+
     ; Search image for a color similar to 0x1235FF.
     pic := ImagePutBuffer("https://picsum.photos/300/300")
     if xy := pic.PixelSearch2(0x1235FF, 100) ; variation of 100.
