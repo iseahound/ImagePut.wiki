@@ -70,17 +70,17 @@ The syntax `pic[xy*]` uses the unpacking operator `*` as shorthand for `pic[xy[1
 
 ## ImageSearch
 
-Searches for a smaller image within a larger image. Returns the [x, y] coordinates of the first found position.
+Search for a sub-image. Returns [x, y] of the first match.
 
-    pic := ImagePutBuffer(0) ; Capture from screen
+    pic := ImagePutBuffer(0) ; Virtual screen
     pic.show() ; or ImageShow(pic)
     if xy := pic.ImageSearch("test_image.png") 
         MouseMove xy[1], xy[2]
 
-For faster speed, cache the second image into a buffer. This speed up only applies when using ImageSeach multiple times.
+Cache the sub-image into a buffer for 2+ calls.
 
-    pic := ImagePutBuffer(0) ; Capture from screen
-    image := ImagePutBuffer("test_image.png") ; File -> Buffer
+    pic := ImagePutBuffer(0) ; Virtual screen
+    subimage := ImagePutBuffer("test_image.png") ; File -> Buffer
     pic.show() ; or ImageShow(pic)
-    if xy := pic.ImageSearch(image)
+    if xy := pic.ImageSearch(subimage)
         MouseMove xy[1], xy[2]
