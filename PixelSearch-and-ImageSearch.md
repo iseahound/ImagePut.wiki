@@ -66,7 +66,7 @@ Using variation.
     }
     else MsgBox % "Try again"
 
-Note that the syntax `pic[xy*]` uses the unpacking operator `*` and is equal to `pic[xy[1], xy[2]]`
+The syntax `pic[xy*]` uses the unpacking operator `*` as shorthand for `pic[xy[1], xy[2]]`
 
 ## ImageSearch
 
