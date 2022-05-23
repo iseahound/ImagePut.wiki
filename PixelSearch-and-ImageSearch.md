@@ -37,6 +37,10 @@ Converts an (x, y) coordinate into a color.
     pic.show() ; or ImageShow(pic)
     MsgBox % "The color at (100, 100) is " pic[100, 100]
 
+    ; Set color at (x, y)
+    pic[100, 100] := 0xFF0000 ; Red
+    MsgBox % "The new color at (100, 100) is " pic[100, 100]
+
 ## PixelSearch
 
 Check if the image contains a color. If the color is found, an array of [x, y] is returned.
