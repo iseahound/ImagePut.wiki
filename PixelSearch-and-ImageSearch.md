@@ -7,26 +7,26 @@ Use ImagePutBuffer to create a pixel buffer.
     pic := ImagePutBuffer("cats.jpg") ; Open a file.
 
 #### [Getter and Setter](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelgetcolor--pixelsetcolor)
-* Get pixel: `pic[x, y]`
+* Get pixel: `pic[x, y]` Returns the ARGB value of the pixel. 
 * Set pixel: `pic[x, y] := 0x00FF00` (RGB values are converted to ARGB)
 
 #### Properties
 
-* width, height - Returns the width and height of the image.
+* width, height - Get the width and height of the image.
 * ptr - The pointer to the byte array holding the image.
-* size - The size of the internal byte array.
+* size - The size of the byte array.
 * pBitmap - A GDI+ Bitmap reference to the byte array.
 
 #### Basic Methods
-* crop(x, y, w, h) - Returns a new BitmapBuffer.
-* show(window_border, title, pos, style, styleEx, parent) - Shows the image on screen. For window borders, use `show(1)`. For other parameters, see [ImageShow](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent).
+* crop(x, y, w, h) - Copies the cropped image into a new BitmapBuffer.
+* show(window_border, title, pos, style, styleEx, parent) - Shows the image on screen. To display window borders, use `show(1)`. For other parameters, see [ImageShow](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent).
 
 #### Advanced Methods
 * [PixelSearch](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelsearch)
 * [ImageSearch](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#imagesearch)
 * Colorkey(color, replacement) - Replaces one **ARGB** color with another **ARGB** color.
 * SetAlpha(alpha) - Sets the alpha channel of the entire image.
-* Transcolor(color, alpha) - Changes the alpha of a single RGB color. Sets all transparent pixels of the same RGB value to a single alpha value. 
+* Transcolor(color, alpha) - Changes the alpha of a single RGB color. All pixels with the same RGB value and different alpha values will have their transparency changed to a single alpha value. 
 
 ## PixelGetColor / PixelSetColor
 
