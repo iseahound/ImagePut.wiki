@@ -30,35 +30,47 @@ Use ImagePutBuffer to create a pixel buffer.
 
 ## PixelGetColor / PixelSetColor
 
-    ; Returns the color of the pixel.
+Converts an (x, y) coordinate into a color.
+
+    ; Get color from (x, y)
     pic := ImagePutBuffer("https://picsum.photos/300/300")
-    pic.show()
-    MsgBox % pic[0, 0] ; Top Left pixel
-    MsgBox % pic[100, 100]
+    pic.show() ; or ImageShow(pic)
+    MsgBox % "The color at (100, 100) is " pic[100, 100]
 
 ## PixelSearch
 
-    ; Display the image and move the cursor to the found pixel.
-    pic := ImagePutBuffer(0)
-    xy := pic.PixelSearch(0x1235FF)
-    ImageShow(pic)
-    MouseMove xy[1], xy[2]
+Check if the image contains a color. If the color is found, an array of [x, y] is returned.
 
-    ; Using variation.
-    xy := pic.PixelSearch2(0x1235FF, 3) ; variation of 3. 
-    ImageShow(pic)
-    MouseMove xy[1], xy[2]
+    ; Search image for 0x1235FF
+    pic := ImagePutBuffer("https://picsum.photos/300/300")
+    pic.show() ; or ImageShow(pic)
+    if xy := pic.PixelSearch(0x1235FF)
+        MouseMove xy[1], xy[2]
+
+    ; Search image for a color similar to 0x1235FF.
+    pic := ImagePutBuffer("https://picsum.photos/300/300")
+    pic.show() ; or ImageShow(pic)
+    if xy := pic.PixelSearch2(0x1235FF, 30) ; variation of 30.
+    {
+        MouseMove xy[1], xy[2]
+        MsgBox % "The color found is " pic[xy*]
+    }
+
+Note that the syntax `pic[xy*]` uses the unpacking operator `*` and is equal to `pic[xy[1], xy[2]]`
 
 ## ImageSearch
 
-    pic := ImagePutBuffer(0)
-    xy := pic.ImageSearch("test_image.png")
-    ImageShow(pic)
-    MouseMove xy[1], xy[2]
+Searches for a smaller image within a larger image. Returns the [x, y] coordinates of the first found position.
 
-If you need to run image search multiple times, create a buffer for the second image so it will be faster.
+    pic := ImagePutBuffer(0) ; Capture from screen
+    pic.show() ; or ImageShow(pic)
+    if xy := pic.ImageSearch("test_image.png") 
+        MouseMove xy[1], xy[2]
 
-    test_image := ImagePutBuffer("test_image.png")
-    xy := pic.ImageSearch(test_image)
-    ImageShow(pic)
-    MouseMove xy[1], xy[2]
+For faster speed, cache the second image into a buffer. This speed up only applies when using ImageSeach multiple times.
+
+    pic := ImagePutBuffer(0) ; Capture from screen
+    image := ImagePutBuffer("test_image.png") ; File -> Buffer
+    pic.show() ; or ImageShow(pic)
+    if xy := pic.ImageSearch(image)
+        MouseMove xy[1], xy[2]
