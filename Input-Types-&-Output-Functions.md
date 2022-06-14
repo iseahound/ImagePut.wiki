@@ -346,7 +346,7 @@ Same as ImagePutWindow except it shows the image without a titlebar or borders. 
 ### ImageWidth(image), ImageHeight(image)
 
     width := ImageWidth("cats.jpg")
-    height := ImageWidth("cats.jpg")
+    height := ImageHeight("cats.jpg")
 
 ### ImageDestroy(image)
 
