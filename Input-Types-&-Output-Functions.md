@@ -339,7 +339,7 @@ Returns a window handle. Displays the image in a window on a transparent backgro
 
 ### ImageShow(image, title, pos, style, styleEx, parent)
 
-Same as ImagePutWindow except it shows the image without a titlebar or borders. Returns a window handle.
+Same as ImagePutWindow except it shows the image without a titlebar or borders. Does not activate the window. Returns a window handle.
 
     ImageShow("cats.jpg")
 
