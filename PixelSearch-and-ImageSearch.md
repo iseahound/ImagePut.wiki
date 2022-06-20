@@ -2,10 +2,11 @@
 
 Use ImagePutBuffer to create a pixel buffer.
     
-    pic := ImagePutBuffer(0)                  ; Screen Capture
-    pic := ImagePutBuffer("A")                ; Window Capture
-    pic := ImagePutBuffer("cats.jpg")         ; Open a file
-    pic := ImagePutBuffer([200, 200, 30, 50]) ; Screenshot
+    pic := ImagePutBuffer(0)                                   ; Screen Capture
+    pic := ImagePutBuffer("A")                                 ; Window Capture
+    pic := ImagePutBuffer("cats.jpg")                          ; Open a file
+    pic := ImagePutBuffer([200, 200, 30, 50])                  ; Screenshot
+    pic := ImagePutBuffer({window: "A", crop: [0, 0, 50, 50]}) ; Window + Crop area 
 
 #### [Getter and Setter](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelgetcolor--pixelsetcolor)
 * Get pixel: `pic[x, y]` Returns the ARGB value of the pixel. 
