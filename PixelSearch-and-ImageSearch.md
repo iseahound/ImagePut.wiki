@@ -26,7 +26,7 @@ Use ImagePutBuffer to create a pixel buffer.
 #### Advanced Methods
 * [PixelSearch](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelsearch)
 * [ImageSearch](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#imagesearch)
-* ColorKey(color, replacement) - Replaces one **ARGB** color with another **ARGB** color.
+* ColorKey(color, replacement) - Replaces one **ARGB** color with another **ARGB** color. Default replacement is transparent.
 * SetAlpha(alpha) - Sets the alpha channel of the entire image.
 * TransColor(color, alpha) - Sets the alpha channel of a single RGB color. For example, if two RGB colors have different alpha values, they can be set the same. 
 
