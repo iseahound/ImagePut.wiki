@@ -59,11 +59,11 @@ Gets [x, y] position of a color.
 Gets [x, y] position of a color with variation.
 
     pic := ImagePutBuffer("https://picsum.photos/300/300") ; Load image
-    if xy := pic.PixelSearch(0xFFFFFF, 100) {              ; Get [x, y] of 0xFFFFFF with variation of 100
+    if xy := pic.PixelSearch(0xFFFFFF, 3) {                ; Get [x, y] of 0xFFFFFF with variation of 3
         MsgBox % "The color found is " pic[xy*]            ; Display hex value
         pic.show() ; or ImageShow(pic)                     ; Show image
         MouseMove xy[1], xy[2]                             ; Move Cursor
-    else Reload                                            ; Restart
+    } else Reload                                          ; Restart
 
 Note: The syntax `pic[xy*]` is shorthand for `pic[xy[1], xy[2]]` via the unpacking operator `*` to unpack arrays.
 
