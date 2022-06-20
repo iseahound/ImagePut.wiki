@@ -21,7 +21,7 @@ Use ImagePutBuffer to create a pixel buffer.
 
 #### Basic Methods
 * crop(x, y, w, h) - Copies the cropped image into a new BitmapBuffer.
-* show(window_border, title, pos, style, styleEx, parent) - Shows the image on screen. To display window borders, use `show(1)`. For other parameters, see [ImageShow](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent).
+* show(window_border, title, pos, style, styleEx, parent) - See [ImageShow](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent). `show(1)`
 
 #### Advanced Methods
 * [PixelSearch](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelsearch)
