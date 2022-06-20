@@ -54,18 +54,16 @@ Gets [x, y] position of a color.
     pic.show() ; or ImageShow(pic)                         ; Show image
     if xy := pic.PixelSearch(0xFFFFFF)                     ; Get [x, y] of 0xFFFFFF
         MouseMove xy[1], xy[2]                             ; Move Cursor
+    else Reload                                            ; Restart
 
 Gets [x, y] position of a color with variation.
 
-    ; Search image for a color similar to 0x1235FF.
     pic := ImagePutBuffer("https://picsum.photos/300/300") ; Load image
-    if xy := pic.PixelSearch(0xFFFFFF, 100)                ; Get [x, y] of 0xFFFFFF with variation of 100
-    {
+    if xy := pic.PixelSearch(0xFFFFFF, 100) {              ; Get [x, y] of 0xFFFFFF with variation of 100
         MsgBox % "The color found is " pic[xy*]            ; Display hex value
         pic.show() ; or ImageShow(pic)                     ; Show image
         MouseMove xy[1], xy[2]                             ; Move Cursor
-    }
-    else MsgBox % "Try again"
+    else Reload                                            ; Restart
 
 Note: The syntax `pic[xy*]` is shorthand for `pic[xy[1], xy[2]]` via the unpacking operator `*` to unpack arrays.
 
