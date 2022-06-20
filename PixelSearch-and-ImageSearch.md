@@ -32,15 +32,15 @@ Use ImagePutBuffer to create a pixel buffer.
 
 ## PixelGetColor / PixelSetColor
 
-Converts an (x, y) coordinate into a color.
+Converts an [x, y] coordinate into a color.
 
-    ; Get color from (x, y)
+    ; Get color from [x, y]
     pic := ImagePutBuffer("https://picsum.photos/300/300")
-    MsgBox % "The color at (100, 100) is " pic[100, 100]
+    MsgBox % "The color at [100, 100] is " pic[100, 100]
 
-    ; Set color at (x, y)
+    ; Set color at [x, y]
     pic[100, 100] := 0xFF0000 ; Red
-    MsgBox % "The new color at (100, 100) is " pic[100, 100]
+    MsgBox % "The new color at [100, 100] is " pic[100, 100]
 
     ; Make the red pixel easier to see.
     pic[101, 101] := pic[101, 100] := pic[100, 101] := 0xFF0000
@@ -48,13 +48,12 @@ Converts an (x, y) coordinate into a color.
 
 ## PixelSearch
 
-Check if the image contains a color. If the color is found, returns the first [x, y].
+Gets [x, y] position of a color.
 
-    ; Search image for 0x1235FF
-    pic := ImagePutBuffer("https://picsum.photos/300/300")
-    pic.show() ; or ImageShow(pic)
-    if xy := pic.PixelSearch(0x1235FF)
-        MouseMove xy[1], xy[2]
+    pic := ImagePutBuffer("https://picsum.photos/300/300") ; Load image
+    pic.show() ; or ImageShow(pic)                         ; Show image
+    if xy := pic.PixelSearch(0x1235FF)                     ; Get [x, y]
+        MouseMove xy[1], xy[2]                             ; Mouse(x, y)
 
 Using variation.
 
