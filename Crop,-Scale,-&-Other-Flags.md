@@ -69,9 +69,10 @@ Only useful if calling `ImagePutBitmap`. Defaults to false.
 * Fixes a rare bug where a bitmap clone of a bitmap clone (2 layers of references) can cause a data race when decoding the image from a stream.
 * Setting the `validate` flag to true is recommended, as calling `GdipValidateImage` at any other time other than after immediate creation of the bitmap will cause `GdipValidateImage` to secretly fail. 
 
+Code 
 
     ; Load cats.jpg immediately into memory.
     ImagePutBitmap({image: "cats.jpg", validate: true})
-
+    
     ; Set global flag.
     ImagePut.validate := false ; Default is false.
