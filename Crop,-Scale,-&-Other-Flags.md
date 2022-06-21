@@ -25,7 +25,7 @@ If any of these values are percentages, they should be entered as strings.
     ; Crop 10% from each edge.
     ImagePutWindow({image: "cats.jpg", crop: ["-10%", "-10%", "-10%", "-10%"]})
 
-Individual out of bounds values are ignored. Specifying a crop array larger than the original file does nothing.
+Specifying a crop array larger than the original file does nothing. Individual out of bounds values are ignored.
 
 ### Scale
 
@@ -52,7 +52,7 @@ If this flag is enabled, the image will be decoded into pixels, losing its origi
     ; Creates a PNG file.
     ImagePutFile({image: "cats.jpg", decode: true})
 
-    ; Set global flag.
+    ; Set global decode flag.
     ImagePut.decode := True ; Default is false.
 
 ### Validate
@@ -74,5 +74,5 @@ Defaults to false, meaning that pixel data is pulled when needed, conserving mem
     ; Load cats.jpg immediately into memory.
     pBitmap := ImagePutBitmap({image: "cats.jpg", validate: true})
 
-    ; Set global flag.
+    ; Set global validate flag.
     ImagePut.validate := True ; Default is false.
