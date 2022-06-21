@@ -59,6 +59,7 @@ If this flag is enabled, the image will be decoded into pixels, losing its origi
 
 Only useful if calling `ImagePutBitmap`. Defaults to false.
 
+
 * Calls `GdipValidateImage` on the bitmap if enabled.
 * Forces the image to be loaded into memory.
 * Avoids returning a reference to image data.
@@ -67,6 +68,7 @@ Only useful if calling `ImagePutBitmap`. Defaults to false.
 * As a side effect, the image is loaded into memory immediately, meaning any modifications to the original image data will not be copied over.
 * Fixes a rare bug where a bitmap clone of a bitmap clone (2 layers of references) can cause a data race when decoding the image from a stream.
 * Setting the `validate` flag to true is recommended, as calling `GdipValidateImage` at any other time other than after immediate creation of the bitmap will cause `GdipValidateImage` to secretly fail. 
+
 
     ; Load cats.jpg immediately into memory.
     ImagePutBitmap({image: "cats.jpg", validate: true})
