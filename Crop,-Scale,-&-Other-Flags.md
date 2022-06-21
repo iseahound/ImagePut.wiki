@@ -69,7 +69,7 @@ If calling `ImagePutBitmap`:
 * Fixes a rare bug where a bitmap clone of a bitmap clone (2 layers of references) can cause a data race when decoding the image from a stream.
 * Setting the `validate` flag to true is recommended when returning a GDI+ Bitmap, as calling `GdipValidateImage` at any time other following immediate creation of the bitmap will cause `GdipValidateImage` to secretly fail.
 
-Defaults to false.
+Defaults to false, meaning that pixel data is pulled when needed, conserving memory and increasing speed. If true, pixels are always pushed to memory immediately.
 
     ; Load cats.jpg immediately into memory.
     pBitmap := ImagePutBitmap({image: "cats.jpg", validate: true})
