@@ -49,7 +49,7 @@ To calculate a missing edge, use a size array and replace one of the parameters 
 
 Disables stream to stream conversion. Affects: pdf, url, file, stream, randomaccessstream, base64, and hex. Defaults to false.
 
-If this flag is enabled, the image will be decoded into pixels, losing its original file encoding. This increases the output size and reencodes into a PNG, unless otherwise specified. Can be enabled to ensure that streams contain valid image data, and not text for example. Decreases conversion speed. 
+If this flag is enabled, the image will be decoded into pixels, losing its original file encoding. This increases the output size and reencodes into a PNG, unless otherwise specified. Can be enabled to ensure that streams contain valid image data, and not text data for example. Decreases conversion speed. 
 
     ; Image will be decoded into pixel data and reencoded to PNG.
     str := ImagePutBase64({image: "cats.jpg", decode: True})
