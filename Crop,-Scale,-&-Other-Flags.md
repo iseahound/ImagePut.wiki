@@ -57,8 +57,7 @@ If this flag is enabled, the image will be decoded into pixels, losing its origi
 
 ## Validate
 
-Only useful if calling `ImagePutBitmap`. Defaults to false.
-
+If calling `ImagePutBitmap`:
 
 * Calls `GdipValidateImage` on the bitmap if enabled.
 * Forces the image to be loaded into memory.
@@ -67,12 +66,12 @@ Only useful if calling `ImagePutBitmap`. Defaults to false.
 * Enabling this flag may increase peak memory usage.
 * As a side effect, the image is loaded into memory immediately, meaning any modifications to the original image data will not be copied over.
 * Fixes a rare bug where a bitmap clone of a bitmap clone (2 layers of references) can cause a data race when decoding the image from a stream.
-* Setting the `validate` flag to true is recommended, as calling `GdipValidateImage` at any other time other than after immediate creation of the bitmap will cause `GdipValidateImage` to secretly fail. 
+* Setting the `validate` flag to true is recommended when returning a GDI+ Bitmap, as calling `GdipValidateImage` at any time other following immediate creation of the bitmap will cause `GdipValidateImage` to secretly fail.
 
-Code 
+Defaults to false.
 
     ; Load cats.jpg immediately into memory.
-    ImagePutBitmap({image: "cats.jpg", validate: true})
-    
+    pBitmap := ImagePutBitmap({image: "cats.jpg", validate: true})
+
     ; Set global flag.
-    ImagePut.validate := false ; Default is false.
+    ImagePut.validate := True ; Default is false.
