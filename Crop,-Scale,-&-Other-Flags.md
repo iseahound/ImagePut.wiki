@@ -1,10 +1,12 @@
-## Passing Custom Flags
+## Usage
 
-Step 1. Use an object. Specify `image` as the type to cover all possible inputs. 
+Specify `image` as the object key to cover all possible inputs. 
 
     ImagePutWindow({image: "cats.jpg", scale: 2})
 
-Step 2. Done!
+Or use a specific data type, such as `file`:
+
+    ImagePutWindow({file: "cats.jpg", scale: 2})
 
 ## Crop
 
