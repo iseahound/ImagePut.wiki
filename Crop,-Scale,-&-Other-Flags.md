@@ -47,19 +47,22 @@ To calculate a missing edge, use a size array and replace one of the parameters 
 
 ### Decode
 
-If this flag is enabled, the image will be decoded into pixels, losing its original file encoding. Generally, this increases the file size and outputs a PNG. Can be enabled to ensure that valid pixel data is being passed. This flag only affects streams: pdf, url, file, stream, randomaccessstream, base64, and hex. Will increase file size and decrease conversion speed. Defaults to false.
+Disables stream to stream conversion. Affects: pdf, url, file, stream, randomaccessstream, base64, and hex. Defaults to false.
 
-    ; Creates a PNG file.
-    ImagePutFile({image: "cats.jpg", decode: true})
+If this flag is enabled, the image will be decoded into pixels, losing its original file encoding. This increases the output size and reencodes into a PNG, unless otherwise specified. Can be enabled to ensure that streams contain valid image data, and not text for example. Decreases conversion speed. 
+
+    ; Image will be decoded into pixel data and reencoded to PNG.
+    str := ImagePutBase64({image: "cats.jpg", decode: True})
 
     ; Set global decode flag.
     ImagePut.decode := True ; Default is false.
 
 ### Validate
 
+Ensures pixel data is valid when passing `validate` and `decode`.
+
 If calling `ImagePutBitmap`:
 
-* Ensure pixel data is valid by passing `validate` and `decode`.
 * Calls `GdipValidateImage` on the bitmap if enabled.
 * Forces the image to be loaded into memory.
 * Avoids returning a reference to image data.
