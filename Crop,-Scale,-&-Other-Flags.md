@@ -59,6 +59,7 @@ If this flag is enabled, the image will be decoded into pixels, losing its origi
 
 If calling `ImagePutBitmap`:
 
+* Ensures pixels are valid.
 * Calls `GdipValidateImage` on the bitmap if enabled.
 * Forces the image to be loaded into memory.
 * Avoids returning a reference to image data.
