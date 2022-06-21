@@ -1,4 +1,4 @@
-## Usage
+### Usage
 
 Specify `image` as the object key to cover all possible inputs.
 
@@ -8,7 +8,7 @@ Or use a specific data type, such as `file`:
 
     ImagePutWindow({file: "cats.jpg", scale: 2})
 
-## Crop
+### Crop
 
 Pass an [x, y, w, h] array. All four members are required.
 
@@ -27,7 +27,7 @@ If any of these values are percentages, they should be entered as strings.
 
 Any out of bounds values are ignored. Cropping a 200 x 300 image to 500 x 500 pixels will perform no actions, and the original file is unmodified.
 
-## Scale
+### Scale
 
 Pass a positive real number. The scaling algorithm uses GDI+ HighQualityBicubic.
 
@@ -45,7 +45,7 @@ To calculate a missing edge, use a size array and replace one of the parameters 
     ImagePutWindow({image: "cats.jpg", scale: ["", 480]})
     ImagePutWindow({image: "cats.jpg", scale: ["auto", 480]}) ; Easier to understand.
 
-## Decode
+### Decode
 
 If this flag is enabled, the image will be decoded into pixels, losing its original file encoding. Generally, this increases the file size and outputs a PNG. Can be enabled to ensure that valid pixel data is being passed. This flag only affects streams: pdf, url, file, stream, randomaccessstream, base64, and hex. Will increase file size and decrease conversion speed. Defaults to false.
 
@@ -55,7 +55,7 @@ If this flag is enabled, the image will be decoded into pixels, losing its origi
     ; Set global flag.
     ImagePut.decode := True ; Default is false.
 
-## Validate
+### Validate
 
 If calling `ImagePutBitmap`:
 
