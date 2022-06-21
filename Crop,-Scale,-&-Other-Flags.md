@@ -25,7 +25,7 @@ If any of these values are percentages, they should be entered as strings.
     ; Crop 10% from each edge.
     ImagePutWindow({image: "cats.jpg", crop: ["-10%", "-10%", "-10%", "-10%"]})
 
-Any out of bounds values are ignored. Specifying a crop array larger than the original file does nothing.
+Individual out of bounds values are ignored. Specifying a crop array larger than the original file does nothing.
 
 ### Scale
 
