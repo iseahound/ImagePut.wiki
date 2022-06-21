@@ -1,16 +1,14 @@
-## Specifying Input Types
+## Usage
 
-Skip automatic type detection to speed up the function call.
+#### Specify an input type to skip automatic type detection to speed up the function call.
 
     ImagePutWindow({file:"cats.jpg"})
 
-## Unknown Image Types
-
-Scale & crop with an unknown image type.
+#### Scale & crop with an unknown image type.
 
     ImagePutWindow({image:"cats.jpg", scale: 2})
 
-## Supported Image Formats
+#### Supported Image Formats
 
 * bmp, dib, rle
 * jpg, jpeg, jpe, jfif
