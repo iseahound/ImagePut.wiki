@@ -1,15 +1,15 @@
 ## Buffers
 
 Use ImagePutBuffer to create a pixel buffer.
-    
+
     pic := ImagePutBuffer(0)                                   ; Screen Capture
     pic := ImagePutBuffer("A")                                 ; Window Capture
     pic := ImagePutBuffer("cats.jpg")                          ; Open a file
     pic := ImagePutBuffer([200, 200, 30, 50])                  ; Screenshot
-    pic := ImagePutBuffer({window: "A", crop: [0, 0, 50, 50]}) ; Window + Crop Area 
+    pic := ImagePutBuffer({window: "A", crop: [0, 0, 50, 50]}) ; Window + Crop Area
 
 #### [Getter and Setter](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelgetcolor--pixelsetcolor)
-* Get pixel: `pic[x, y]` Returns the ARGB value of the pixel. 
+* Get pixel: `pic[x, y]` Returns the ARGB value of the pixel.
 * Set pixel: `pic[x, y] := 0x00FF00` (RGB values are converted to ARGB)
 
 #### Properties
@@ -28,7 +28,7 @@ Use ImagePutBuffer to create a pixel buffer.
 * [ImageSearch](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#imagesearch)
 * ColorKey(color, replacement) - Replaces one **ARGB** color with another **ARGB** color. Default replacement is transparent.
 * SetAlpha(alpha) - Sets the alpha channel of the entire image.
-* TransColor(color, alpha) - Sets the alpha channel of a single RGB color. For example, if two RGB colors have different alpha values, they can be set the same. 
+* TransColor(color, alpha) - Sets the alpha channel of a single RGB color. For example, if two RGB colors have different alpha values, they can be set the same.
 
 ## PixelGetColor / PixelSetColor
 
@@ -73,7 +73,7 @@ Search for a sub-image. Returns [x, y] of the first match.
 
     pic := ImagePutBuffer(0) ; Virtual screen
     pic.show() ; or ImageShow(pic)
-    if xy := pic.ImageSearch("test_image.png") 
+    if xy := pic.ImageSearch("test_image.png")
         MouseMove xy[1], xy[2]
 
 Cache the sub-image into a buffer for 2+ calls.
