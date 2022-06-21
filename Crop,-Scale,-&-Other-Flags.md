@@ -15,7 +15,7 @@ Pass an [x, y, w, h] array. All four members are required.
     ; Crop to image to 250 x 250 pixels starting at (100, 100).
     ImagePutWindow({image: "cats.jpg", crop: [100, 100, 250, 250]})
 
-Any negative values are interpreted as an absolute value "from the edge". Width and Height correspond to right and bottom respectively.
+Any negative values are interpreted as "from the edge". Width and Height correspond to right and bottom respectively.
 
     ; Crop 10 pixels from each edge.
     ImagePutWindow({image: "cats.jpg", crop: [-10, -10, -10, -10]})
