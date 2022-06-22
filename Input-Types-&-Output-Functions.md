@@ -44,8 +44,6 @@ Note: In AutoHotkey v1, `ClipboardAll` is equal to the empty string [when used a
 
 **desktop** - The case insensitive string `"desktop"`.
 
-    ImagePutWindow("desktop")
-
 **file** - A file path to an image. Supported image formats: bmp, gif, jpg, png, tiff.
 
     ImagePutWindow("cats.jpg")
