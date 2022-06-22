@@ -80,7 +80,7 @@ Note: In AutoHotkey v1, `ClipboardAll` is equal to the empty string [when used a
 
 **stream** - Pointer to a stream interface. This can be a memory stream, a file stream, an IWICStream, or anything that inherits from IStream.
 
-**sprite** - Must be explicitly declared as: `{sprite:"character.bmp"}`. Can be a file path or a url. Samples the top-left pixel and set all pixels of that color as transparent.
+**sprite** - Must be explicitly declared as: `{sprite:"character.bmp"}`. Can be a file path or a url. Samples the top-left pixel and sets all pixels of that color as transparent.
 
     ImagePutWindow({sprite: "character.bmp"})
 
