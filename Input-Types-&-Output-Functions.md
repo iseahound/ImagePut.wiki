@@ -86,8 +86,6 @@ Note: In AutoHotkey v1, `ClipboardAll` is equal to the empty string [when used a
 
 **url** - A url must begin with `https://` or `ftp://`.
 
-    ImagePutWindow("https://picsum.photos/200") ; A random 200px square image.
-
 **wallpaper** - The case insensitive string `"wallpaper"`.
 
 **wicBitmap** - Pointer to a Windows Imaging Component bitmap.
