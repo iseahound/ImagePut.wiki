@@ -38,8 +38,6 @@ Note: In AutoHotkey v1, `ClipboardAll` is equal to the empty string [when used a
 
 **cursor** - The built-in variable `A_Cursor` or [any of its values.](https://www.autohotkey.com/docs/Variables.htm#Cursor)
 
-    ImagePutWindow(A_Cursor)
-
 **dc** - Handle to a device context. An hBitmap should be selected onto the device context.
 
 **desktop** - The case insensitive string `"desktop"`.
