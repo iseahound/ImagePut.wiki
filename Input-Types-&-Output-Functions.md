@@ -327,7 +327,7 @@ Returns a window handle. Displays the image in a window on a transparent backgro
 
 ### ImageShow(image, title, pos, style, styleEx, parent)
 
-Same as ImagePutWindow except it shows the image without a titlebar or borders. Returns a window handle.
+Same functionality as [ImagePutWindow](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent) except the image is shown without a titlebar and border.
 
     ImageShow("cats.jpg")
 
