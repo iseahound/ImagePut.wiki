@@ -204,7 +204,7 @@ Warning! This functionality relies on an unsupported and undocumented feature.
     * An output directory can be used in combination with a file extension such as `D:\Pictures\.gif` to save all images as GIFs. 
     * A filename that matches an extension such as `D:\Pictures\gif` is assumed to be the extension and the output filepath will be `D:\Pictures\<Timestamp>.gif`. 
     * If the filename is `0` or `1`, images will be saved as an ascending sequence of natural numbers. 
-        * All other filenames with the exception of timestamps, `0`, and `1` will overwrite existing files of the same name. 
+        * All other filenames except timestamps, `0`, and `1` will overwrite existing files of the same name. 
     * Linux style forward slashes are supported.
 * quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
