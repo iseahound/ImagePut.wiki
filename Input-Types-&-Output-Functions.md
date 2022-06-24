@@ -109,9 +109,8 @@ Note: In AutoHotkey v1, `ClipboardAll` is equal to the empty string [when used a
 
 ### ImagePutBase64(image, extension, quality)
 
-extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as `.gif` or `*.gif`. Keeps the original extension if possible. Defaults to PNG.
-
-quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
+* extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as `.gif` or `*.gif`. Keeps the original extension if possible. Defaults to PNG.
+* quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
 Returns a base64 string.
 
@@ -165,7 +164,7 @@ Returns an empty string in AutoHotkey v1, and the ClipboardAll() object in AutoH
 
 ### ImagePutCursor(image, xHotspot, yHotspot)
 
-xHotspot, yHotspot - Specify the cursor’s “click point” using x and y coordinates. The default value is the center of the image.
+* xHotspot, yHotspot - Specify the cursor’s “click point” using x and y coordinates. The default value is the center of the image.
 
 Returns `"A_Cursor"`. The image is set as the new cursor.
 
@@ -178,7 +177,7 @@ Warning! Setting your cursor to a large image may cover the entire screen.
 
 ### ImagePutDC(image, alpha)
 
-alpha - An alpha color can be specified as the replacement color for transparent pixels.
+* alpha - An alpha color can be specified as the replacement color for transparent pixels.
 
 Returns a GDI device context handle.
 
@@ -196,11 +195,11 @@ Warning! This functionality relies on an unsupported and undocumented feature.
 
 ### ImagePutFile(image, filepath, quality)
 
-filepath - The output filepath. Can be a filename or a folder.
+* filepath - The output filepath. Can be a filename or a folder.
 
 If the directory is omitted, default to the current working directory. If the filename is omitted, default to the current time. If the extension is omitted, default to the original encoding if available, or PNG. An output directory with an ending backslash such as `D:\Pictures\` will save all images to that directory. If the folder does not exist, it will be created. An output directory can be used in combination with a file extension such as `D:\Pictures\.gif` to save all images as GIFs. A filename that matches an extension such as `D:\Pictures\gif` will be assumed to be the extension and the output filepath will be `D:\Pictures\<Timestamp>.gif`. If the filename is `0` or `1`, images will be saved as an ascending sequence of natural numbers. All other filenames with the exception of timestamps, `0`, and `1` will overwrite existing files with the same name. Linux style forward slashes are supported.
 
-quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
+* quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
 Returns the filepath.
 
@@ -221,7 +220,7 @@ Returns the filepath.
 
 ### ImagePutHBitmap(image, alpha)
 
-alpha - An alpha color can be specified as the replacement color for transparent pixels.
+* alpha - An alpha color can be specified as the replacement color for transparent pixels.
 
 Returns an hBitmap handle.
 
@@ -236,9 +235,8 @@ The pixel format of an hBitmap is pre-multiplied alpha RGB (pARGB). Therefore an
 
 ### ImagePutHex(image, extension, quality)
 
-extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as `.gif` or `*.gif`. Keeps the original extension if possible. Defaults to PNG.
-
-quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
+* extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as `.gif` or `*.gif`. Keeps the original extension if possible. Defaults to PNG.
+* quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
 Returns a hexadecimal string.
 
@@ -254,9 +252,8 @@ Returns an hIcon handle.
 
 ### ImagePutRandomAccessStream(image, extension, quality)
 
-extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as `.gif` or `*.gif`. Keeps the original extension if possible. Defaults to TIFF for speed.
-
-quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
+* extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as `.gif` or `*.gif`. Keeps the original extension if possible. Defaults to TIFF for speed.
+* quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
 Returns an interface pointer to a RandomAccessStream.
 
@@ -265,7 +262,7 @@ Returns an interface pointer to a RandomAccessStream.
 
 ### ImagePutScreenshot(image, alpha)
 
-alpha - An alpha color can be specified as the replacement color for transparent pixels.
+* alpha - An alpha color can be specified as the replacement color for transparent pixels.
 
 Returns an `[x,y,w,h]` array. Copies the image directly onto the screen’s device context. For temporary usage only, as the image can be drawn over by other applications.
 
@@ -274,9 +271,8 @@ Returns an `[x,y,w,h]` array. Copies the image directly onto the screen’s devi
 
 ### ImagePutStream(image, extension, quality)
 
-extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as `.gif` or `*.gif`. Keeps the original extension if possible. Defaults to TIFF for speed.
-
-quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
+* extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as `.gif` or `*.gif`. Keeps the original extension if possible. Defaults to TIFF for speed.
+* quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
 Returns an interface pointer to a stream. Do not call `GlobalFree`, ObjRelease will free the underlying memory when the reference count reaches zero.
 
@@ -285,9 +281,8 @@ Returns an interface pointer to a stream. Do not call `GlobalFree`, ObjRelease w
 
 ### ImagePutURI(image, extension, quality)
 
-extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as `.gif` or `*.gif`. Keeps the original extension if possible. Defaults to PNG.
-
-quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
+* extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as `.gif` or `*.gif`. Keeps the original extension if possible. Defaults to PNG.
+* quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
 Returns a base64 string with a URI header. Same as ImagePutBase64. Can be used on all files, not just images.
 
@@ -310,15 +305,11 @@ Returns a pointer to a WICBitmap interface.
 
 ### ImagePutWindow(image, title, pos, style, styleEx, parent)
 
-title - A string to be shown on the titlebar.
-
-pos - An `[x,y,w,h]` coordinate array with optional elements describes the initial window position.
-
-style - A hexadecimal value describing the window style.
-
-styleEx - A hexadecimal value describing the extended window style.
-
-parent - The hwnd of the parent window. Defaults to A_ScriptHwnd.
+* title - A string to be shown on the titlebar.
+* pos - An `[x,y,w,h]` coordinate array with optional elements describes the initial window position.
+* style - A hexadecimal value describing the window style.
+* styleEx - A hexadecimal value describing the extended window style.
+* parent - The hwnd of the parent window. Defaults to A_ScriptHwnd.
 
 Returns a window handle. Displays the image in a window on a transparent background with a titlebar surrounded by a thin border. Move the window by dragging the image. Right click the window to close. Scales to fit the primary screen.
 
