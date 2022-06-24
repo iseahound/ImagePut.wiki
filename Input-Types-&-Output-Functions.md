@@ -197,7 +197,15 @@ Warning! This functionality relies on an unsupported and undocumented feature.
 
 * filepath - The output filepath. Can be a filename or a folder.
 
-If the directory is omitted, default to the current working directory. If the filename is omitted, default to the current time. If the extension is omitted, default to the original encoding if available, or PNG. An output directory with an ending backslash such as `D:\Pictures\` will save all images to that directory. If the folder does not exist, it will be created. An output directory can be used in combination with a file extension such as `D:\Pictures\.gif` to save all images as GIFs. A filename that matches an extension such as `D:\Pictures\gif` will be assumed to be the extension and the output filepath will be `D:\Pictures\<Timestamp>.gif`. If the filename is `0` or `1`, images will be saved as an ascending sequence of natural numbers. All other filenames with the exception of timestamps, `0`, and `1` will overwrite existing files with the same name. Linux style forward slashes are supported.
+    * If the directory is omitted, default to the current working directory. 
+    * If the filename is omitted, default to the current time. 
+    * If the extension is omitted, default to the original encoding if available, or PNG. 
+    * An output directory with an ending backslash such as `D:\Pictures\` will save all images to that directory. 
+    * If the folder does not exist, it will be created. 
+    * An output directory can be used in combination with a file extension such as `D:\Pictures\.gif` to save all images as GIFs. 
+    * A filename that matches an extension such as `D:\Pictures\gif` will be assumed to be the extension and the output filepath will be `D:\Pictures\<Timestamp>.gif`. If the filename is `0` or `1`, images will be saved as an ascending sequence of natural numbers. 
+    * All other filenames with the exception of timestamps, `0`, and `1` will overwrite existing files with the same name. 
+    * Linux style forward slashes are supported.
 
 * quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
