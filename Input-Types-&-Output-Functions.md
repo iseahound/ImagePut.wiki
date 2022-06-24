@@ -147,7 +147,7 @@ Returns a buffer object. This is a smart pointer that will automatically dispose
     width := buf.width, height := buf.height
 
     ; Show color of pixel at x, y.
-    MsgBox % buf[20, 33] ; Returns a ARGB value. 
+    MsgBox % buf[20, 33] ; Returns a ARGB value.
 
     ; Find a white pixel using pixel search.
     if xy := image.PixelSearch(0xFFFFFF)
@@ -196,15 +196,15 @@ Warning! This functionality relies on an unsupported and undocumented feature.
 ### ImagePutFile(image, filepath, quality)
 
 * filepath - The output filepath. Can be a filename or a folder.
-    * If the directory is omitted, default to the current working directory. 
-    * If the filename is omitted, default to the current time. 
-    * If the extension is omitted, default to the original encoding if available, else PNG. 
-    * Use an ending backslash such as `D:\Pictures\` to disambiguate directories from files. 
-    * If the folder does not exist, it will be created. 
-    * An output directory can be used in combination with a file extension such as `D:\Pictures\.gif` to save all images as GIFs. 
-    * A filename that matches an extension such as `D:\Pictures\gif` is assumed to be the extension and the output filepath will be `D:\Pictures\<Timestamp>.gif`. 
-    * If the filename is `0` or `1`, images will be saved as an ascending sequence of natural numbers. 
-        * All other filenames except timestamps, `0`, and `1` will overwrite existing files of the same name. 
+    * If the directory is omitted, default to the current working directory.
+    * If the filename is omitted, default to the current time.
+    * If the extension is omitted, default to the original encoding if available, else PNG.
+    * Use an ending backslash such as `D:\Pictures\` to disambiguate directories from files.
+    * If the folder does not exist, it will be created.
+    * An output directory can be used in combination with a file extension such as `D:\Pictures\.gif` to save all images as GIFs.
+    * A filename that matches an extension such as `D:\Pictures\gif` is assumed to be the extension and the output filepath will be `D:\Pictures\<Timestamp>.gif`.
+    * If the filename is `0` or `1`, images will be saved as an ascending sequence of natural numbers.
+        * All other filenames except timestamps, `0`, and `1` will overwrite existing files of the same name.
     * Linux style forward slashes are supported.
 * quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
@@ -305,7 +305,7 @@ Returns `"wallpaper"`. Sets the image as the wallpaper. Your desktop personaliza
 
 ### ImagePutWICBitmap(image)
 
-Returns a pointer to a WICBitmap interface. 
+Returns a pointer to a WICBitmap interface.
 
     ; Create a WICBitmap.
     wicBitmap := ImagePutWICBitmap("cats.jpg")
