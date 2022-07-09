@@ -76,7 +76,7 @@ Search for a sub-image. Returns [x, y] of the first match.
     if xy := pic.ImageSearch("test_image.png")
         MouseMove xy[1], xy[2]
 
-Cache the sub-image into a buffer for 2+ calls.
+For faster speed, cache the sub-image into a buffer for 2+ calls.
 
     pic := ImagePutBuffer(0) ; Virtual screen
     subimage := ImagePutBuffer("test_image.png") ; File -> Buffer
