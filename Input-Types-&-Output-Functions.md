@@ -31,7 +31,7 @@ Future: ico, exe, dll
 
 **clipboard** - The built-in `ClipboardAll` variable. Use `ClipboardAll()` for AutoHotkey v2.
 
-Note: In AutoHotkey v1, `ClipboardAll` is equal to the empty string [when used as a function parameter.](https://www.autohotkey.com/docs/misc/Clipboard.htm#limitations)
+> Note: In AutoHotkey v1, `ClipboardAll` is equal to the empty string [when used as a function parameter.](https://www.autohotkey.com/docs/misc/Clipboard.htm#limitations)
 
     ImagePutWindow(ClipboardAll)   ; AutoHotkey v1
     ImagePutWindow(ClipboardAll()) ; AutoHotkey v2
