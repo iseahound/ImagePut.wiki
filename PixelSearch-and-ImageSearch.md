@@ -53,7 +53,7 @@ Gets [x, y] position of a color.
     pic := ImagePutBuffer("https://picsum.photos/300/300") ; Load image
     pic.show() ; or ImageShow(pic)                         ; Show image
     if xy := pic.PixelSearch(0xFFFFFF)                     ; Get [x, y] of 0xFFFFFF
-        MouseMove xy[1], xy[2]                             ; Move Cursor
+        MouseMove xy[1], xy[2]                             ; Move cursor
     else Reload                                            ; Restart
 
 Gets [x, y] position of a color with variation.
@@ -62,7 +62,7 @@ Gets [x, y] position of a color with variation.
     if xy := pic.PixelSearch(0xFFFFFF, 3) {                ; Get [x, y] of 0xFFFFFF with variation of 3
         MsgBox % "The color found is " pic[xy*]            ; Display hex value
         pic.show() ; or ImageShow(pic)                     ; Show image
-        MouseMove xy[1], xy[2]                             ; Move Cursor
+        MouseMove xy[1], xy[2]                             ; Move cursor
     } else Reload                                          ; Restart
 
 Note: The syntax `pic[xy*]` is shorthand for `pic[xy[1], xy[2]]` by using the unpacking operator `*` to unpack arrays.
@@ -71,15 +71,15 @@ Note: The syntax `pic[xy*]` is shorthand for `pic[xy[1], xy[2]]` by using the un
 
 Search for a sub-image. Returns [x, y] of the first match.
 
-    pic := ImagePutBuffer(0) ; Virtual screen
-    pic.show() ; or ImageShow(pic)
-    if xy := pic.ImageSearch("test_image.png")
-        MouseMove xy[1], xy[2]
+    pic := ImagePutBuffer(0)                               ; Screen capture
+    pic.show() ; or ImageShow(pic)                         ; Show image
+    if xy := pic.ImageSearch("test_image.png")             ; Search image
+        MouseMove xy[1], xy[2]                             ; Move cursor
 
 For faster speed, cache the sub-image into a buffer for 2+ calls.
 
-    pic := ImagePutBuffer(0) ; Virtual screen
-    subimage := ImagePutBuffer("test_image.png") ; File -> Buffer
-    pic.show() ; or ImageShow(pic)
-    if xy := pic.ImageSearch(subimage)
-        MouseMove xy[1], xy[2]
+    pic := ImagePutBuffer(0)                               ; Screen capture
+    subimage := ImagePutBuffer("test_image.png")           ; Convert File -> Buffer
+    pic.show() ; or ImageShow(pic)                         ; Show image
+    if xy := pic.ImageSearch(subimage)                     ; Search image
+        MouseMove xy[1], xy[2]                             ; Move cursor
