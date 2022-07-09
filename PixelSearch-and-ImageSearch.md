@@ -83,3 +83,10 @@ For faster speed, cache the sub-image into a buffer for 2+ calls.
     pic.show() ; or ImageShow(pic)                         ; Show image
     if xy := pic.ImageSearch(subimage)                     ; Search image
         MouseMove xy[1], xy[2]                             ; Move cursor
+
+To mimic the `TransN` function of AutoHotkey's ImageSearch:
+
+> *TransN: This option makes it easier to find a match by specifying one color within the image that will match any color on the screen.
+
+    subimage := ImagePutBuffer("test_image.png")           ; Convert File -> Buffer
+    subimage.TransColor(0xFFFFFF)
