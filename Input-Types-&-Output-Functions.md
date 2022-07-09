@@ -200,7 +200,7 @@ Returns `"desktop"`. Creates an invisible window behind the desktop icons contai
     * If the filename is omitted, default to the current time.
     * If the extension is omitted, default to the original encoding if available, else PNG.
     * Use an ending backslash such as `D:\Pictures\` to disambiguate directories from files.
-    * If the folder does not exist, it will be created.
+    * Creates all folders in filepath.
     * An output directory can be used in combination with a file extension such as `D:\Pictures\.gif` to save all images as GIFs.
     * A filename that matches an extension such as `D:\Pictures\gif` is assumed to be the extension and the output filepath will be `D:\Pictures\<Timestamp>.gif`.
     * If the filename is `0` or `1`, images will be saved as an ascending sequence of natural numbers.
