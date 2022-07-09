@@ -127,7 +127,7 @@ Returns a GDI+ bitmap pointer. Must call `ImageDestroy()` when finished to preve
     ImagePutWindow(pBitmap)               ; Show the image
     ImageDestroy(pBitmap)                 ; Dispose the bitmap
 
-Note: The fastest way to reduce overhead is by calling the internal ImagePut.from_XXX function.
+> Note: The fastest way to reduce overhead is by calling the internal ImagePut.from_XXX function.
 
     pBitmap := ImagePutBitmap("cats.jpg")        ; 1500 fps (same speed as ImagePutBuffer)
     pBitmap := ImagePutBitmap({file:"cats.jpg"}) ; 2600 fps (skip inference)
@@ -168,7 +168,7 @@ Returns an empty string in AutoHotkey v1, and the ClipboardAll() object in AutoH
 
 Returns `"A_Cursor"`. The image is set as the new cursor.
 
-Warning! Setting your cursor to a large image may cover the entire screen.
+> Warning! Setting your cursor to a large image may cover the entire screen.
 
     ; Sets an image as the cursor.
     ImagePutCursor("cats.jpg", 0, 0)
@@ -188,7 +188,7 @@ Returns a GDI device context handle.
 
 Returns `"desktop"`. Creates an invisible window behind the desktop icons containing the image.
 
-Warning! This functionality relies on an unsupported and undocumented feature.
+> Warning! This functionality relies on an unsupported and undocumented feature.
 
     ; Show the image behind the desktop icons.
     ImagePutDesktop("cats.jpg")
@@ -365,6 +365,6 @@ Compares the pixel data of multiple images. Calling ImageEqual with one paramete
     ; Compares three things.
     ImageEqual(A_Cursor, "cats.jpg", [0,0,100,100])
 
-Warning! When using ImageEqual to validate pointers, it is up to the user to ensure that they are valid! A critical error will be thrown for integer values outside of the range 0-4095 and 0-65535 for AutoHotkey v1 and v2 respectively. Using ImageEqual to check for valid monitor numbers is therefore safe.
+> Warning! When using ImageEqual to validate pointers, it is up to the user to ensure that they are valid! A critical error will be thrown for integer values outside of the range 0-4095 and 0-65535 for AutoHotkey v1 and v2 respectively. Using ImageEqual to check for valid monitor numbers is therefore safe.
 
-Note: Calling ImageEqual on an transparent hBitmap may return False. This is because comparing pre-multiplied alpha values introduces floating point precision errors. Consider 136/255 * 138 = 73.6. Now round 73.6 to 74. From the equation 136/255 * x = 74 find x. The value of x becomes 138.75, and is rounded to 139. Is the original value of 138 equal to 139?
+> Note: Calling ImageEqual on an transparent hBitmap may return False. This is because comparing pre-multiplied alpha values introduces floating point precision errors. Consider 136/255 * 138 = 73.6. Now round 73.6 to 74. From the equation 136/255 * x = 74 find x. The value of x becomes 138.75, and is rounded to 139. Is the original value of 138 equal to 139?
