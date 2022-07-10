@@ -48,6 +48,8 @@ Converts an [x, y] coordinate into a color.
 
 ## PixelSearch
 
+PixelSearch(color)
+
 Gets [x, y] position of a color.
 
     pic := ImagePutBuffer("https://picsum.photos/300/300") ; Load image
@@ -56,7 +58,7 @@ Gets [x, y] position of a color.
         MouseMove xy[1], xy[2]                             ; Move cursor
     else Reload                                            ; Restart
 
-Gets [x, y] position of a color with variation.
+PixelSearch(color, variation)
 
 > Specify a number between 0 and 255 (inclusive) to indicate the allowed number of shades of variation in either direction for the intensity of the red, green, and blue components of each pixel's color.
 
