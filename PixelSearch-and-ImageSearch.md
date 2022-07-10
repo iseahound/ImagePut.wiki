@@ -24,8 +24,8 @@ Use ImagePutBuffer to create a pixel buffer.
 * show(window_border, title, pos, style, styleEx, parent) - See [ImageShow](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent). Use `show()`, or `show(1)` for window borders.
 
 #### Advanced Methods
-* [PixelSearch](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelsearch)
-* [ImageSearch](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#imagesearch)
+* [PixelSearch(color, variation)](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelsearch)
+* [ImageSearch(image)](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#imagesearch)
 * ColorKey(color, replacement) - Replaces one **ARGB** color with another **ARGB** color. Default replacement is transparent.
 * SetAlpha(alpha) - Sets the alpha channel of the entire image.
 * TransColor(color, alpha) - Sets the alpha channel of a single RGB color. For example, if two RGB colors have different alpha values, they can be set the same.
@@ -56,7 +56,7 @@ Gets [x, y] position of a color.
         MouseMove xy[1], xy[2]                             ; Move cursor
     else Reload                                            ; Restart
 
-### PixelSearch(color, variation)
+#### PixelSearch(color, variation)
 
 > Specify a number between 0 and 255 (inclusive) to indicate the allowed number of shades of variation in either direction for the intensity of the red, green, and blue components of each pixel's color.
 
