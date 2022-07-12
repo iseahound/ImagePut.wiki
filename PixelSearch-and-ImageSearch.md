@@ -81,14 +81,14 @@ Search for a sub-image. Returns [x, y] of the first match.
 For faster speed, cache the sub-image into a buffer for 2+ calls.
 
     pic := ImagePutBuffer(0)                               ; Screen capture
-    subimage := ImagePutBuffer("test_image.png")           ; Convert File -> Buffer
+    search := ImagePutBuffer("test_image.png")             ; Convert File -> Buffer
     pic.show() ; or ImageShow(pic)                         ; Show image
-    if xy := pic.ImageSearch(subimage)                     ; Search image
+    if xy := pic.ImageSearch(search)                       ; Search image
         MouseMove xy[1], xy[2]                             ; Move cursor
 
 To mimic the `TransN` function of AutoHotkey's ImageSearch, use `TransColor()`.
 
 > *TransN: This option makes it easier to find a match by specifying one color within the image that will match any color on the screen.
 
-    subimage := ImagePutBuffer("test_image.png")           ; Convert File -> Buffer
-    subimage.TransColor(0xFFFFFF)                          ; Sets all white pixels to be transparent
+    search := ImagePutBuffer("test_image.png")           ; Convert File -> Buffer
+    search.TransColor(0xFFFFFF)                          ; Sets all white pixels to be transparent
