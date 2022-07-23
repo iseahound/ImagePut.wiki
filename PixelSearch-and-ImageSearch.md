@@ -69,9 +69,9 @@ Gets [x, y] position of a color.
 
 > Note: The syntax `pic[xy*]` is shorthand for `pic[xy[1], xy[2]]` by using the unpacking operator `*` to unpack arrays.
 
-#### PixelSearch(color, [rh, rl, gh, gl, bh, bl])
+#### PixelSearch(color, [r1, r2, g1, g2, b1, b2])
 
-Search for colors between the red high and red low, green high and green low, blue high and blue low. The color parameter is ignored.
+Search for colors (inclusive) between the red high and low, green high and low, and blue high and low. The color parameter is ignored.
 
 ## ImageSearch
 
