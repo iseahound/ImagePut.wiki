@@ -67,7 +67,7 @@ Gets [x, y] position of a color.
         MouseMove xy[1], xy[2]                             ; Move cursor
     } else Reload                                          ; Restart
 
-Note: The syntax `pic[xy*]` is shorthand for `pic[xy[1], xy[2]]` by using the unpacking operator `*` to unpack arrays.
+> Note: The syntax `pic[xy*]` is shorthand for `pic[xy[1], xy[2]]` by using the unpacking operator `*` to unpack arrays.
 
 #### PixelSearch(color, [rh, rl, gh, gl, bh, bl])
 
