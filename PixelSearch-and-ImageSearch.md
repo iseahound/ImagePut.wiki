@@ -9,7 +9,7 @@ Use ImagePutBuffer to create a pixel buffer.
     pic := ImagePutBuffer({window: "A", crop: [0, 0, 50, 50]}) ; Window + Crop Area
 
 #### Delete
-* Buffers will auto delete as they lose scope. To delete a buffer manually, such as when stored inside an object, use `pic := ""`.
+* Auto deletes as it loses scope. To delete a buffer manually, such as when stored inside an object, use `pic := ""`.
 
 #### [Getter and Setter](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelgetcolor--pixelsetcolor)
 * Get pixel: `pic[x, y]` Returns the ARGB value of the pixel.
