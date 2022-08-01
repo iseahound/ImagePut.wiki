@@ -4,7 +4,7 @@ Specify `image` as the object key to cover all possible inputs.
 
     ImagePutWindow({image: "cats.jpg", scale: 2})
 
-Or use a specific data type, such as `file`:
+Or use a [specific data type](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types), such as `file`:
 
     ImagePutWindow({file: "cats.jpg", scale: 2})
 
