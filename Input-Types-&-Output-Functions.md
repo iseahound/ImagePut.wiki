@@ -2,11 +2,11 @@
 
 Specify an input type to skip automatic type detection to speed up the function call.
 
-    ImagePutWindow({file:"cats.jpg"})
+    ImagePutWindow({file: "cats.jpg"})
 
 Scale & crop with an unknown image type.
 
-    ImagePutWindow({image:"cats.jpg", scale: 2})
+    ImagePutWindow({image: "cats.jpg", scale: 2})
 
 Supported Image Formats
 
