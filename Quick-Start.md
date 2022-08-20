@@ -1,6 +1,6 @@
 ### Instructions
 
-1. Download the repository as a [zip file](https://github.com/iseahound/ImagePut/archive/refs/heads/master.zip). 
+1. Download and extract the [zip file](https://github.com/iseahound/ImagePut/archive/refs/heads/master.zip). 
 
 2. Double click demo.ahk
 
