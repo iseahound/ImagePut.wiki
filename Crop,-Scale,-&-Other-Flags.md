@@ -47,9 +47,9 @@ To calculate a missing edge, use a size array and replace one of the parameters 
 
 ### Decode
 
-Disables stream to stream conversion. Affects: pdf, url, file, stream, randomaccessstream, base64, and hex. Defaults to false.
+Disables the use of fast stream conversions when set to true. Affects: pdf, url, file, stream, randomaccessstream, base64, and hex. Defaults to false.
 
-If this flag is enabled, the image will be decoded into pixels, losing its original file encoding. This increases the output size and reencodes into a PNG, unless otherwise specified. Can be enabled to ensure that streams contain valid image data, and not text data for example. Decreases conversion speed. 
+Enabling this flag will remove the original file encoding, including any compression gains from the original file format. May be useful to verify the contents of the pixel data which would otherwise remain unchecked. Decreases conversion speed. 
 
     ; Image will be decoded into pixel data and reencoded to PNG.
     str := ImagePutBase64({image: "cats.jpg", decode: True})
@@ -59,20 +59,19 @@ If this flag is enabled, the image will be decoded into pixels, losing its origi
 
 ### Validate
 
-Ensures pixel data is valid when passing `validate` and `decode`.
+Checks the pixel data immediately by loading the bitmap into memory. In the future, this may check the headers of stream data.
 
 If calling `ImagePutBitmap`:
 
 * Calls `GdipValidateImage` on the bitmap if enabled.
-* Forces the image to be loaded into memory.
-* Avoids returning a reference to image data.
-* Prevents delayed rendering via copy-on-read or copy-on-write.
-* Enabling this flag may increase peak memory usage.
+* Forces the image to be loaded into memory. (**Bad**: Increases peak memory usage.)
+* Avoids returning a reference to image data. (**Good**: Prevents multiple references which can cause data races.)
+* Prevents delayed rendering via copy-on-read or copy-on-write. (**Good**: Loading image data immediately prevents unintentional modifications from being copied.)
 * As a side effect, the image is loaded into memory immediately, meaning any modifications to the original image data will not be copied over.
 * Fixes a rare bug where a bitmap clone of a bitmap clone (2 layers of references) can cause a data race when decoding the image from a stream.
 * Setting the `validate` flag to true is recommended when returning a GDI+ Bitmap, as calling `GdipValidateImage` at any time other following immediate creation of the bitmap will cause `GdipValidateImage` to secretly fail.
 
-Defaults to false, meaning that pixel data is pulled when needed, conserving memory and increasing speed. If true, pixels are always pushed to memory immediately.
+Defaults to false, meaning that pixel data is pulled when needed, conserving memory and increasing speed. Setting this flag to true is not needed unless you meet the criteria above. 
 
     ; Load cats.jpg immediately into memory.
     pBitmap := ImagePutBitmap({image: "cats.jpg", validate: true})
