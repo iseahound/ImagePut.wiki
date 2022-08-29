@@ -81,4 +81,4 @@ Outputs:
 * ImagePutWICBitmap(image)
 * ImagePutWindow(image, title, pos, style, styleEx, parent)
 
-Next: [Input Types & Output Functions](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions)
+See Details: [Input Types & Output Functions](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions)
