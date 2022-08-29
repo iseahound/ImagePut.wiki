@@ -55,18 +55,19 @@ ImagePutFile([200, 200, 100, 100])
 * RandomAccessStream
 * screenshot
 * stream
-   * IStream
-   * IWICStream
-   * MemoryStream
-   * Anything that inherits from IStream
+    * IStream
+    * IWICStream
+    * MemoryStream
+    * Anything that inherits from IStream
 * sprite
-   * file
-   * url
+    * file
+    * url
 * url
 * wallpaper
 * wicBitmap
-   * Only certain 32-bit compatible formats
+    * Only certain 32-bit compatible formats
 * window
+    * `A` Current Active Window
     * window title
     * ahk_id
     * ahk_class
@@ -74,7 +75,6 @@ ImagePutFile([200, 200, 100, 100])
     * ahk_pid
     * ahk_group
     * Any combination of the above
-    * `A` Current Active Window
     * hwnd
 
 Supported encodings / compression formats are listed under file. 
