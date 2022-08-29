@@ -22,4 +22,63 @@ ImagePutFile([200, 200, 100, 100])
 
 3. You should see a new file!
 
+### Overview list:
+
+Accepts:
+
+* base64
+    * URI
+* buffer
+* clipboard
+* cursor
+* dc
+* desktop
+* file
+* hBitmap
+* hex
+* hIcon
+* monitor
+* pdf
+    * file
+    * url
+* RandomAccessStream
+* screenshot
+* stream
+   * IStream
+   * IWICStream
+   * MemoryStream
+* sprite
+   * file
+   * url
+* url
+* wallpaper
+* wicBitmap
+* window title
+    * hwnd
+    * ahk_id
+    * ahk_class
+    * ahk_exe
+    * ahk_pid
+    * ahk_group
+
+Outputs:
+* ImagePutBase64(image, extension, quality)
+* ImagePutBitmap(image)
+* ImagePutBuffer(image)
+* ImagePutClipboard(image)
+* ImagePutCursor(image, xHotspot, yHotspot)
+* ImagePutDC(image, alpha)
+* ImagePutDesktop(image)
+* ImagePutFile(image, filepath, quality)
+* ImagePutHBitmap(image, alpha)
+* ImagePutHex(image, extension, quality)
+* ImagePutHIcon(image)
+* ImagePutRandomAccessStream(image, extension, quality)
+* ImagePutScreenshot(image, alpha)
+* ImagePutStream(image, extension, quality)
+* ImagePutURI(image, extension, quality)
+* ImagePutWallpaper(image)
+* ImagePutWICBitmap(image)
+* ImagePutWindow(image, title, pos, style, styleEx, parent)
+
 Next: [Input Types & Output Functions](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions)
