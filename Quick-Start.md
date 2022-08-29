@@ -34,6 +34,7 @@ ImagePutFile([200, 200, 100, 100])
     * CF_DIB
     * CF_DIBV5
     * png
+    * gif (implemented, not activated)
 * cursor
 * dc
 * desktop
