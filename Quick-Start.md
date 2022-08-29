@@ -22,9 +22,9 @@ ImagePutFile([200, 200, 100, 100])
 
 3. You should see a new file!
 
-### Overview list:
+## Overview list:
 
-Accepts:
+#### Accepts:
 
 * base64
     * URI
@@ -78,7 +78,8 @@ Accepts:
 
 Supported encodings / compression formats are listed under file. 
 
-Outputs:
+#### Outputs:
+
 * ImagePutBase64(image, extension, quality)
 * ImagePutBitmap(image)
 * ImagePutBuffer(image)
@@ -99,11 +100,9 @@ Outputs:
 * ImagePutWindow(image, title, pos, style, styleEx, parent)
 * ImageShow(image, title, pos, style, styleEx, parent)
 
-See Details: [Input Types & Output Functions](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions)
-[ImageEqual(images*)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageequalimages)
-[ImageDestroy(image)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imagedestroyimage)
+#### See Details: [Input Types & Output Functions](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions)
 
-Extra Functions:
+#### Extra Functions:
 
 * ImageWidth(image)
 * ImageHeight(image)
