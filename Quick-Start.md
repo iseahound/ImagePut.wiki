@@ -16,6 +16,7 @@ Download the latest release here: https://github.com/iseahound/ImagePut/releases
 ```
 #Include ImagePut.ahk
 
+; Show an image from url
 hwnd := ImageShow("https://picsum.photos/200")
 
 ; Press Win + c to capture screen to file
