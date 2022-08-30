@@ -79,17 +79,17 @@ Search for colors (inclusive) between the red high and low, green high and low, 
 
 ## ImageSearch
 
-Search for a sub-image. Returns [x, y] of the first match.
+Search for a matching image. Returns top-left [x, y] of the first match.
 
     pic := ImagePutBuffer(0)                               ; Screen capture
     pic.show() ; or ImageShow(pic)                         ; Show image
     if xy := pic.ImageSearch("test_image.png")             ; Search image
         MouseMove xy[1], xy[2]                             ; Move cursor
 
-For faster speed, cache the sub-image into a buffer for 2+ calls.
+Cache the search image for faster speed. 
 
     pic := ImagePutBuffer(0)                               ; Screen capture
-    search := ImagePutBuffer("test_image.png")             ; Convert File -> Buffer
+    search := ImagePutBuffer("test_image.png")             ; Cache search image to buffer
     pic.show() ; or ImageShow(pic)                         ; Show image
     if xy := pic.ImageSearch(search)                       ; Search image
         MouseMove xy[1], xy[2]                             ; Move cursor
