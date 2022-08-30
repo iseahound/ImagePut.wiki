@@ -84,7 +84,7 @@ hwnd := ImageShow("https://picsum.photos/200")
 
 Supported encodings / compression formats are listed under file.
 
-Known Issue: If there is a file and window with the same name, the file will always be resolved first. Use `{window: MyHwnd}` to select the window.
+Known Issue: If there is a file and window with the same name, the file will always be resolved first. Use `ImageShow({window: MyHwnd})` to select the window.
 
 #### Outputs:
 
