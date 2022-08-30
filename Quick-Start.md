@@ -14,7 +14,8 @@ Download the latest release here: https://github.com/iseahound/ImagePut/releases
 
 2. Create a new AutoHotkey script in the same directory as ImagePut.ahk
 ```
-#Include ImagePut.ahk
+#Include *i ImagePut.ahk          ; Rename from ImagePut (for v1).ahk
+#Include *i ImagePut (for v1).ahk ; If you forgot to rename it
 
 ; Show an image from url
 hwnd := ImageShow("https://picsum.photos/200")
