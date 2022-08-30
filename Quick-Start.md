@@ -27,7 +27,7 @@ hwnd := ImageShow("https://picsum.photos/200")
 #s:: ImagePutClipboard(ImagePutFile("A", A_Desktop))
 ```
 
-3. You should see a new file!
+3. You should see a randomly generated image on screen. Press `Win` + `c` or `Win` + `s`.
 
 ## Overview list:
 
