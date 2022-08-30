@@ -18,7 +18,7 @@ Download the latest release here: https://github.com/iseahound/ImagePut/releases
 
 hwnd := ImageShow("https://picsum.photos/200")
 
-; Capture the fullscreen
+; Press Win + c to capture screen to file
 #c:: filepath := ImagePutFile(0)
 
 ; Capture the current window and save it to desktop and clipboard.
