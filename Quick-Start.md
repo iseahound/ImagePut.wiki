@@ -77,7 +77,9 @@ ImagePutFile([200, 200, 100, 100])
     * Any combination of the above
     * hwnd
 
-Supported encodings / compression formats are listed under file. 
+Supported encodings / compression formats are listed under file.
+
+Known Issue: If there is a file and window with the same name, the file will always be resolved first. Use `{window: MyHwnd}` to select the window.
 
 #### Outputs:
 
