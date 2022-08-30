@@ -116,3 +116,5 @@ Known Issue: If there is a file and window with the same name, the file will alw
 * ImageHeight(image)
 * ImageDestroy(image)
 * ImageEqual(images*) - Any number of images to compare.
+
+#### See Details: [Cropping and Scaling Images](https://github.com/iseahound/ImagePut/wiki/Crop,-Scale,-&-Other-Flags#crop)
