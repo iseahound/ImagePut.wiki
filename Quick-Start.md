@@ -72,7 +72,7 @@ hwnd := ImageShow("https://picsum.photos/200")
 * wicBitmap
     * Only certain 32-bit compatible formats
 * window
-    * `A` Current Active Window
+    * `A` - Current Active Window
     * window title
     * ahk_id
     * ahk_class
