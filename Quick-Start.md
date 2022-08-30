@@ -16,8 +16,13 @@ Download the latest release here: https://github.com/iseahound/ImagePut/releases
 ```
 #Include ImagePut.ahk
 
-; Capture a portion of the screen
-filepath := ImagePutFile([200, 200, 100, 100])
+hwnd := ImageShow("https://picsum.photos/200")
+
+; Capture the fullscreen
+#c:: filepath := ImagePutFile(0)
+
+; Capture the current window and save it to desktop and clipboard.
+#s:: ImagePutClipboard(ImagePutFile("A", A_Desktop))
 ```
 
 3. You should see a new file!
