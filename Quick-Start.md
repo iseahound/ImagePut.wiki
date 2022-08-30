@@ -120,6 +120,7 @@ Known Issue: If there is a file and window with the same name, the file will alw
 #### See Details: [Cropping and Scaling Images](https://github.com/iseahound/ImagePut/wiki/Crop,-Scale,-&-Other-Flags#crop)
 
 Check if a file has a color
+
 Check if a file has an image
 
 #### See Details: [PixelSearch and ImageSearch](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelsearch)
