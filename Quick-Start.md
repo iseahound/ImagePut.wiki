@@ -17,7 +17,7 @@ Download the latest release here: https://github.com/iseahound/ImagePut/releases
 #Include ImagePut.ahk
 
 ; Capture a portion of the screen
-ImagePutFile([200, 200, 100, 100])
+filepath := ImagePutFile([200, 200, 100, 100])
 ```
 
 3. You should see a new file!
