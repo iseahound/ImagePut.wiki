@@ -193,6 +193,15 @@ Returns `"desktop"`. Creates an invisible window behind the desktop icons contai
     ; Show the image behind the desktop icons.
     ImagePutDesktop("cats.jpg")
 
+### ImagePutExplorer(image, default)
+
+* default - `A_Desktop` if not specified.
+
+Returns the filepath of the image. Saves the image into the most recent explorer window the user has open. If this cannot be found, defaults to the default parameter or the desktop. If the mouse cursor is hovering the desktop, the file will be saved onto the desktop.
+
+    ; Paste the image on the clipboard into the current explorer window.
+    ImagePutExplorer(ClipboardAll)
+
 ### ImagePutFile(image, filepath, quality)
 
 * filepath - The output filepath. Can be a filename or a folder.
