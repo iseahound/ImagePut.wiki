@@ -101,6 +101,7 @@ Known Issue: If there is a file and window with the same name, the file will alw
 * ImagePutCursor(image, xHotspot, yHotspot)
 * ImagePutDC(image, alpha)
 * ImagePutDesktop(image)
+* ImagePutExplorer(image, default)
 * ImagePutFile(image, filepath, quality)
 * ImagePutHBitmap(image, alpha)
 * ImagePutHex(image, extension, quality)
