@@ -276,6 +276,16 @@ Returns an interface pointer to a RandomAccessStream.
     ; Create an IRandomAccessStream.
     pRandomAccessStream := ImagePutRandomAccessStream("cats.jpg")
 
+### ImagePutSafeArray(image, extension, quality)
+
+* extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as `.gif` or `*.gif`. Keeps the original extension if possible. Defaults to PNG.
+* quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
+
+Returns a SafeArray COM object. Useful for sending data to web APIs.
+
+    ; Create a SafeArray.
+    SafeArray := ImagePutSafeArray("cats.jpg")
+
 ### ImagePutScreenshot(image, alpha)
 
 * alpha - An alpha color can be specified as the replacement color for transparent pixels.
