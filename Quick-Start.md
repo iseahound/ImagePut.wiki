@@ -107,6 +107,7 @@ Known Issue: If there is a file and window with the same name, the file will alw
 * ImagePutHex(image, extension, quality)
 * ImagePutHIcon(image)
 * ImagePutRandomAccessStream(image, extension, quality)
+* ImagePutSafeArray(image, extension, quality)
 * ImagePutScreenshot(image, alpha)
 * ImagePutStream(image, extension, quality)
 * ImagePutURI(image, extension, quality)
