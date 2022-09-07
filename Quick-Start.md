@@ -88,6 +88,8 @@ hwnd := ImageShow("https://picsum.photos/200")
     * Any combination of the above
     * hwnd
 
+#### See Details: [Input Types & Output Functions](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types)
+
 Supported encodings / compression formats are listed under file.
 
 Known Issue: If there is a file and window with the same name, the file will always be resolved first. Use `ImageShow({window: MyHwnd})` to select the window.
@@ -115,8 +117,6 @@ Known Issue: If there is a file and window with the same name, the file will alw
 * [ImagePutWICBitmap(image)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwicbitmapimage)
 * [ImagePutWindow(image, title, pos, style, styleEx, parent)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent)
 * [ImageShow(image, title, pos, style, styleEx, parent)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageshowimage-title-pos-style-styleex-parent)
-
-#### See Details: [Input Types & Output Functions](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions)
 
 #### Extra Functions:
 
