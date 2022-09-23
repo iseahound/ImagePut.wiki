@@ -29,12 +29,12 @@ Future: ico, exe, dll
 
 **buffer** - Any object with a `.pBitmap` property. This can be a smart pointer created by `ImagePutBuffer`.
 
-**clipboard** - The built-in `ClipboardAll` variable. Use `ClipboardAll()` for AutoHotkey v2.
+**clipboard** - The built-in `ClipboardAll` variable.
 
 > Note: In AutoHotkey v1, `ClipboardAll` is equal to the empty string [when used as a function parameter.](https://www.autohotkey.com/docs/misc/Clipboard.htm#limitations)
 
-    ImagePutWindow(ClipboardAll)   ; AutoHotkey v1
-    ImagePutWindow(ClipboardAll()) ; AutoHotkey v2
+    ImagePutWindow(ClipboardAll) ; AutoHotkey v1
+    ImagePutWindow(ClipboardAll) ; or ClipboardAll() for AutoHotkey v2
 
 **cursor** - The built-in variable `A_Cursor` or [any of its values.](https://www.autohotkey.com/docs/Variables.htm#Cursor)
 
