@@ -15,7 +15,7 @@ Displays a file on screen.
     ImagePutWindow({file: "cats.jpg", scale: 2}, "This is a cute cat!")  ; Combine positional + keyword parameters 
     ImagePutWindow({file: "cats.jpg", scale: 2, crop: [0, 0, 300, 300]}, "This is a cute cat!", [0, 0])
 
-If the input type is not known, and keyword parameters are needed, use `image` as the type. 
+If the input type is not known use `image` as the type. 
 
     ImagePutWindow({image: "cats.jpg", scale: 2})
 
