@@ -39,7 +39,7 @@ Use ImagePutBuffer to create a pixel buffer.
 Converts an [x, y] coordinate into a color.
 
     ; Get color from [x, y]
-    pic := ImagePutBuffer("https://picsum.photos/300/300")
+    pic := ImagePutBuffer("https://picsum.photos/300")
     MsgBox % "The color at [100, 100] is " pic[100, 100]
 
     ; Set color at [x, y]
@@ -54,7 +54,7 @@ Converts an [x, y] coordinate into a color.
 
 Gets [x, y] position of a color.
 
-    pic := ImagePutBuffer("https://picsum.photos/300/300") ; Load image
+    pic := ImagePutBuffer("https://picsum.photos/300")     ; Load image
     pic.show() ; or ImageShow(pic)                         ; Show image
     if xy := pic.PixelSearch(0xFFFFFF)                     ; Get [x, y] of 0xFFFFFF
         MouseMove xy[1], xy[2]                             ; Move cursor
@@ -64,7 +64,7 @@ Gets [x, y] position of a color.
 
 > Specify a number between 0 and 255 (inclusive) to indicate the allowed number of shades of variation in either direction for the intensity of the red, green, and blue components of each pixel's color.
 
-    pic := ImagePutBuffer("https://picsum.photos/300/300") ; Load image
+    pic := ImagePutBuffer("https://picsum.photos/300")     ; Load image
     if xy := pic.PixelSearch(0xFFFFFF, 3) {                ; Get [x, y] of 0xFFFFFF with variation of 3
         MsgBox % "The color found is " pic[xy*]            ; Display hex value
         pic.show() ; or ImageShow(pic)                     ; Show image
