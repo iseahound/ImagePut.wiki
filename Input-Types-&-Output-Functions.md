@@ -4,24 +4,20 @@ The following examples use `"cats.jpg"`. Rename one of your own JPEGs or downloa
 
     ImagePutFile({url: "https://picsum.photos/500"}, "cats.jpg")         ; Download "cats.jpg"
 
-Positional Parameters
+Positional + Keyword Parameters
 
     ImagePutWindow("cats.jpg")                                           ; Simple call
     ImagePutWindow("cats.jpg", "This is a cute cat!")                    ; Title: This is a cute cat!
     ImagePutWindow("cats.jpg", "This is a cute cat!", [0, 0])            ; Pos: Top left corner of screen
 
-Keyword Parameters
+    ImagePutWindow({file: "cats.jpg"})                                   ; Explicit input type "file"
+    ImagePutWindow({file: "cats.jpg", scale: 2})                         ; Scale 2x
+    ImagePutWindow({file: "cats.jpg", scale: 2, crop: [0, 0, 300, 300]}) ; Crop to 300 x 300
 
-    ImagePutWindow({file: "cats.jpg"})                                   ; Explicit input type "file"    
-    ImagePutWindow({file: "cats.jpg", scale: 2})                         ; Scale 2x   
-    ImagePutWindow({file: "cats.jpg", scale: 2, crop: [0, 0, 300, 300]}) ; Crop to 300 x 300   
-
-Positional + Keyword Parameters 
-
-    ImagePutWindow({file: "cats.jpg", scale: 2}, "This is a cute cat!")
+    ImagePutWindow({file: "cats.jpg", scale: 2}, "This is a cute cat!")  ; Combine Positional + Keyword Parameters
     ImagePutWindow({file: "cats.jpg", scale: 2, crop: [0, 0, 300, 300]}, "This is a cute cat!", [0, 0])
 
-If the input type is not known use `image` as the type. 
+If the input type is not known use `image` as the type.
 
     ImagePutWindow({image: "cats.jpg", scale: 2})                        ; Unknown input type + keyword parameters
 
