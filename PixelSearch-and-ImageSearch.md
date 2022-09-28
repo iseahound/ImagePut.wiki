@@ -98,5 +98,6 @@ To mimic the `TransN` function of AutoHotkey's ImageSearch, use `TransColor()`.
 
 > *TransN: This option makes it easier to find a match by specifying one color within the image that will match any color on the screen.
 
+    ; Add the Transcolor line to the above example.
     search := ImagePutBuffer("test_image.png")             ; Convert File -> Buffer
     search.TransColor(0xFFFFFF)                            ; Sets all white pixels to be transparent
