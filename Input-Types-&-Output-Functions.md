@@ -17,7 +17,7 @@ Displays a file on screen.
 
 If the input type is not known use `image` as the type. 
 
-    ImagePutWindow({image: "cats.jpg", scale: 2})
+    ImagePutWindow({image: "cats.jpg", scale: 2})                        ; Unknown input type + keyword parameters
 
 Supported Image Formats
 
