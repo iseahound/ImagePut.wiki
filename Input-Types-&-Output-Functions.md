@@ -4,7 +4,7 @@ The following examples use `"cats.jpg"`. Rename one of your own JPEGs or downloa
 
     ImagePutFile({url: "https://picsum.photos/500"}, "cats.jpg")         ; Download "cats.jpg"
 
-Positional + Keyword Parameters
+Example
 
     ImagePutWindow("cats.jpg")                                           ; Simple call
     ImagePutWindow("cats.jpg", "This is a cute cat!")                    ; Title: This is a cute cat!
