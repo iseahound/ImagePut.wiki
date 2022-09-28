@@ -89,7 +89,7 @@ Search for a matching image. Returns top-left [x, y] of the first match.
 Cache the search image for faster speed. 
 
     pic := ImagePutBuffer(0)                               ; Screen capture
-    search := ImagePutBuffer("test_image.png")             ; Cache search image to buffer
+    search := ImagePutBuffer("test_image.png")             ; Convert File -> Buffer
     pic.show() ; or ImageShow(pic)                         ; Show image
     if xy := pic.ImageSearch(search)                       ; Search image
         MouseMove xy[1], xy[2]                             ; Move cursor
