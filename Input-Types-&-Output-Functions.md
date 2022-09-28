@@ -1,18 +1,24 @@
 ## Usage
 
-Displays a file on screen.
+The following examples use `"cats.jpg"`. Rename one of your own JPEGs or download one with ImagePut.
 
     ImagePutFile({url: "https://picsum.photos/500"}, "cats.jpg")         ; Download "cats.jpg"
+
+Positional Parameters
 
     ImagePutWindow("cats.jpg")                                           ; Simple call
     ImagePutWindow("cats.jpg", "This is a cute cat!")                    ; Title: This is a cute cat!
     ImagePutWindow("cats.jpg", "This is a cute cat!", [0, 0])            ; Pos: Top left corner of screen
 
+Keyword Parameters
+
     ImagePutWindow({file: "cats.jpg"})                                   ; Explicit input type "file"    
     ImagePutWindow({file: "cats.jpg", scale: 2})                         ; Scale 2x   
     ImagePutWindow({file: "cats.jpg", scale: 2, crop: [0, 0, 300, 300]}) ; Crop to 300 x 300   
 
-    ImagePutWindow({file: "cats.jpg", scale: 2}, "This is a cute cat!")  ; Combine positional + keyword parameters 
+Positional + Keyword Parameters 
+
+    ImagePutWindow({file: "cats.jpg", scale: 2}, "This is a cute cat!")
     ImagePutWindow({file: "cats.jpg", scale: 2, crop: [0, 0, 300, 300]}, "This is a cute cat!", [0, 0])
 
 If the input type is not known use `image` as the type. 
