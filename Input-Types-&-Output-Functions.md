@@ -258,8 +258,9 @@ Returns the filepath of the image. Saves the image into the most recent explorer
 
 Returns the filepath.
 
-    ; Create a file.
-    ImagePutFile("cats.jpg", "test.png")
+    ; Save the current mouse cursor 5x its original size. 
+    filepath := ImagePutFile({cursor: A_Cursor, scale: 5}, "cursor.png")
+    ImageShow(filepath)
 
     ; Create a file using the current timestamp.
     ImagePutFile("cats.jpg")
