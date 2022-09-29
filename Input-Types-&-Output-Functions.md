@@ -29,6 +29,11 @@ The description of ImagePutWindow(image, title, pos, style, styleEx, parent) con
 * `styleEx` - extended window style (rare)
 * `parent` - handle to the parent window (rare)
 
+Sometimes you do want to specify the input type, such as when the input may be ambiguous:
+
+    ; Pretend I have an image viewer open with the title "cats.jpg"
+    ImagePutWindow({window: "cats.jpg"}) ; In this case that window takes precedence over any files.
+
 Supported Image Formats
 
 * bmp, dib, rle
