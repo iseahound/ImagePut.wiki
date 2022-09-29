@@ -4,7 +4,7 @@ The following examples use `"cats.jpg"`. Rename one of your own JPEGs or downloa
 
     ImagePutFile({url: "https://picsum.photos/500"}, "cats.jpg")         ; Download "cats.jpg"
 
-Example 
+Examples
 
     ImagePutWindow("cats.jpg")                                           ; Simple call
     ImagePutWindow("cats.jpg", "This is a cute cat!")                    ; Title: This is a cute cat!
@@ -19,7 +19,7 @@ Example
 
 If the input type is not known use `image` as the type.
 
-    ImagePutWindow({image: "cats.jpg", scale: 2})                        ; Unknown input type + keyword parameters
+    ImagePutWindow({image: "cats.jpg", scale: 2}, "🐈🐈‍⬛🐈")            ; Unknown input type + keyword parameters
 
 The description of ImagePutWindow(image, title, pos, style, styleEx, parent) contains:
 * `image` - Either a [input type](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types) such as `"cats.jpg"` or a wrapper object which can be `{file: "cats.jpg"}` specifying the input type to be a file or `{image: "cats.jpg"}` which asks what [type](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types) it is.
