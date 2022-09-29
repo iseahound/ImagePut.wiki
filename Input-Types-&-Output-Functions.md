@@ -4,7 +4,7 @@ The following examples use `"cats.jpg"`. Rename one of your own JPEGs or downloa
 
     ImagePutFile({url: "https://picsum.photos/500"}, "cats.jpg")         ; Download "cats.jpg"
 
-Example
+Each function has a set of positional parameters. For ImagePutWindow, that would be a custom title, a position array of [x, y, w, h], followed by the window style, extended window style, and the parent window, for a total of 5 optional parameters after `image`. The first parameter, which is always `image`, can be either one of the following [input types](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types), in which numbers, strings, and objects are all acceptable such as `"cats.jpg"`, or as a wrapper object where either `{file: "cats.jpg"}` or `{image: "cats.jpg"}` (generic type) are both acceptable.
 
     ImagePutWindow("cats.jpg")                                           ; Simple call
     ImagePutWindow("cats.jpg", "This is a cute cat!")                    ; Title: This is a cute cat!
