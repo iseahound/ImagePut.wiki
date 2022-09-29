@@ -143,6 +143,12 @@ Returns a base64 string.
     ; Create a base64 string.
     base64 := ImagePutBase64("cats.jpg")
 
+    ; Base64 png encode.
+    base64 := ImagePutBase64("cats.jpg", "png")
+
+    ; Compress jpeg further.
+    base64 := ImagePutBase64("cats.jpg", "jpg", 30)
+
 ### ImagePutBitmap(image)
 
 Returns a GDI+ bitmap pointer. Must call `ImageDestroy()` when finished to prevent a GDI+ object leak. Consider using ImagePutBuffer() instead.
@@ -156,7 +162,7 @@ Returns a GDI+ bitmap pointer. Must call `ImageDestroy()` when finished to preve
 > Note: The fastest way to reduce overhead is by calling the internal ImagePut.from_XXX function.
 
     pBitmap := ImagePutBitmap("cats.jpg")        ; 1500 fps (same speed as ImagePutBuffer)
-    pBitmap := ImagePutBitmap({file:"cats.jpg"}) ; 2600 fps (skip inference)
+    pBitmap := ImagePutBitmap({file:"cats.jpg"}) ; 2600 fps (skip type inference)
     pBitmap := ImagePut.from_file("cats.jpg")    ; 4356 fps (built-in function)
 
 ### ImagePutBuffer(image)
@@ -197,18 +203,21 @@ Returns `"A_Cursor"`. The image is set as the new cursor.
 > Warning! Setting your cursor to a large image may cover the entire screen.
 
     ; Sets an image as the cursor.
-    ImagePutCursor("cats.jpg", 0, 0)
+    ImagePutCursor("cats.jpg", 0, 0) ; Set hotspot to be top-left.
     Sleep 20000
     ImageDestroy(A_Cursor) ; Same as: DllCall("SystemParametersInfo", "uint", 20, "uint", 0, "ptr", 0, "uint", 2)
 
 ### ImagePutDC(image, alpha)
 
-* alpha - An alpha color can be specified as the replacement color for transparent pixels.
+* alpha - An RGB color can be specified as the replacement color for transparent pixels.
 
 Returns a GDI device context handle.
 
     ; Create a device context with a pre-selected image.
     hdc := ImagePutDC("cats.jpg")
+
+    ; Replace any alpha transparency with a white background.
+    hdc := ImagePutDC("cats.jpg", 0xFFFFFF)
 
 ### ImagePutDesktop(image)
 
@@ -225,8 +234,12 @@ Returns `"desktop"`. Creates an invisible window behind the desktop icons contai
 
 Returns the filepath of the image. Saves the image into the most recent explorer window the user has open. If this cannot be found, defaults to the default parameter or the desktop. If the mouse cursor is hovering the desktop, the file will be saved onto the desktop.
 
-    ; Paste the image on the clipboard into the current explorer window.
+    ; This function is useful for copying images from Figma.
+    ; Paste the image on the clipboard into an open explorer window.
     ImagePutExplorer(ClipboardAll)
+
+    ; Place the image into the user's documents folder if there are no explorer windows open.
+    ImagePutExplorer(ClipboardAll, A_MyDocuments)
 
 ### ImagePutFile(image, filepath, quality)
 
@@ -244,6 +257,9 @@ Returns the filepath of the image. Saves the image into the most recent explorer
 * quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
 Returns the filepath.
+
+    ; Create a file.
+    ImagePutFile("cats.jpg", "test.png")
 
     ; Create a file using the current timestamp.
     ImagePutFile("cats.jpg")
@@ -270,6 +286,9 @@ The pixel format of an hBitmap is pre-multiplied alpha RGB (pARGB). Therefore an
 
     ; Create an HBitmap.
     hBitmap := ImagePutHBitmap("cats.jpg")
+
+    ; Replace any alpha transparency with a white background.
+    hBitmap := ImagePutHBitmap("cats.jpg", 0xFFFFFF)
 
     ; The following test will fail because the image has alpha transparency.
     hBitmap := ImagePutHBitmap("https://i.imgur.com/PBy1WBT.png")
