@@ -4,7 +4,7 @@ The following examples use `"cats.jpg"`. Rename one of your own JPEGs or downloa
 
     ImagePutFile({url: "https://picsum.photos/500"}, "cats.jpg")         ; Download "cats.jpg"
 
-Each function has a set of positional parameters. For ImagePutWindow, that would be a custom title, a position array of [x, y, w, h], followed by the window style, extended window style, and the parent window, for a total of 5 optional parameters after `image`. The first parameter, which is always `image`, can be either one of the following [input types](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types), in which numbers, strings, and objects are all acceptable such as `"cats.jpg"`, or as a wrapper object where either `{file: "cats.jpg"}` or `{image: "cats.jpg"}` (generic type) are both acceptable.
+Example 
 
     ImagePutWindow("cats.jpg")                                           ; Simple call
     ImagePutWindow("cats.jpg", "This is a cute cat!")                    ; Title: This is a cute cat!
@@ -20,6 +20,14 @@ Each function has a set of positional parameters. For ImagePutWindow, that would
 If the input type is not known use `image` as the type.
 
     ImagePutWindow({image: "cats.jpg", scale: 2})                        ; Unknown input type + keyword parameters
+
+The description of ImagePutWindow(image, title, pos, style, styleEx, parent) contains:
+* `image` - Either a [input type](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types) such as `"cats.jpg"` or a wrapper object which can be `{file: "cats.jpg"}` specifying the input type to be a file or `{image: "cats.jpg"}` which asks what [type](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types) it is.
+* `title` - a custom title shown on the caption bar
+* `pos` - a rectangle array [x, y, w, h]
+* `style` - window style (rare)
+* `styleEx` - extended window style (rare)
+* `parent` - handle to the parent window (rare)
 
 Supported Image Formats
 
