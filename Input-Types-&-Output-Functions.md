@@ -2,6 +2,8 @@
 
 The following examples use `"cats.jpg"`. Rename one of your own JPEGs or download one with ImagePut.
 
+    #Include *i ImagePut.ahk          ; Rename from ImagePut (for v1).ahk
+    #Include *i ImagePut (for v1).ahk ; If you forgot to rename it
     ImagePutFile({url: "https://picsum.photos/500"}, "cats.jpg")         ; Download "cats.jpg"
 
 Examples
