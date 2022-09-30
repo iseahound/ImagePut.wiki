@@ -16,7 +16,7 @@ Examples
     ImagePutWindow({file: "cats.jpg", scale: 2})                         ; Scale 2x
     ImagePutWindow({file: "cats.jpg", scale: 2, crop: [0, 0, 300, 300]}) ; Crop to 300 x 300
 
-    ImagePutWindow({file: "cats.jpg", scale: 2}, "This is a cute cat!")  ; Scale 2x and Window Title
+    ImagePutWindow({file: "cats.jpg", scale: 2}, "This is a cute cat!")  ; Keyword + Positional Parameters
     ImagePutWindow({file: "cats.jpg", scale: 2, crop: [0, 0, 300, 300]}, "This is a cute cat!", [0, 0])
 
 If the input type is not known use `image` as the type.
