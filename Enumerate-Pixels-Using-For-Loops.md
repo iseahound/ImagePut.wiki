@@ -29,3 +29,10 @@ for x, y, c, r, g, b, a in pic
    . "`n" c
    . "`n" r ", " g ", " b ", " a
 ```
+
+If for some reason you just want the image as a 1-dimensional array 
+
+```
+for i, c in pic
+   Msgbox i
+```
