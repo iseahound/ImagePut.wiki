@@ -75,7 +75,7 @@ Gets [x, y] position of a color.
 
 #### PixelSearch(color, [r1, r2, g1, g2, b1, b2])
 
-Search for colors (inclusive) between the red high and low, green high and low, and blue high and low. The color parameter is ignored.
+Search for colors (inclusive) between the red high and low, green high and low, and blue high and low. The color parameter is ignored. Since this specifies a range, it does not matter if it is increasing or decreasing.
 
 ## ImageSearch
 
