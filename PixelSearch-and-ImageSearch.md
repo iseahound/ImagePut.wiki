@@ -13,7 +13,7 @@ Use ImagePutBuffer to create a pixel buffer.
 
 #### [Getter and Setter](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelgetcolor--pixelsetcolor)
 * Get pixel: `pic[x, y]` Returns the ARGB value of the pixel.
-* Set pixel: `pic[x, y] := 0x00FF00` (RGB values are converted to ARGB)
+* Set pixel: `pic[x, y] := 0x00FF00` (RGB values are assumed to have an alpha of 255)
 
 #### Properties
 
