@@ -94,9 +94,7 @@ Cache the search image for faster speed.
     if xy := pic.ImageSearch(search)                       ; Search image
         MouseMove xy[1], xy[2]                             ; Move cursor
 
-To mimic the `TransN` function of AutoHotkey's ImageSearch, use `TransColor()`.
-
-> *TransN: This option makes it easier to find a match by specifying one color within the image that will match any color on the screen.
+If the search image contains transparent pixels, they will be ignored and only fully opaque pixels in the search image will be checked. 
 
     ; Add the Transcolor line to the above example.
     search := ImagePutBuffer("test_image.png")             ; Convert File -> Buffer
