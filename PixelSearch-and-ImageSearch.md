@@ -62,7 +62,7 @@ Gets [x, y] position of a color.
 
 #### PixelSearch(color, variation)
 
-> Specify a number between 0 and 255 (inclusive) to indicate the allowed number of shades of variation in either direction for the intensity of the red, green, and blue components of each pixel's color.
+Specify a number between 0 and 255 (inclusive) to indicate the allowed number of shades of variation in either direction for the intensity of the red, green, and blue components of each pixel's color.
 
     pic := ImagePutBuffer("https://picsum.photos/300")     ; Load image
     if xy := pic.PixelSearch(0xFFFFFF, 3) {                ; Get [x, y] of 0xFFFFFF with variation of 3
