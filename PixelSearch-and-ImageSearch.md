@@ -88,7 +88,7 @@ Finds the `[x, y]` coordinates of all matching pixels. To count the number of ma
             MouseMove xy[1], xy[2]                         ; Move cursor
             Msgbox % xys.length                            ; Number of found pixels
         }
-    }                          
+    }
     else Reload                                            ; Restart
 
 ## ImageSearch
@@ -100,7 +100,7 @@ Search for a matching image. Returns top-left [x, y] of the first match.
     if xy := pic.ImageSearch("test_image.png")             ; Search image
         MouseMove xy[1], xy[2]                             ; Move cursor
 
-Cache the search image for faster speed. 
+Cache the search image for faster speed.
 
     pic := ImagePutBuffer(0)                               ; Screen capture
     search := ImagePutBuffer("test_image.png")             ; Convert File -> Buffer
@@ -108,8 +108,21 @@ Cache the search image for faster speed.
     if xy := pic.ImageSearch(search)                       ; Search image
         MouseMove xy[1], xy[2]                             ; Move cursor
 
-If the search image contains transparent pixels, they will be ignored and only fully opaque pixels in the search image will be checked. 
+If the search image contains transparent pixels, they will be ignored and only fully opaque pixels in the search image will be checked.
 
     ; Add the Transcolor line to the above example.
     search := ImagePutBuffer("test_image.png")             ; Convert File -> Buffer
     search.TransColor(0xFFFFFF)                            ; Sets all white pixels to be transparent
+
+## ImageSearchAll
+
+Returns an array of all matches. To get the number of matches, use the `.length` property.
+
+    pic := ImagePutBuffer(0)                               ; Screen capture
+    search := ImagePutBuffer("test_image.png")             ; Convert File -> Buffer
+    if xys := pic.ImageSearchAll(search) {                 ; Array of [x, y] arrays
+        if xy := xys[1] {                                  ; Get first [x, y]
+            MouseMove xy[1], xy[2]                         ; Move cursor
+            Msgbox % xys.length                            ; Number of found pixels
+        }
+    }
