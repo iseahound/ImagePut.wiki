@@ -120,9 +120,12 @@ Returns an array of all matches. To get the number of matches, use the `.length`
 
     pic := ImagePutBuffer(0)                               ; Screen capture
     search := ImagePutBuffer("test_image.png")             ; Convert File -> Buffer
-    if xys := pic.ImageSearchAll(search) {                 ; Array of [x, y] arrays
-        if xy := xys[1] {                                  ; Get first [x, y]
+    xys := pic.ImageSearchAll(search)                      ; Array of [x, y] arrays
+    if (xys) {
+        count := xys.length                                ; Number of matches
+        xy := xys[1]                                       ; First match
+        ; xy2 := xys[2]                                    ; Second match
+        ; xylast := xys[-1]                                ; Last match
+        if (xy)                                            ; Check first [x, y]
             MouseMove xy[1], xy[2]                         ; Move cursor
-            Msgbox % xys.length                            ; Number of found pixels
-        }
     }
