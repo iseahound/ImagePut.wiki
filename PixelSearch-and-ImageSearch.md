@@ -79,15 +79,15 @@ Search for colors (inclusive) between the red high and low, green high and low, 
 
 ## PixelSearchAll
 
-pic := ImagePutBuffer("https://picsum.photos/300")     ; Load image
-pic.show() ; or ImageShow(pic)                         ; Show image
-if xys := pic.PixelSearchAll(0xFFFFFF) {               ; Array of [x, y] arrays
-   if xy := xys[1] {                                   ; Get first [x, y]
-      MouseMove xy[1], xy[2]                           ; Move cursor
-      Msgbox % xys.length                              ; Number of found pixels
-   }
-}                          
-else Reload                                            ; Restart
+    pic := ImagePutBuffer("https://picsum.photos/300")     ; Load image
+    pic.show() ; or ImageShow(pic)                         ; Show image
+    if xys := pic.PixelSearchAll(0xFFFFFF) {               ; Array of [x, y] arrays
+        if xy := xys[1] {                                  ; Get first [x, y]
+            MouseMove xy[1], xy[2]                         ; Move cursor
+            Msgbox % xys.length                            ; Number of found pixels
+        }
+    }                          
+    else Reload                                            ; Restart
 
 ## ImageSearch
 
