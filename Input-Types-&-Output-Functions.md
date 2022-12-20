@@ -27,9 +27,9 @@ The description of ImagePutWindow(image, title, pos, style, styleEx, parent) con
 * `image` - Either a [input type](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types) such as `"cats.jpg"` or a wrapper object which can be `{file: "cats.jpg"}` specifying the input type to be a file or `{image: "cats.jpg"}` which asks what [type](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types) it is.
 * `title` - a custom title shown on the caption bar
 * `pos` - a rectangle array [x, y, w, h]
-* `style` - window style (rare)
-* `styleEx` - extended window style (rare)
-* `parent` - handle to the parent window (rare)
+* `style` - window style (rarely used)
+* `styleEx` - extended window style (rarely used)
+* `parent` - handle to the parent window
 
 Sometimes you do want to specify the input type, such as when the input may be ambiguous:
 
