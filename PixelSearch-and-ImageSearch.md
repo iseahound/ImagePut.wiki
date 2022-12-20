@@ -82,14 +82,13 @@ Search for colors (inclusive) between the red high and low, green high and low, 
 Finds the `[x, y]` coordinates of all matching pixels. To count the number of matching pixels, check the length of the returned array.
 
     pic := ImagePutBuffer("https://picsum.photos/300")     ; Load image
-    pic.show() ; or ImageShow(pic)                         ; Show image
+    hwnd := pic.show(1) ; or ImagePutWindow(pic)           ; Show image with border
+    WinExist(hwnd)                                         ; Last Found Window
     if xys := pic.PixelSearchAll(0xFFFFFF) {               ; Array of [x, y] arrays
-        if xy := xys[1] {                                  ; Get first [x, y]
+        WinSetTitle "Matches: " xys.length                 ; Number of matches
+        if xy := xys[1]                                    ; Get first [x, y]
             MouseMove xy[1], xy[2]                         ; Move cursor
-            Msgbox % xys.length                            ; Number of found pixels
-        }
-    }
-    else Reload                                            ; Restart
+    } else Reload                                          ; Restart
 
 ## ImageSearch
 
