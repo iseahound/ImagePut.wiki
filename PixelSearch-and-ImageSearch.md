@@ -77,6 +77,9 @@ Specify a number between 0 and 255 (inclusive) to indicate the allowed number of
 
 Search for colors (inclusive) between the red high and low, green high and low, and blue high and low. The color parameter is ignored. Since this specifies a range, it does not matter if it is increasing or decreasing.
 
+    ; Red (245, 255) Green (137, 155), Blue (142, 99)
+    xy := pic.PixelSearch(, [245, 255, 137, 155, 142, 99])
+
 ## PixelSearchAll
 
 Finds the `[x, y]` coordinates of all matching pixels. To count the number of matching pixels, check the length of the returned array. Returns a nested array `[[x, y], [x2, y2], [x3, y3]...]`
