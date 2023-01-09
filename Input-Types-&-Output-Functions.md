@@ -409,15 +409,19 @@ Same functionality as [ImagePutWindow](https://github.com/iseahound/ImagePut/wik
 
 This function can be used with the return value of any of the above functions to clean up any effects.
 
-    ; Cleanup a hBitmap.
+    ; Deletes the file.
+    filepath:= ImagePutFile("cats.jpg", "png")
+    ImageDestroy(filepath) ; Calls FileDelete
+
+    ; Cleanup an hBitmap.
     hBitmap := ImagePutHBitmap("cats.jpg")
-    ImageDestroy(hBitmap) ; Calls DeleteObject.
+    ImageDestroy(hBitmap) ; Calls DeleteObject
 
-    ; Cleanup a stream.
+    ; Release a stream.
     pStream := ImagePutStream("cats.jpg")
-    ImageDestroy(pStream) ; Calls ObjRelease.
+    ImageDestroy(pStream) ; Calls ObjRelease
 
-    ; Cleanup the cursor.
+    ; Restores the cursor.
     cursor := ImagePutCursor("cats.jpg")
     ImageDestroy(cursor)  ; Same as: DllCall("SystemParametersInfo", "uint", 20, "uint", 0, "ptr", 0, "uint", 2)
 
