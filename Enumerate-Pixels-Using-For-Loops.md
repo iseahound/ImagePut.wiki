@@ -2,18 +2,17 @@
 
 ## For loops
 
+Basically you have several options depending on how many parameters you choose to pass.
+
+
+Simple Example
 ```
 pic := ImagePutBuffer("https://picsum.photos/2/3") ; 2 x 3 pixel image
+pic.show(1)                                        ; or ImagePutWindow(pic)
+for color in pic                                   ; Enumerate a single value
+   MsgBox color                                    ; Get color
 ```
-
-; Basically you have several options depending on how many parameters you choose to pass.
-
-
-Here you can get each pixel.
-```
-for c in pic
-   MsgBox c
-```
+The above example 
 Returns the x, y coordinate and the color.
 ```
 for x, y, c in pic
