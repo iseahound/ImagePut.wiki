@@ -12,7 +12,7 @@ Use ImagePutBuffer to create a pixel buffer.
 * Auto deletes as it loses scope. To delete a buffer manually, such as when stored inside an object, use `pic := ""`
 
 #### [Getter and Setter](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelgetcolor--pixelsetcolor)
-* Get pixel: `pic[x, y]` Returns the ARGB value of the pixel.
+* Get pixel: `color := pic[x, y]` Returns the ARGB value of the pixel.
 * Set pixel: `pic[x, y] := 0x00FF00` (RGB values are assumed to have an alpha of 255)
 
 #### Properties
@@ -36,17 +36,21 @@ Use ImagePutBuffer to create a pixel buffer.
 
 ## PixelGetColor / PixelSetColor
 
-Converts an [x, y] coordinate into a color.
+Get a color at [x, y].
 
-    ; Get color from [x, y]
+    ; Gets the pixel at [100, 100]
     pic := ImagePutBuffer("https://picsum.photos/300")
-    MsgBox % "The color at [100, 100] is " pic[100, 100]
+    color := pic[100, 100]
 
-    ; Set color at [x, y]
-    pic[100, 100] := 0xFF0000 ; Red
-    MsgBox % "The new color at [100, 100] is " pic[100, 100]
+Set a color at [x, y].
 
-    ; Make the red pixel easier to see.
+    ; Sets the pixel at [100, 100] to red.
+    pic[100, 100] := 0xFF0000
+
+Set multiple pixels by chaining the assignment operator.
+
+    ; Creates a small red square inside the image.
+    pic := ImagePutBuffer("https://picsum.photos/300")
     pic[101, 101] := pic[101, 100] := pic[100, 101] := 0xFF0000
     pic.show() ; or ImageShow(pic)
 
