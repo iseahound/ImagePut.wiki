@@ -11,7 +11,6 @@ pic := ImagePutBuffer("https://picsum.photos/2/3") ; 2 x 3 pixel image
 
 Here you can get each pixel.
 ```
-; c stands for color, or the pixel value.
 for c in pic
    MsgBox c
 ```
