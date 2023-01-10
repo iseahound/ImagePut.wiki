@@ -19,7 +19,6 @@ Depends on the number of parameters in the for-loop, such as the 1 parameter `fo
 6. x, y, color, red, green, blue - The red, green, blue represents the individual color channel and ranges from 0-255. 
 7. x, y, color, alpha, red, green, blue - The alpha represents the alpha channel.
 
-
 The above example 
 Returns the x, y coordinate and the color.
 
