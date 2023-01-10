@@ -38,8 +38,7 @@ Use ImagePutBuffer to create a pixel buffer.
 
 Get a color at [x, y].
 
-    ; Gets the pixel at [100, 100]
-    pic := ImagePutBuffer("https://picsum.photos/300")
+    ; Gets the pixel at [100, 100].
     color := pic[100, 100]
 
 Set a color at [x, y].
@@ -49,10 +48,14 @@ Set a color at [x, y].
 
 Set multiple pixels by chaining the assignment operator.
 
-    ; Creates a small red square inside the image.
-    pic := ImagePutBuffer("https://picsum.photos/300")
-    pic[101, 101] := pic[101, 100] := pic[100, 101] := 0xFF0000
+    ; Example: Shows a small red square inside the image.
+    pic := ImagePutBuffer("https://picsum.photos/100")
+    pic[0, 0] := pic[0, 1] := pic[0, 2] := 0xFF0000
+    pic[1, 0] := pic[1, 1] := pic[1, 2] := 0xFF0000
+    pic[2, 0] := pic[2, 1] := pic[2, 2] := 0xFF0000
     pic.show() ; or ImageShow(pic)
+
+![2](https://user-images.githubusercontent.com/9779668/211684409-c793154b-839f-4ebe-89f1-1b843bd62259.png)
 
 ## PixelSearch
 
