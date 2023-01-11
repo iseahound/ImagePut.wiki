@@ -41,6 +41,10 @@ Get a color at [x, y].
     ; Gets the pixel at [100, 100].
     color := pic[100, 100]
 
+    ; Check if the pixel is red.
+    if (color = 0xFFFF0000)
+        MsgBox
+
 Set a color at [x, y].
 
     ; Sets the pixel at [100, 100] to red.
