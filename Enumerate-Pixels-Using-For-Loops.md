@@ -32,6 +32,11 @@ The output depends on the number of parameters passed to the for-loop.
     pic := ImagePutBuffer("https://picsum.photos/2/3") ; 2 x 3 pixel image
     pic.show(1)                                        ; or ImagePutWindow(pic)
 
+The 1-parameter for loop returns only the ARGB pixel.
+
+    for color in pic
+        MsgBox color
+
 The 3-parameter for loop returns the x, y coordinate and the ARGB pixel. 
 
     for x, y, color in pic
