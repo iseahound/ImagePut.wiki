@@ -36,7 +36,9 @@ Use ImagePutBuffer to create a pixel buffer.
 
 ## PixelGetColor / PixelSetColor
 
-Get a color at [x, y]. Returns an ARGB value. **For comparisons, use an ARGB value starting with 0xFF** such as `0xFFD2B318` instead of `0xD2B318`.
+Get a color at [x, y]. Returns an ARGB value.
+
+> Note: **For comparisons, use an ARGB value starting with 0xFF** such as `0xFFD2B318` instead of `0xD2B318`.
 
     ; Gets the pixel at [100, 100].
     color := pic[100, 100]
@@ -45,7 +47,9 @@ Get a color at [x, y]. Returns an ARGB value. **For comparisons, use an ARGB val
     if (color = 0xFFFF0000)
         MsgBox
 
-Set a color at [x, y]. RGB values are assumed to have an alpha of 255.
+Set a color at [x, y].
+
+> Note: RGB values are assumed to have an alpha of 255.
 
     ; Sets the pixel at [100, 100] to red.
     pic[100, 100] := 0xFF0000
