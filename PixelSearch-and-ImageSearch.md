@@ -12,7 +12,7 @@ Use ImagePutBuffer to create a pixel buffer.
 * Auto deletes as it loses scope. To delete a buffer manually, such as when stored inside an object, use `pic := ""`
 
 #### [Getter and Setter](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelgetcolor--pixelsetcolor)
-* Get pixel: `color := pic[x, y]` Returns the ARGB value of the pixel.
+* Get pixel: `color := pic[x, y]` Returns the **ARGB** value of the pixel.
 * Set pixel: `pic[x, y] := 0x00FF00` (RGB values are assumed to have an alpha of 255)
 
 #### Properties
