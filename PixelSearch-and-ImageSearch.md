@@ -38,7 +38,7 @@ Use ImagePutBuffer to create a pixel buffer.
 
 Get a color at [x, y]. Returns an ARGB value.
 
-> Note: **For comparisons, use an ARGB value starting with 0xFF** such as `0xFFD2B318` instead of `0xD2B318`.
+> Note: **For comparisons with RGB, use an ARGB value starting with 0xFF** such as `0xFFD2B318` instead of `0xD2B318`.
 
     ; Gets the pixel at [100, 100].
     color := pic[100, 100]
