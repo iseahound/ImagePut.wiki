@@ -134,7 +134,7 @@ If the search image contains transparent pixels, they will be ignored and only f
 
 ## ImageSearchAll
 
-Returns an array of all matches like `[[x, y], [x2, y2], [x3, y3]...]`. To get the number of matches, use the `.length` property.
+Returns an array of all matches in the form of `[[x, y], [x2, y2], [x3, y3]...]`. To get the number of matches, use the `.length` property of the returned array.
 
     pic := ImagePutBuffer(0)                               ; Screen capture
     search := ImagePutBuffer("test_image.png")             ; Convert File -> Buffer
