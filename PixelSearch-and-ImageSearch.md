@@ -23,10 +23,10 @@ Use ImagePutBuffer to create a pixel buffer.
 * pBitmap - A GDI+ Bitmap reference to the byte array.
 
 #### Basic Methods
-* clone() - Creates a copy.
 * crop(x, y, w, h) - Copies the cropped image into a new BitmapBuffer.
 * show(window_border, title, pos, style, styleEx, parent) - See [ImageShow](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent). Use `show()`, or `show(1)` for window borders.
 * save(filepath, quality) - Defaults to writing a 32-bit ARGB uncompressed .bmp file. Other extensions use [ImagePutFile](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputfileimage-filepath-quality).
+* clone() - Creates a copy.
 
 #### Advanced Methods
 * [PixelSearch(color, variation)](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelsearch)
