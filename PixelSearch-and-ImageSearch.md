@@ -25,15 +25,15 @@ Use ImagePutBuffer to create a pixel buffer.
 #### Basic Methods
 * crop(x, y, w, h) - Copies the cropped image into a new BitmapBuffer.
 * clone() - Creates a copy of the image.
-* save(filepath, quality) - Defaults to writing a 32-bit ARGB uncompressed .bmp file. Other extensions use [ImagePutFile](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputfileimage-filepath-quality).
-* show(window_border, title, pos, style, styleEx, parent) - See [ImageShow](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent). Use `show()`, or `show(1)` for window borders.
+* save(filepath?, quality?) - Defaults to writing a 32-bit ARGB uncompressed .bmp file. Other extensions use [ImagePutFile](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputfileimage-filepath-quality).
+* show(window_border?, title?, pos?, style?, styleEx?, parent?) - See [ImageShow](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent). Use `show()`, or `show(1)` for window borders.
 
 #### Advanced Methods
-* [PixelSearch(color, variation)](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelsearch)
+* [PixelSearch(color, variation?)](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelsearch)
 * [ImageSearch(image)](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#imagesearch)
-* ColorKey(color, replacement) - Replaces one **ARGB** color with another **ARGB** color. Default replacement is transparent.
+* ColorKey(color?, replacement?) - Replaces one **ARGB** color with another **ARGB** color. Default replacement is transparent.
 * SetAlpha(alpha) - Sets the alpha channel of the entire image.
-* TransColor(color, alpha) - Sets the alpha channel of a single RGB color. For example, if two RGB colors have different alpha values, they can be set the same.
+* TransColor(color?, alpha?) - Sets the alpha channel of a single RGB color. For example, if two RGB colors have different alpha values, they can be set the same.
 
 ## PixelGetColor / PixelSetColor
 
