@@ -5,6 +5,9 @@ There are 3 general types of API requests.
 2. base64 data - 33% extra data, but easier to work with.
 3. multipart/form-data - Used for sending multiple images in a single request.
 
+#### Q: Does ImagePut work with text data, application files, or video data?
+A: As long as the original data source is a `clipboard_png|pdf|url|file|stream|RandomAccessStream|hex|base64`. 
+
 ## Sending a binary file to APIs
 
 ```
@@ -29,8 +32,6 @@ Imgur_UploadFromClipboard(ClientID := "fbf77ff49c42c8a") {
 Run %  Imgur_UploadFromClipboard() 
 ```
 
-> Q: Does ImagePut work with text data, application files, or video data?
-A: As long as the original data source is a `clipboard_png|pdf|url|file|stream|RandomAccessStream|hex|base64`. 
 ## Sending base64 data to APIs
 
 Use ImagePutURI() which generates the MIME type. Use ImagePutBase64() is base64 data is only desired. 
