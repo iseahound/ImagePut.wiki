@@ -8,7 +8,7 @@ Use ImagePutBuffer to create a pixel buffer. See details [here](https://github.c
     pic := ImagePutBuffer([200, 200, 30, 50])                  ; Screenshot
     pic := ImagePutBuffer({window: "A", crop: [0, 0, 50, 50]}) ; Window + Crop Area
 
-For additional [input types, see here](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types).
+For all 20+ input types, see [here](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types).
 
 #### Delete
 * Auto deletes as it loses scope. To delete a buffer manually, such as when stored inside an object, use `pic := ""`
