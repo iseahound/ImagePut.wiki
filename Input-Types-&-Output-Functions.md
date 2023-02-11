@@ -186,7 +186,7 @@ Returns a buffer object. This is a smart pointer that will automatically dispose
     MsgBox % buf[20, 33] ; Returns a ARGB value.
 
     ; Find a white pixel using pixel search.
-    if xy := image.PixelSearch(0xFFFFFF)
+    if xy := buf.PixelSearch(0xFFFFFF)
         MsgBox % xy[1] ", " xy[2]
     else
         MsgBox % "Try again. No white pixel was found!"
