@@ -93,7 +93,7 @@ Specify a number between 0 and 255 (inclusive) to indicate the allowed number of
 
 #### PixelSearch(color, [v1, v2, v3])
 
-Search for colors between the red, green, blue color channel and its per channel variation.
+Search for colors using the red, green, blue color channel and its per channel variation.
 
     ; Red (0x11 ± 3) Green (0x22 ± 15), Blue (0x33 ± 100)
     xy := pic.PixelSearch(0x112233, [3, 15, 100])
