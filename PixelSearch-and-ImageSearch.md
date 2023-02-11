@@ -1,6 +1,6 @@
 ## Buffers
 
-Use ImagePutBuffer to create a pixel buffer. See details [here](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputbufferimage), and additional [input types](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types).
+Use ImagePutBuffer to create a pixel buffer. See details [here](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputbufferimage), and additional [input types here](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types).
 
     pic := ImagePutBuffer(0)                                   ; Screen Capture
     pic := ImagePutBuffer("A")                                 ; Window Capture
