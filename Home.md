@@ -8,7 +8,7 @@
 * [Input Types & Output Functions](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions)
 * [Crop, Scale, & Other Flags](https://github.com/iseahound/ImagePut/wiki/Crop,-Scale,-&-Other-Flags)
 * [PixelSearch & ImageSearch](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch)
-* [Uploading Images using APIs](https://github.com/iseahound/ImagePut/wiki/Uploading-Images-using-APIs)
+* [Uploading Images Post To API](https://github.com/iseahound/ImagePut/wiki/Uploading-Images-Post-To-API)
 * [Enumerate Pixels Using For Loops](https://github.com/iseahound/ImagePut/wiki/Enumerate-Pixels-Using-For-Loops) (AutoHotkey v2 only)
 
 ## Advanced
