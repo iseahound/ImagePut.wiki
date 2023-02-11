@@ -1,9 +1,9 @@
 This tutorial will cover how to use ImagePut to send image data to APIs. 
 
 There are 3 general types of API requests.
-1. binary file
-2. base64 data
-3. multipart/form-data
+1. binary file - Smallest data size.
+2. base64 data - 33% extra data, but easier to work with.
+3. multipart/form-data - Used for sending multiple images in a single request.
 
 ## Sending a binary file to APIs
 
