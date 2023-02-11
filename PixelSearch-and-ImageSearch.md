@@ -1,12 +1,14 @@
 ## Buffers
 
-Use ImagePutBuffer to create a pixel buffer. See details [here](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputbufferimage), and additional [input types here](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types).
+Use ImagePutBuffer to create a pixel buffer. See details [here](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputbufferimage).
 
     pic := ImagePutBuffer(0)                                   ; Screen Capture
     pic := ImagePutBuffer("A")                                 ; Window Capture
     pic := ImagePutBuffer("cats.jpg")                          ; Open a file
     pic := ImagePutBuffer([200, 200, 30, 50])                  ; Screenshot
     pic := ImagePutBuffer({window: "A", crop: [0, 0, 50, 50]}) ; Window + Crop Area
+
+For additional [input types, see here](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types).
 
 #### Delete
 * Auto deletes as it loses scope. To delete a buffer manually, such as when stored inside an object, use `pic := ""`
