@@ -8,6 +8,7 @@
 * [Input Types & Output Functions](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions)
 * [Crop, Scale, & Other Flags](https://github.com/iseahound/ImagePut/wiki/Crop,-Scale,-&-Other-Flags)
 * [PixelSearch & ImageSearch](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch)
+* [Uploading Images using APIs](https://github.com/iseahound/ImagePut/wiki/Uploading-Images-using-APIs)
 
 ## Advanced
 
