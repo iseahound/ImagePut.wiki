@@ -98,7 +98,7 @@ Known Issue: If there is a file and window with the same name, the file will alw
 
 * [ImagePutBase64(image, extension, quality)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputbase64image-extension-quality)
 * [ImagePutBitmap(image)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputbitmapimage)
-* [ImagePutBuffer(image)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputbufferimage)
+* [ImagePutBuffer(image)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputbufferimage) - Creates a pixel buffer for PixelSearch and ImageSearch. 
 * [ImagePutClipboard(image)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputclipboardimage)
 * [ImagePutCursor(image, xHotspot, yHotspot)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputcursorimage-xhotspot-yhotspot)
 * [ImagePutDC(image, alpha)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputdcimage-alpha)
