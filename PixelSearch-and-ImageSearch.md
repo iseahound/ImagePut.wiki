@@ -98,7 +98,7 @@ Search for colors between the red, green, blue color channel and its per channel
     ; Red (0x11 ± 3) Green (0x22 ± 15), Blue (0x33 ± 100)
     xy := pic.PixelSearch(0x112233, [3, 15, 100])
 
-#### PixelSearch(color, [r1, r2, g1, g2, b1, b2])
+#### PixelSearch(0, [r1, r2, g1, g2, b1, b2])
 
 Search for colors (inclusive) between the red high and low, green high and low, and blue high and low. The color parameter is ignored. Since this specifies a range, it does not matter if it is increasing or decreasing.
 
