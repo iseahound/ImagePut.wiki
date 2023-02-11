@@ -38,3 +38,5 @@ Use ImagePutURI() which generates the MIME type. Use ImagePutBase64() is base64 
 ## Sending multipart/form-data to APIs
 
 ImagePutFormData has not yet been implemented. 
+
+My personal version is here: https://www.autohotkey.com/boards/viewtopic.php?p=480935#p480935
