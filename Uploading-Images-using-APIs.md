@@ -36,3 +36,5 @@ Use ImagePutURI() which generates the MIME type. Use ImagePutBase64() is base64 
 > Most API endpoints will smartly figure out the contents of the file by searching for [magic bytes](https://en.wikipedia.org/wiki/List_of_file_signatures). This ensures that if there is a conflict between the MIME type `data:image/png;base64` and the contents of the actual file, it is resolved in favor of the file. 
 
 ## Sending multipart/form-data to APIs
+
+ImagePutFormData has not yet been implemented. 
