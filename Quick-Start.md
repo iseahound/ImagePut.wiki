@@ -1,14 +1,16 @@
-### Instructions
+### Getting the Latest Version (recommended)
 
-1. Download and extract the [zip file](https://github.com/iseahound/ImagePut/archive/refs/heads/master.zip).
+1. Download a copy of the repository as a [zip file](https://github.com/iseahound/ImagePut/archive/refs/heads/master.zip).
+2. Extract. 
+3. Double click demo.ahk. You should see the following dancing GIF. Right click the GIF to close. (It's a bit tricky since there are transparent frames)
 
-2. Double click demo.ahk
+![ezgif-2-64c9ffd0e3](https://user-images.githubusercontent.com/9779668/218520443-129c64e1-42ae-4bfc-8fbc-94a7d40c9634.gif)
 
-OR
+### Stable Release
 
 Download the latest release here: https://github.com/iseahound/ImagePut/releases
 
-### Manual
+### Manual Instructions for AutoHotkey v1
 
 1. Save and rename [this file](https://raw.githubusercontent.com/iseahound/ImagePut/master/ImagePut%20(for%20v1).ahk) to ImagePut.ahk
 
@@ -27,7 +29,7 @@ hwnd := ImageShow("https://picsum.photos/200")
 #s:: ImagePutClipboard(ImagePutFile("A", A_Desktop))
 ```
 
-3. You should see a randomly generated image on screen. Press `Win` + `c` or `Win` + `s`.
+3. Run the above script. You should see a randomly generated image on screen. Press `Win` + `c` or `Win` + `s` to activate the hotkeys.
 
 ## Overview list:
 
