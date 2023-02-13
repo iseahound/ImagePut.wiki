@@ -1,4 +1,4 @@
-### Getting the Latest Version (recommended)
+### Getting the Latest Version
 
 1. Download a copy of the repository as a [zip file](https://github.com/iseahound/ImagePut/archive/refs/heads/master.zip).
 2. Extract. 
