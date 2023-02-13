@@ -57,6 +57,7 @@ hwnd := ImageShow("https://picsum.photos/200")
 * hBitmap
 * hex
 * hIcon
+* hwnd
 * monitor
 * object
     * `.hwnd`
