@@ -2,7 +2,7 @@
 
 1. Download a copy of the repository as a [zip file](https://github.com/iseahound/ImagePut/archive/refs/heads/master.zip).
 2. Extract. 
-3. Double click demo.ahk. Choose which ever version of AutoHotkey you prefer. You should see the following dancing GIF. Right click the GIF to close. (It's a bit tricky since there are transparent frames.)
+3. Double click demo.ahk. Choose whichever version of AutoHotkey you prefer. You should see the following dancing GIF. Right click the GIF to close. (It's a bit tricky since there are transparent frames.)
 
 ![cute anime girl dancing.gif](https://user-images.githubusercontent.com/9779668/218520443-129c64e1-42ae-4bfc-8fbc-94a7d40c9634.gif)
 
