@@ -8,7 +8,7 @@
 
 ### Stable Release
 
-Download the latest release here: https://github.com/iseahound/ImagePut/releases
+Download the latest stable release here: https://github.com/iseahound/ImagePut/releases
 
 ### Manual Instructions for AutoHotkey v1
 
