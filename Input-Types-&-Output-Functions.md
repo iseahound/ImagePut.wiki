@@ -29,7 +29,7 @@ The description of ImagePutWindow(image, title, pos, style, styleEx, parent) con
 * `pos` - a rectangle array [x, y, w, h]
 * `style` - window style (rarely used)
 * `styleEx` - extended window style (rarely used)
-* `parent` - handle to the parent window
+* `parent` - handle to the parent window (Your AutoHotkey script's main window by default)
 
 Sometimes you do want to specify the input type, such as when the input may be ambiguous:
 
