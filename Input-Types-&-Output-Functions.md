@@ -104,9 +104,13 @@ Future: ico, exe, dll
 
 **RandomAccessStream** - Pointer to a RandomAccessStream interface.
 
-**screenshot** - Screen coordinates in an `[x,y,w,h]` array.
+**screenshot** - Screen coordinates in an `[x,y,w,h]` array. Or a window title.
 
     ImagePutWindow([0, 0, 200, 200])
+
+    ; As an alternative to window, this method takes a screenshot and crops to the window edges.
+    ImagePutWindow({screenshot: "ahk_class notepad"})
+    ImagePutWindow(["Untitled - Notepad"])
 
 **stream** - Pointer to a stream interface. This can be a memory stream, a file stream, an IWICStream, or anything that inherits from IStream.
 
@@ -130,7 +134,7 @@ Future: ico, exe, dll
     ImagePutWindow("ahk_id" 0x1234) ; Recommended for safe checking of valid hwnd.
 
     ; Window Class
-    ImagePutWindow("ahk_class" notepad)
+    ImagePutWindow("ahk_class notepad")
 
     ; Current Active Window
     ImagePutWindow("A")
