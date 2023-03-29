@@ -139,6 +139,14 @@ Future: ico, exe, dll
     ; Current Active Window
     ImagePutWindow("A")
 
+    ; If you are having issues with window capture try using a screenshot instead:
+    ImagePutWindow({screenshot: "ahk_class notepad"})
+    ImagePutWindow({screenshot: "A"})
+    ImagePutWindow({screenshot: "Untitled - Notepad"})
+    ; As an alternative syntax you can also use square brackets:
+    ImagePutWindow(["Untitled - Notepad"])
+    ; Similar to: ImagePutWindow([x, y, w, h]) and automatically crops to the window client area.
+
 ## Output Functions
 
 ### ImagePutBase64(image, extension, quality)
