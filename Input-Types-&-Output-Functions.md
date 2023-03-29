@@ -104,13 +104,18 @@ Future: ico, exe, dll
 
 **RandomAccessStream** - Pointer to a RandomAccessStream interface.
 
-**screenshot** - Screen coordinates in an `[x,y,w,h]` array. Or a window title.
+**screenshot** - Screen coordinates in an `[x,y,w,h]` array. Or a [window title](https://www.autohotkey.com/docs/misc/WinTitle.htm). Uses BitBlt.
 
     ImagePutWindow([0, 0, 200, 200])
 
-    ; As an alternative to window, this method takes a screenshot and crops to the window edges.
+    ; Either place the WinTitle in square brackets...
+    ImagePutWindow(["ahk_class notepad"])
+
+    ; Or declare the image type as a screenshot. 
     ImagePutWindow({screenshot: "ahk_class notepad"})
-    ImagePutWindow(["Untitled - Notepad"])
+
+    ; Doing so allows you to add crop or scale:
+    ImagePutWindow({screenshot: "ahk_class notepad", crop: [0, 0, 100, 100]})
 
 **stream** - Pointer to a stream interface. This can be a memory stream, a file stream, an IWICStream, or anything that inherits from IStream.
 
@@ -124,7 +129,7 @@ Future: ico, exe, dll
 
 **wicBitmap** - Pointer to a Windows Imaging Component bitmap.
 
-**window** - Any string that matches the window title. Is affected by [SetTitleMatchMode](https://www.autohotkey.com/docs/commands/SetTitleMatchMode.htm). Use the special variable [`"A"`](https://www.autohotkey.com/docs/misc/WinTitle.htm#ActiveWindow) to match the current active window. Supports `ahk_id`, `ahk_class`, `ahk_pid`, etc. See [WinTitle](https://www.autohotkey.com/docs/misc/WinTitle.htm) for details.
+**window** - Any string that matches the window title. Is affected by [SetTitleMatchMode](https://www.autohotkey.com/docs/commands/SetTitleMatchMode.htm). Use the special variable [`"A"`](https://www.autohotkey.com/docs/misc/WinTitle.htm#ActiveWindow) to match the current active window. Supports `ahk_id`, `ahk_class`, `ahk_pid`, etc. See [WinTitle](https://www.autohotkey.com/docs/misc/WinTitle.htm) for details. Uses the PrintWindow API.
 
     ; Window Title
     ImagePutWindow("Untitled - Notepad")
@@ -139,13 +144,12 @@ Future: ico, exe, dll
     ; Current Active Window
     ImagePutWindow("A")
 
-    ; If you are having issues with window capture try using a screenshot instead:
-    ImagePutWindow({screenshot: "ahk_class notepad"})
-    ImagePutWindow({screenshot: "A"})
-    ImagePutWindow({screenshot: "Untitled - Notepad"})
-    ; As an alternative syntax you can also use square brackets:
-    ImagePutWindow(["Untitled - Notepad"])
-    ; Similar to: ImagePutWindow([x, y, w, h]) and automatically crops to the window client area.
+    ; If you are having issues with window capture use a screenshot instead.
+    ImagePutWindow(["Untitled - Notepad"]) ; Similar to ImagePutWindow([x, y, w, h])
+
+    ; Or declare the type as a screenshot:
+    ImagePutWindow({screenshot: "Untitled - Notepad", crop: [0, 0, 100, 100]}) ; Uses BitBlt for screen capture
+    ImagePutWindow({window: "Untitled - Notepad", crop: [0, 0, 100, 100]})     ; Uses PrintWindow for window capture
 
 ## Output Functions
 
