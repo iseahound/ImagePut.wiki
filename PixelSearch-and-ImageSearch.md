@@ -3,9 +3,10 @@
 Use ImagePutBuffer to create a pixel buffer. See details [here](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputbufferimage).
 
     pic := ImagePutBuffer(0)                                   ; Screen Capture
-    pic := ImagePutBuffer("A")                                 ; Window Capture
+    pic := ImagePutBuffer("A")                                 ; Window Capture (Method #1)
     pic := ImagePutBuffer("cats.jpg")                          ; Open a file
-    pic := ImagePutBuffer([200, 200, 30, 50])                  ; Screenshot
+    pic := ImagePutBuffer([200, 200, 30, 50])                  ; Screenshot [x, y, w, h]
+    pic := ImagePutBuffer({screenshot: "A"})                   ; Screenshot window (Method #2)
     pic := ImagePutBuffer({window: "A", crop: [0, 0, 50, 50]}) ; Window + Crop Area
 
 For all 20+ input types, see [here](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types).
