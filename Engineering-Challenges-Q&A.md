@@ -211,7 +211,9 @@ A: Each bitmap after the first contains corrupted image data. To regain the orig
 
 ### Q: Can a DC or a BITMAP be retrieved from a Graphics object?
 
-A: Yes, but they will be write-only as a graphics object is write-only. Any drawn pixels cannot be retrieved.
+A: Yes, but they will be write-only as a graphics object is write-only. Any drawn pixels cannot be retrieved. 
+
+For a special case where this is not true, I believe that if you already have access to the device context, then create a graphics object on top of it, and retrieve the device context from the graphics object, the two handles to the device context should be identical. This becomes a mechanism whereby passing the graphics object is equivalent to passing the device context itself. In other words, as long as you called the following functions in order: CreateCompatibleDC, CreateDIBSection (hbm), and SelectObject to put the hbm on the dc, passing a `pGraphics` from the hdc or just the `hdc` (and creating a pGraphics later) is the same thing. 
     
 
 ### Q: Is the fastest way to load a file SHCreateStreamOnFileEx?
