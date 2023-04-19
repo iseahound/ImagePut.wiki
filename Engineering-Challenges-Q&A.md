@@ -13,8 +13,8 @@ A: They are:
     ImagePutWindow("474946383961010001000000002c00000000010001000002")
 
     ; 33 bytes. Smallest possible 1x1 transparent pixel.
-    ;ImagePutWindow({base64: "R0lGODlhAQABAAAAACH5BAEAAAAALAAAAAABAAEAAAIA"})
-    ;ImagePutWindow({hex: "4749463839610100010000000021f90401000000002c0000000001000100000200"})
+    ImagePutWindow({base64: "R0lGODlhAQABAAAAACH5BAEAAAAALAAAAAABAAEAAAIA"})
+    ImagePutWindow({hex: "4749463839610100010000000021f90401000000002c0000000001000100000200"})
 
 For a nice 32 base64 and 48 hex string length.
 
@@ -58,9 +58,13 @@ Words:
 6) Do the following in order: Create a DIB. Create a Bitmap. Lock the Bitmap and point the output to the DIB. Use Trick #1 - copy the pixels to the DIB, erasing any top-down/bottom-up distinctions. Use Trick #2 - Unlock the bits, which copies the 24-bit pARGB data in a DIB into 32-bit ARGB pixels.
 7) Clean up and return the bitmap.
 
-### Q: What is the subtle distinction between a MemoryStream and a Stream?
+### Q: What is the distinction between a MemoryStream and a Stream?
 
-A: MemoryStream are created by `SHCreateMemStream` and Streams from `CreateStreamOnHGlobal`. The subtle difference is that only regular streams can be locked to retrieve the hidden `HGLOBAL` supporting it. MemoryStreams have completely abstracted away the concept of physical memory backing the data. However, some smart people will attempt to call `GetHGlobalFromStream` on ImagePut stream outputs, so to maximize expectations, all stream outputs will be regular Streams. Likewise, all incoming streams are never locked to memory, permitting MemoryStream inputs. 
+A: They are the same until you attempt to call `CreateStreamOnHGlobal` which retrieves the handle (can be locked into a pointer) to the memory that backs the data.
+
+Streams are created by `CreateStreamOnHGlobal`. However, some people will call `GetHGlobalFromStream` on ImagePut stream outputs. To accommodate their expectations, all outputs will always be regular streams that support `GetHGlobalFromStream`. 
+
+MemoryStreams are created by `SHCreateMemStream`. MemoryStreams have completely abstracted away the concept of physical memory backing the data. Think of it this way: being able to lock the underlying memory would prevent the stream from being able to grow and reallocate memory if needed. By preventing this unsafe behavior, code now works as it should. All incoming streams are assumed to be MemoryStream inputs and will never be locked to accept as many inputs as possible.
 
 ### Q: How does reference counting work with Streams and RandomAccessStreams?
 
