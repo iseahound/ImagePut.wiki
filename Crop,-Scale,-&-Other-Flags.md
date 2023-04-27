@@ -45,6 +45,8 @@ To calculate a missing edge, use a size array and replace one of the parameters 
     ImagePutWindow({image: "cats.jpg", scale: ["", 480]})
     ImagePutWindow({image: "cats.jpg", scale: ["auto", 480]}) ; Easier to understand.
 
+#### Use the `upscale` and `downscale` flags to force a single direction
+
 ### Decode
 
 Disables the use of fast stream conversions when set to true. Affects: pdf, url, file, stream, randomaccessstream, base64, and hex. Defaults to false.
