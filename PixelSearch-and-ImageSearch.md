@@ -44,6 +44,8 @@ Get a color at [x, y]. Returns an ARGB value.
 
 > Note: For comparisons use ARGB like `0xFFD2B318` ✅ because it **starts with 0xFF**, not RGB like `0xD2B318` ❌
 
+Get color:
+
     screen_capture := ImagePutBuffer(1) ; Capture Primary Screen
     color := screen_capture[100, 200]
     MsgBox % color
