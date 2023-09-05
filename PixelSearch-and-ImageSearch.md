@@ -100,14 +100,14 @@ Specify a number between 0 and 255 (inclusive) to indicate the allowed number of
 
 > Note: The syntax `pic[xy*]` is shorthand for `pic[xy[1], xy[2]]` by using the unpacking operator `*` to unpack arrays.
 
-#### PixelSearch(color, [v1, v2, v3])
+#### PixelSearch(color, [v1, v2, v3]) (Option #3)
 
 Search for colors using the red, green, blue color channel where each color channel has its own variation. 
 
     ; Red (0x11 ± 3) Green (0x22 ± 15), Blue (0x33 ± 100)
     xy := pic.PixelSearch(0x112233, [3, 15, 100])
 
-#### PixelSearch(0, [r1, r2, g1, g2, b1, b2])
+#### PixelSearch(0, [r1, r2, g1, g2, b1, b2]) (Option #4)
 
 Search for colors (inclusive) between the red high and low, green high and low, and blue high and low. The color parameter is ignored. Since this specifies a range, it does not matter if it is increasing or decreasing.
 
