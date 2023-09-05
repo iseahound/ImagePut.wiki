@@ -87,7 +87,7 @@ Gets [x, y] position of a color.
         MouseMove xy[1], xy[2]                             ; Move cursor
     else Reload                                            ; Restart
 
-#### PixelSearch(color, variation)
+#### PixelSearch(color, variation) (Option #2)
 
 Specify a number between 0 and 255 (inclusive) to indicate the allowed number of shades of variation in either direction for the intensity of the red, green, and blue components of each pixel's color.
 
@@ -113,6 +113,32 @@ Search for colors (inclusive) between the red high and low, green high and low, 
 
     ; Red (245, 255) Green (137, 155), Blue (142, 99)
     xy := pic.PixelSearch(0, [245, 255, 137, 155, 142, 99])
+
+#### PixelSearch([c1, c2, ...]) (Option #5)
+
+Search for multiple colors. 
+
+    pic := ImagePutBuffer("https://picsum.photos/300")     ; Load image
+    pic.show() ; or ImageShow(pic)                         ; Show image
+    if xy := pic.PixelSearch([0xFFFFFF, 0x000000]) {       ; Get [x, y] of white or black
+        MouseMove xy[1], xy[2]                             ; Move cursor
+        tooltip pic[xy*]                                   ; Display hex value
+    } else Reload                                          ; Restart
+
+#### PixelSearch([c1, c2, ...], variation) (Option #6)
+
+Search for multiple colors using a constant variation.
+
+    pic := ImagePutBuffer("https://picsum.photos/300")     ; Load image
+    if xy := pic.PixelSearch([0xFFFFFF, 0x000000], 3) {    ; Get [x, y] of white or black with variation of 3
+        pic.show() ; or ImageShow(pic)                     ; Show image
+        MouseMove xy[1], xy[2]                             ; Move cursor
+        tooltip pic[xy*]                                   ; Display hex value
+    } else Reload                                          ; Restart
+
+#### PixelSearch([c1, c2, ...], [v1, v2, v3]) (Option #7)
+
+Search for multiple colors where each color channel has its own variation. 
 
 ## PixelSearchAll
 
