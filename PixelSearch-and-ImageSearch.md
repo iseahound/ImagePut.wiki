@@ -87,6 +87,16 @@ Gets [x, y] position of a color.
         MouseMove xy[1], xy[2]                             ; Move cursor
     else Reload                                            ; Restart
 
+Brief overview of options below
+
+>     Option 1: PixelSearch, single color with no variation.
+>     Option 2: PixelSearch, single color with single variation.
+>     Option 3: PixelSearch, single color with multiple variation.
+>     Option 4: PixelSearch, range of colors.
+>     Option 5: PixelSearch, multiple colors with no variation.
+>     Option 6: PixelSearch, multiple colors with single variation.
+>     Option 7: PixelSearch, multiple colors with multiple variation.
+
 #### PixelSearch(color, variation) (Option #2)
 
 Specify a number between 0 and 255 (inclusive) to indicate the allowed number of shades of variation in either direction for the intensity of the red, green, and blue components of each pixel's color.
