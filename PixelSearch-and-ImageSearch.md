@@ -143,16 +143,12 @@ Search for multiple colors where each color channel has its own variation.
     ; Searches for:
     ; Red (0xFF) Green (0xFF), Blue (0xFF ± 3)
     ; Red (0x00) Green (0x00), Blue (0x00 ± 3)
+
     xy := pic.PixelSearch([0xFFFFFF, 0x000000], [0, 0, 3])
+
     ; List of matching colors:
-    ; 0xFFFFFFFF
-    ; 0xFFFFFFFE
-    ; 0xFFFFFFFD
-    ; 0xFFFFFFFC
-    ; 0xFF000000
-    ; 0xFF000001
-    ; 0xFF000002
-    ; 0xFF000003
+    ; 0xFFFFFFFF, 0xFFFFFFFE, 0xFFFFFFFD, 0xFFFFFFFC
+    ; 0xFF000000, 0xFF000001, 0xFF000002, 0xFF000003
 
 ## PixelSearchAll
 
