@@ -81,9 +81,10 @@ Gets [x, y] position of a color.
 
     pic := ImagePutBuffer("https://picsum.photos/300")     ; Load image
     pic.show() ; or ImageShow(pic)                         ; Show image
-    if xy := pic.PixelSearch(0xFFFFFF)                     ; Get [x, y] of 0xFFFFFF
+    if xy := pic.PixelSearch(0xFFFFFF) {                   ; Get [x, y] of 0xFFFFFF
         MouseMove xy[1], xy[2]                             ; Move cursor
-    else Reload                                            ; Restart
+        Send "{MButton}"                                   ; MsgBox pic[xy*]
+    } else Reload                                          ; Restart
 
 Brief overview of options below
 
