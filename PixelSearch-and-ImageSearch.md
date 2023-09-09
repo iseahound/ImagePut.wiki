@@ -46,7 +46,7 @@ Get a color at [x, y]. Returns an ARGB value.
 
 Get color:
 
-    pic:= ImagePutBuffer(1) ; Capture Primary Screen
+    pic := ImagePutBuffer(1) ; Capture Primary Screen
     color := pic[100, 200]
     MsgBox % color
 
