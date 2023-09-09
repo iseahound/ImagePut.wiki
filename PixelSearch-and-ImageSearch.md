@@ -83,7 +83,7 @@ Gets [x, y] position of a color.
     pic.show() ; or ImageShow(pic)                         ; Show image
     if xy := pic.PixelSearch(0xFFFFFF) {                   ; Get [x, y] of 0xFFFFFF
         MouseMove xy[1], xy[2]                             ; Move cursor
-        Send "{MButton}"                                   ; MsgBox pic[xy*]
+        Send "{MButton}" ; MsgBox pic[xy*]                 ; Display color
     } else Reload                                          ; Restart
 
 Brief overview of options below
@@ -104,7 +104,7 @@ Specify a number between 0 and 255 (inclusive) to indicate the allowed number of
     if xy := pic.PixelSearch(0xFFFFFF, 3) {                ; Get [x, y] of 0xFFFFFF with variation of 3
         pic.show() ; or ImageShow(pic)                     ; Show image
         MouseMove xy[1], xy[2]                             ; Move cursor
-        Send "{MButton}"                                   ; MsgBox pic[xy*]
+        Send "{MButton}" ; MsgBox pic[xy*]                 ; Display color
     } else Reload                                          ; Restart
 
 > Note: The syntax `pic[xy*]` is shorthand for `pic[xy[1], xy[2]]` by using the unpacking operator `*` to unpack arrays.
@@ -131,7 +131,7 @@ Search for multiple colors.
     pic.show() ; or ImageShow(pic)                         ; Show image
     if xy := pic.PixelSearch([0xFFFFFF, 0x000000]) {       ; Get [x, y] of white or black
         MouseMove xy[1], xy[2]                             ; Move cursor
-        Send "{MButton}"                                   ; MsgBox pic[xy*]
+        Send "{MButton}" ; MsgBox pic[xy*]                 ; Display color
     } else Reload                                          ; Restart
 
 #### PixelSearch([c1, c2, ...], variation) (Option #6)
@@ -142,7 +142,7 @@ Search for multiple colors using a constant variation.
     if xy := pic.PixelSearch([0xFFFFFF, 0x000000], 3) {    ; Get [x, y] of white or black with variation of 3
         pic.show() ; or ImageShow(pic)                     ; Show image
         MouseMove xy[1], xy[2]                             ; Move cursor
-        Send "{MButton}"                                   ; MsgBox pic[xy*]
+        Send "{MButton}" ; MsgBox pic[xy*]                 ; Display color
     } else Reload                                          ; Restart
 
 #### PixelSearch([c1, c2, ...], [v1, v2, v3]) (Option #7)
@@ -168,7 +168,7 @@ Finds the `[x, y]` coordinates of all matching pixels. To count the number of ma
     if xys := pic.PixelSearchAll(0xFFFFFF) {               ; Array of [x, y] arrays
         if xy := xys[1] {                                  ; Get first [x, y]
             MouseMove xy[1], xy[2]                         ; Move cursor
-            Send "{MButton}"                               ; MsgBox pic[xy*]
+            Send "{MButton}" ; MsgBox pic[xy*]             ; Display color
         }
     } else Reload                                          ; Restart
 
