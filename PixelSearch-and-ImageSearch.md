@@ -42,21 +42,19 @@ For all 20+ input types, see [here](https://github.com/iseahound/ImagePut/wiki/I
 
 Get a color at [x, y]. Returns an ARGB value.
 
-> Note: For comparisons use ARGB like `0xFFD2B318` ✅ because it **starts with 0xFF**, not RGB like `0xD2B318` ❌
-
-Get color:
-
     pic := ImagePutBuffer(1) ; Capture Primary Screen
     color := pic[100, 200]
     MsgBox % color
 
-Check color:
+Compare color
+
+> Note: For comparisons use ARGB like `0xFFD2B318` ✅ because it **starts with 0xFF**, not RGB like `0xD2B318` ❌
 
     ; Gets the pixel at [100, 100].
     color := pic[100, 100]
 
     ; Check if the pixel is red.
-    if (color = 0xFFFF0000)
+    if (color = 0xFFFF0000) ; See how this uses ARGB, and not 0xFF0000?
         MsgBox
 
 Set a color at [x, y].
