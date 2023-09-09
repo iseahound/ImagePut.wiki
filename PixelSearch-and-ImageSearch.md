@@ -103,9 +103,9 @@ Specify a number between 0 and 255 (inclusive) to indicate the allowed number of
 
     pic := ImagePutBuffer("https://picsum.photos/300")     ; Load image
     if xy := pic.PixelSearch(0xFFFFFF, 3) {                ; Get [x, y] of 0xFFFFFF with variation of 3
-        MsgBox % "The color found is " pic[xy*]            ; Display hex value
         pic.show() ; or ImageShow(pic)                     ; Show image
         MouseMove xy[1], xy[2]                             ; Move cursor
+        Send "{MButton}"                                   ; MsgBox pic[xy*]
     } else Reload                                          ; Restart
 
 > Note: The syntax `pic[xy*]` is shorthand for `pic[xy[1], xy[2]]` by using the unpacking operator `*` to unpack arrays.
@@ -132,7 +132,7 @@ Search for multiple colors.
     pic.show() ; or ImageShow(pic)                         ; Show image
     if xy := pic.PixelSearch([0xFFFFFF, 0x000000]) {       ; Get [x, y] of white or black
         MouseMove xy[1], xy[2]                             ; Move cursor
-        tooltip pic[xy*]                                   ; Display hex value
+        Send "{MButton}"                                   ; MsgBox pic[xy*]
     } else Reload                                          ; Restart
 
 #### PixelSearch([c1, c2, ...], variation) (Option #6)
@@ -143,7 +143,7 @@ Search for multiple colors using a constant variation.
     if xy := pic.PixelSearch([0xFFFFFF, 0x000000], 3) {    ; Get [x, y] of white or black with variation of 3
         pic.show() ; or ImageShow(pic)                     ; Show image
         MouseMove xy[1], xy[2]                             ; Move cursor
-        tooltip pic[xy*]                                   ; Display hex value
+        Send "{MButton}"                                   ; MsgBox pic[xy*]
     } else Reload                                          ; Restart
 
 #### PixelSearch([c1, c2, ...], [v1, v2, v3]) (Option #7)
@@ -167,8 +167,10 @@ Finds the `[x, y]` coordinates of all matching pixels. To count the number of ma
     pic := ImagePutBuffer("https://picsum.photos/300")     ; Load image
     pic.show() ; or ImageShow(pic)                         ; Show image
     if xys := pic.PixelSearchAll(0xFFFFFF) {               ; Array of [x, y] arrays
-        if xy := xys[1]                                    ; Get first [x, y]
+        if xy := xys[1] {                                  ; Get first [x, y]
             MouseMove xy[1], xy[2]                         ; Move cursor
+            Send "{MButton}"                               ; MsgBox pic[xy*]
+        }
     } else Reload                                          ; Restart
 
     ; MsgBox % count := xys.length()                       ; AutoHotkey v1
@@ -180,8 +182,10 @@ Search for a matching image. Returns top-left [x, y] of the first match.
 
     pic := ImagePutBuffer(0)                               ; Screen capture
     pic.show() ; or ImageShow(pic)                         ; Show image
-    if xy := pic.ImageSearch("test_image.png")             ; Search image
+    if xy := pic.ImageSearch("test_image.png") {           ; Search image
         MouseMove xy[1], xy[2]                             ; Move cursor
+        Send "{MButton}"                                   ; MsgBox pic[xy*]
+    }
 
 Cache the search image for faster speed.
 
