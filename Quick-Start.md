@@ -12,7 +12,7 @@ Download the latest stable release here: https://github.com/iseahound/ImagePut/r
 
 ### Copy the script file (Method #3)
 
-1. (v1) Save and rename [this file](https://raw.githubusercontent.com/iseahound/ImagePut/master/ImagePut%20(for%20v1).ahk) to ImagePut.ahk
+1. (v1) Save and rename [this file](https://raw.githubusercontent.com/iseahound/ImagePut/master/ImagePut%20(for%20v1).ahk) to ImagePut.ahk (v2) Download this [file](https://raw.githubusercontent.com/iseahound/ImagePut/master/ImagePut.ahk)
 
 2. Create a new AutoHotkey script in the same directory as ImagePut.ahk
 ```
