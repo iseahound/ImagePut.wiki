@@ -45,7 +45,7 @@ To calculate a missing edge, use a size array and replace one of the parameters 
     ImagePutWindow({image: "cats.jpg", scale: ["", 480]})
     ImagePutWindow({image: "cats.jpg", scale: ["auto", 480]}) ; Easier to understand.
 
-## Upscale / Downscale
+### Upscale / Downscale
 
 Use the `upscale` and `downscale` flags to force a single direction. This can be useful to enforce upscaling or downscaling only.  
 
