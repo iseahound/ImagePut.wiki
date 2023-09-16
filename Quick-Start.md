@@ -54,18 +54,19 @@ hwnd := ImageShow("https://picsum.photos/200")
     * tif, tiff
     * png
     * ico (untested)
-* hBitmap
+* hbitmap
 * hex
-* hIcon
+* hicon
 * hwnd
 * monitor
 * object
     * `.hwnd`
     * `.pBitmap`
+* pbitmap
 * pdf
     * file
     * url
-* RandomAccessStream
+* randomaccessstream
 * screenshot
 * stream
     * IStream
@@ -78,7 +79,7 @@ hwnd := ImageShow("https://picsum.photos/200")
     * url
 * url
 * wallpaper
-* wicBitmap
+* wicbitmap
     * Only certain 32-bit compatible formats
 * window
     * `A` - Current Active Window
