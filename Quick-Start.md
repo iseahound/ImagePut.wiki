@@ -37,6 +37,7 @@ hwnd := ImageShow("https://picsum.photos/200")
 
 * base64
     * URI
+* bitmap (pBitmap)
 * buffer
 * clipboard
     * CF_BITMAP
@@ -62,7 +63,6 @@ hwnd := ImageShow("https://picsum.photos/200")
 * object
     * `.hwnd`
     * `.pBitmap`
-* pbitmap
 * pdf
     * file
     * url
