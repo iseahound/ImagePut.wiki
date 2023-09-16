@@ -10,7 +10,7 @@
 
 Download the latest stable release here: https://github.com/iseahound/ImagePut/releases
 
-### Manual Instructions for AutoHotkey v1 (Method #3)
+### Manual Instructions (Method #3)
 
 1. Save and rename [this file](https://raw.githubusercontent.com/iseahound/ImagePut/master/ImagePut%20(for%20v1).ahk) to ImagePut.ahk
 
