@@ -161,19 +161,20 @@ Search for multiple colors where each color channel has its own variation.
 
 ## PixelSearchAll
 
-Finds the `[x, y]` coordinates of all matching pixels. To count the number of matching pixels, check the length of the returned array. Returns a nested array `[[x, y], [x2, y2], [x3, y3]...]`
+Returns a nested array `[[x, y], [x2, y2], [x3, y3]...]` of all searches found. Options are identical to PixelSearch, see above.
 
-    pic := ImagePutBuffer("https://picsum.photos/300")     ; Load image
+    pic := ImagePutBuffer("https://picsum.photos/800")     ; Load image
     pic.show() ; or ImageShow(pic)                         ; Show image
-    if xys := pic.PixelSearchAll(0xFFFFFF) {               ; Array of [x, y] arrays
+    if xys := pic.PixelSearchAll([0xFFFFFF, 0x000000]) {   ; Search for white or black
         if xy := xys[1] {                                  ; Get first [x, y]
             MouseMove xy[1], xy[2]                         ; Move cursor
             Send "{MButton}" ; MsgBox pic[xy*]             ; Display color
         }
-    } else Reload                                          ; Restart
 
-    ; MsgBox % count := xys.length()                       ; AutoHotkey v1
-    ; MsgBox count := xys.length                           ; AutoHotkey v2
+        ; TrayTip,, % xys.length()                         ; Search count (AutoHotkey v1)
+        ; TrayTip xys.length                               ; Search count (AutoHotkey v2)
+
+    } else Reload                                          ; Restart
 
 ## ImageSearch
 
