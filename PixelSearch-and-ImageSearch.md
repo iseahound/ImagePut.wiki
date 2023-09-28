@@ -2,14 +2,14 @@
 
 Use ImagePutBuffer to create a pixel buffer. See details [here](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputbufferimage).
 
-    pic := ImagePutBuffer(0)                                   ; Screen Capture (0 = All, 1 = First Monitor, 2 = Second Monitor)
-    pic := ImagePutBuffer("A")                                 ; Window Capture (Slow)
-    pic := ImagePutBuffer("cats.jpg")                          ; Open a file
-    pic := ImagePutBuffer([200, 200, 30, 50])                  ; Screenshot [x, y, w, h]
-    pic := ImagePutBuffer({screenshot: "A"})                   ; Window Capture (Fast)
+    pic := ImagePutBuffer(0) ; (0 = All Monitors)              ; Screen Capture 
+    pic := ImagePutBuffer("A") ; Active Window                 ; Slow Window Capture
+    pic := ImagePutBuffer({screenshot: "A"})                   ; Fast Window Capture
     pic := ImagePutBuffer({window: "A", crop: [0, 0, 50, 50]}) ; Window + Crop Area
+    pic := ImagePutBuffer([200, 200, 30, 50])                  ; Screenshot [x, y, w, h]
+    pic := ImagePutBuffer("cats.jpg")                          ; Open a file
 
-For all 20+ input types, see [here](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types).
+For all 20+ input types, see [here](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types). Use of fast window capture is recommended.
 
 #### Delete
 * Auto deletes as it loses scope. To delete a buffer manually, such as when stored inside an object, use `pic := ""`
