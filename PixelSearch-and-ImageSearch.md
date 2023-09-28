@@ -2,7 +2,7 @@
 
 Use ImagePutBuffer to create a pixel buffer. See details [here](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputbufferimage).
 
-    pic := ImagePutBuffer(0) ; (0 = All Monitors)              ; Screen Capture 
+    pic := ImagePutBuffer(0)   ; 0 = All, 1 = 1st Screen       ; Screen Capture 
     pic := ImagePutBuffer("A") ; Active Window                 ; Slow Window Capture
     pic := ImagePutBuffer({screenshot: "A"})                   ; Fast Window Capture
     pic := ImagePutBuffer({window: "A", crop: [0, 0, 50, 50]}) ; Window + Crop Area
