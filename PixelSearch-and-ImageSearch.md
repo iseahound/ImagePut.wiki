@@ -5,7 +5,8 @@ Use ImagePutBuffer to create a pixel buffer. See details [here](https://github.c
     pic := ImagePutBuffer(0)   ; 0 = All, Monitor: 1,2,3...    ; Screen Capture 
     pic := ImagePutBuffer("A") ; Active Window                 ; Slow Window Capture
     pic := ImagePutBuffer({screenshot: "A"})                   ; Fast Window Capture
-    pic := ImagePutBuffer({window: "A", crop: [0, 0, 50, 50]}) ; Window + Crop Area
+    pic := ImagePutBuffer({window: "A", crop: [0, 0, 50, 50]}) ; Slow Window + Crop
+    pic := ImagePutBuffer([0, 0, 50, 50, "A"])                 ; Fast Window + Crop
     pic := ImagePutBuffer([200, 200, 30, 50])                  ; Screenshot [x, y, w, h]
     pic := ImagePutBuffer("cats.jpg")                          ; Open a file
 
