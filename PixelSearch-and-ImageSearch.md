@@ -2,13 +2,15 @@
 
 Use ImagePutBuffer to create a pixel buffer. See details [here](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputbufferimage).
 
-    pic := ImagePutBuffer(0)   ; 0 = All, Monitor: 1,2,3...    ; Screen Capture 
+    pic := ImagePutBuffer(0)   ; 0 = All, Monitor: 1,2,3...    ; Screen Capture
+    pic := ImagePutBuffer([200, 200, 30, 50])                  ; Screenshot [x, y, w, h]
+    pic := ImagePutBuffer("cats.jpg")                          ; Open a file
+
     pic := ImagePutBuffer("A") ; Active Window                 ; Slow Window Capture
     pic := ImagePutBuffer({screenshot: "A"})                   ; Fast Window Capture
     pic := ImagePutBuffer({window: "A", crop: [0, 0, 50, 50]}) ; Slow Window + Crop
     pic := ImagePutBuffer([0, 0, 50, 50, "A"])                 ; Fast Window + Crop
-    pic := ImagePutBuffer([200, 200, 30, 50])                  ; Screenshot [x, y, w, h]
-    pic := ImagePutBuffer("cats.jpg")                          ; Open a file
+
 
 For all 20+ input types, see [here](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types). Use of fast window capture is recommended.
 
@@ -30,7 +32,7 @@ For all 20+ input types, see [here](https://github.com/iseahound/ImagePut/wiki/I
 * crop(x, y, w, h) - Copies the cropped image into a new buffer.
 * clone() - Copies the image into a new buffer.
 * save(filepath?, quality?) - Defaults to writing a 32-bit ARGB uncompressed .bmp file. Other extensions use [ImagePutFile](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputfileimage-filepath-quality).
-* show(window_border?, title?, pos?, style?, styleEx?, parent?) - Use `show(0)` or `show(1)` for window borders. See [ImageShow](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent) for details on other parameters. 
+* show(window_border?, title?, pos?, style?, styleEx?, parent?) - Use `show(0)` or `show(1)` for window borders. See [ImageShow](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent) for details on other parameters.
 
 #### Advanced Methods
 * [PixelSearch(color, variation?)](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelsearch)
@@ -112,7 +114,7 @@ Specify a number between 0 and 255 (inclusive) to indicate the allowed number of
 
 #### PixelSearch(color, [v1, v2, v3]) (Option #3)
 
-Search for colors using the red, green, blue color channel where each color channel has its own variation. 
+Search for colors using the red, green, blue color channel where each color channel has its own variation.
 
     ; Red (0x11 ± 3) Green (0x22 ± 15), Blue (0x33 ± 100)
     xy := pic.PixelSearch(0x112233, [3, 15, 100])
@@ -126,7 +128,7 @@ Search for colors (inclusive) between the red high and low, green high and low, 
 
 #### PixelSearch([c1, c2, ...]) (Option #5)
 
-Search for multiple colors. 
+Search for multiple colors.
 
     pic := ImagePutBuffer("https://picsum.photos/300")     ; Load image
     pic.show() ; or ImageShow(pic)                         ; Show image
@@ -148,7 +150,7 @@ Search for multiple colors using a constant variation.
 
 #### PixelSearch([c1, c2, ...], [v1, v2, v3]) (Option #7)
 
-Search for multiple colors where each color channel has its own variation. 
+Search for multiple colors where each color channel has its own variation.
 
     ; Searches for:
     ; Red (0xFF) Green (0xFF), Blue (0xFF ± 3)
