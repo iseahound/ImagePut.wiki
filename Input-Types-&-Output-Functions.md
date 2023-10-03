@@ -104,17 +104,18 @@ Future: ico, exe, dll
 
 **RandomAccessStream** - Pointer to a RandomAccessStream interface.
 
-**screenshot** - Screen coordinates in an `[x,y,w,h]` array. Or a [window title](https://www.autohotkey.com/docs/misc/WinTitle.htm). Uses BitBlt.
+**screenshot** - Screen coordinates in an `[x,y,w,h]` or `[x,y,w,h,r] array where r is relative to a window. Can also be a hwnd or the [window title](https://www.autohotkey.com/docs/misc/WinTitle.htm). Uses BitBlt.
 
+    ; From the top-left (0, 0) with 200 width and 200 height.
     ImagePutWindow([0, 0, 200, 200])
 
-    ; Either place the WinTitle in square brackets...
-    ImagePutWindow(["ahk_class notepad"])
+    ; A 200 by 200 square relative to the current active window.
+    ImagePutWindow([0, 0, 200, 200, "A"])
 
-    ; Or declare the image type as a screenshot. 
+    ; When using a hwnd or a Window Title, declare the image type as a screenshot. 
     ImagePutWindow({screenshot: "ahk_class notepad"})
 
-    ; Doing so allows you to add crop or scale:
+    ; Use object notation to add crop or scale:
     ImagePutWindow({screenshot: "ahk_class notepad", crop: [0, 0, 100, 100]})
 
 **stream** - Pointer to a stream interface. This can be a memory stream, a file stream, an IWICStream, or anything that inherits from IStream.
