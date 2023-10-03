@@ -7,9 +7,9 @@ Use ImagePutBuffer to create a pixel buffer. See details [here](https://github.c
     pic := ImagePutBuffer("cats.jpg")                          ; Open a file
 
     pic := ImagePutBuffer("A") ; Active Window                 ; Slow Window Capture
+    pic := ImagePutBuffer({window: "A", crop: [0, 0, 50, 50]}) ; Slow Window Capture + Crop
     pic := ImagePutBuffer({screenshot: "A"})                   ; Fast Window Capture
-    pic := ImagePutBuffer({window: "A", crop: [0, 0, 50, 50]}) ; Slow Window + Crop
-    pic := ImagePutBuffer([0, 0, 50, 50, "A"])                 ; Fast Window + Crop
+    pic := ImagePutBuffer([0, 0, 50, 50, "A"])                 ; Fast Window Capture + Crop
 
 
 For all 20+ input types, see [here](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types). Use of fast window capture is recommended.
