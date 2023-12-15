@@ -32,7 +32,7 @@ For all 20+ input types, see [here](https://github.com/iseahound/ImagePut/wiki/I
 * crop(x, y, w, h) - Copies the cropped image into a new buffer.
 * clone() - Copies the image into a new buffer.
 * save(filepath?, quality?) - Defaults to writing a 32-bit ARGB uncompressed .bmp file. Other extensions use [ImagePutFile](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputfileimage-filepath-quality).
-* show(window_border?, title?, pos?, style?, styleEx?, parent?) - Use `show(0)` or `show(1)` for window borders. See [ImageShow](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent) for details on other parameters.
+* show(window_border?, title?, pos?, style?, styleEx?, parent?) - Use `show(1)` for window borders. See [ImageShow](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent) for details on other parameters.
 
 #### Advanced Methods
 * [PixelSearch(color, variation?)](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelsearch)
