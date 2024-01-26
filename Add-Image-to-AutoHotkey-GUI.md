@@ -50,3 +50,44 @@ First, the x, y coordinates must be set to (0, 0) or the top-left of the GuiCont
 The window style `WS_CHILD` signals that this is a child window and that there will be a parent parameter passed through. Attempting to pass a parent parameter without setting `WS_CHILD` is probably an error. See [Raymond Chen's blog post](https://devblogs.microsoft.com/oldnewthing/20100315-00/?p=14613) for an explanation on parent vs owner.
 
 The `WS_EX_LAYERED` value must be set, and ImagePut will forcibly set this value in case you forget. Otherwise the call to `UpdateLayeredWindow`wouldn't work!
+
+Now we have all the pieces in place for making a better `Gui.AddPicture()` function.
+
+   AddImageToControl(image, GuiControl) {
+      return ImageShow(image,, [0, 0], 0x50000000,, GuiControl.hwnd)
+   }
+
+## Example #2 - Using a wrapper function to add an Image to the GUI
+
+Can we make it so that the dummy text box is created as well?
+
+    #Requires AutoHotkey v2.0
+    #include ImagePut.ahk
+
+    image := FileSelect(,, "Select an image:", "Images (bmp; *.dib; *.rle; *.jpg; *.jpeg; *.jpe; *.jfif; *.gif; *.emf; *.wmf; *.tif; *.tiff; *.png; *.ico; *.heic; *.hif; *.webp)")
+
+    ; Make the GUI resizable and not affected by DPI scaling.
+    ; Sets the image filepath as the window title.
+    app := Gui("-DPIScale +Resize", image)
+
+    ; Uses ImagePut to load an image into the dummy text control.
+    AddImageToGui(app, image, "xm+0")
+
+    app.Show("xCenter y0 AutoSize")
+
+    ; Using GDI+ directly avoids expensive ImageWidth and ImageHeight calls.
+    AddImageToGui(gui, image, options, text:="") {
+        ImagePut.gdiplusStartup()
+        pBitmap := ImagePutBitmap(image)
+        DllCall("gdiplus\GdipGetImageWidth", "ptr", pBitmap, "uint*", &width:=0)
+        DllCall("gdiplus\GdipGetImageHeight", "ptr", pBitmap, "uint*", &height:=0)
+        display := Gui.Add("Text", options " w" width " h" height, text)
+        display.imagehwnd := ImagePut.show(pBitmap,, [0, 0], 0x50000000,, display.hwnd)
+        ImagePut.gdiplusShutdown()
+        return display
+    }
+
+Now the above version is perfect. It uses ImagePut's internal functions to load GDI+. This makes raw pointers to bitmaps `pBitmap` valid within the context of this function. Unlike Example #1, which loads the image 3 times for `ImageWidth`, `ImageHeight`, and `ImageShow`, this function converts the image only once.
+
+Can we do better?
+
