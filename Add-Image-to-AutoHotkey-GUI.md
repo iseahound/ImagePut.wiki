@@ -2,7 +2,7 @@ Let's start with the example from [here](https://www.autohotkey.com/docs/v2/lib/
 
 ![1](https://github.com/iseahound/ImagePut/assets/9779668/3bee23fe-b482-4027-9a69-ffedd94159c3)
 
-And compare that with ImagePut:
+And compare that with ImagePut: [code](https://github.com/iseahound/ImagePut/wiki/Add-Image-to-AutoHotkey-GUI#conclusion)
 
 ![Animation](https://github.com/iseahound/ImagePut/assets/9779668/1eaac5e9-6cbe-450d-9684-d2c608817ab4)
 
