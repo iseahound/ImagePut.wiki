@@ -38,13 +38,27 @@ Sometimes you do want to specify the input type, such as when the input may be a
 
 ## Formats
 
-Supported Image Formats
+Supported Input Formats
+
+* bmp, dib, rle
+* jpg, jpeg, jpe, jfif
+* gif
+* emf
+* wmf
+* tif, tiff
+* png
+* ico
+* heic, hif
+* webp
+
+Supported Output Formats
 
 * bmp, dib, rle
 * jpg, jpeg, jpe, jfif
 * gif
 * tif, tiff
 * png
+* heic, hif
 
 Future: ico, exe, dll
 
