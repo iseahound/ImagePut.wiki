@@ -55,9 +55,9 @@ The `WS_EX_LAYERED` value must be set, and ImagePut will forcibly set this value
 
 Now we have all the pieces in place for making a better `Gui.AddPicture()` function.
 
-   AddImageToControl(image, GuiControl) {
-      return ImageShow(image,, [0, 0], 0x50000000,, GuiControl.hwnd)
-   }
+    AddImageToControl(image, GuiControl) {
+        return ImageShow(image,, [0, 0], 0x50000000,, GuiControl.hwnd)
+    }
 
 ## Example #2 - Using a wrapper function to add an Image to the GUI
 
