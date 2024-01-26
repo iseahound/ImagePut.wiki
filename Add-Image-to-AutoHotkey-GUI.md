@@ -1,4 +1,3 @@
 Let's start with the example from [here](https://www.autohotkey.com/docs/v2/lib/Gui.htm#ExImageViewer) that uses [Gui.AddPicture](https://www.autohotkey.com/docs/v2/lib/GuiControls.htm#Picture):
 
-![2024-01-26 13꞉51꞉55](https://github.com/iseahound/ImagePut/assets/9779668/d94d2f2f-9c0b-4d5f-b517-c8c609f3417d)
-
+![image](https://github.com/iseahound/ImagePut/assets/9779668/0c2df954-3587-4e07-b675-ea7fcc285f72)
