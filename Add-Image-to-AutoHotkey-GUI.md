@@ -8,6 +8,10 @@ And compare that with ImagePut:
 
 Wow! What a difference.
 
+## Example #1 - Using ImageShow Directly (scroll down for a better version)
+
+This example shows the inner workings of how ImagePut can take over an AutoHotkey GUI control.
+
     #Requires AutoHotkey v2.0
     #include ImagePut.ahk
 
@@ -30,3 +34,13 @@ Wow! What a difference.
 
     ; Show the image
     app.Show("xCenter y0 AutoSize")
+
+Looking closely at ImageShow we see that:
+
+    image_hwnd := ImageShow(
+        image,                   ; The input image of any type
+        "",                      ; Window Title can never be seen
+        [0, 0],                  ; Sets the [x, y] coordinate to top-left 
+        0x40000000 | 0x10000000, ; WS_CHILD and WS_VISIBLE
+        0x80000,                 ; WS_EX_LAYERED
+        display.hwnd)            ; Sets the GuiControl as the parent
