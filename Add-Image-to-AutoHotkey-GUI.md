@@ -15,7 +15,7 @@ This example shows the inner workings of how ImagePut can take over an AutoHotke
     #Requires AutoHotkey v2.0
     #include ImagePut.ahk
 
-    image := FileSelect(,, "Select an image:", "Images (bmp; *.dib; *.rle; *.jpg; *.jpeg; *.jpe; *.jfif; *.gif; *.emf; *.wmf; *.tif; *.tiff; *.png; *.ico; *.heic; *.hif; *.webp)")
+    image := FileSelect(,, "Select an image:", "Images (*.bmp; *.dib; *.rle; *.jpg; *.jpeg; *.jpe; *.jfif; *.gif; *.emf; *.wmf; *.tif; *.tiff; *.png; *.ico; *.heic; *.hif; *.webp)")
 
     ; Make the GUI resizable and not affected by DPI scaling.
     app := Gui("-DPIScale +Resize")
@@ -41,7 +41,7 @@ Looking closely at ImageShow we see that:
         image,                   ; The input image of any type
         "",                      ; Window Title can never be seen
         [0, 0],                  ; Sets the [x, y] coordinate to top-left 
-        0x40000000 | 0x10000000, ; WS_CHILD and WS_VISIBLE
+        0x40000000 | 0x10000000, ; WS_CHILD and WS_VISIBLE (Note: Add WS_DISABLED)
         0x80000,                 ; WS_EX_LAYERED
         display.hwnd)            ; Sets the GuiControl as the parent
 
@@ -64,7 +64,7 @@ Can we make it so that the dummy text box is created as well?
     #Requires AutoHotkey v2.0
     #include ImagePut.ahk
 
-    image := FileSelect(,, "Select an image:", "Images (bmp; *.dib; *.rle; *.jpg; *.jpeg; *.jpe; *.jfif; *.gif; *.emf; *.wmf; *.tif; *.tiff; *.png; *.ico; *.heic; *.hif; *.webp)")
+    image := FileSelect(,, "Select an image:", "Images (*.bmp; *.dib; *.rle; *.jpg; *.jpeg; *.jpe; *.jfif; *.gif; *.emf; *.wmf; *.tif; *.tiff; *.png; *.ico; *.heic; *.hif; *.webp)")
 
     ; Make the GUI resizable and not affected by DPI scaling.
     ; Sets the image filepath as the window title.
@@ -91,3 +91,74 @@ Now the above version is perfect. It uses ImagePut's internal functions to load 
 
 Can we do better?
 
+## Method #3 - Extending the built in GUI class with AddImage(image)
+
+    #Requires AutoHotkey v2.0
+    #include ImagePut.ahk
+
+    class Gui2 extends Gui {
+        AddImage(image, options, text:="") {
+            ImagePut.gdiplusStartup()
+            pBitmap := ImagePutBitmap(image)
+            DllCall("gdiplus\GdipGetImageWidth", "ptr", pBitmap, "uint*", &width:=0)
+            DllCall("gdiplus\GdipGetImageHeight", "ptr", pBitmap, "uint*", &height:=0)
+            display := this.Add("Text", options " w" width " h" height, text)
+            display.imagehwnd := ImagePut.show(pBitmap,, [0, 0], 0x50000000,, display.hwnd)
+            ImagePut.gdiplusShutdown()
+            return display
+        }
+    }
+
+    image := FileSelect(,, "Select an image:", "Images (*.bmp; *.dib; *.rle; *.jpg; *.jpeg; *.jpe; *.jfif; *.gif; *.emf; *.wmf; *.tif; *.tiff; *.png; *.ico; *.heic; *.hif; *.webp)")
+
+    ; Make the GUI resizable and not affected by DPI scaling.
+    ; Sets the image filepath as the window title.
+    app := Gui2("-DPIScale +Resize", image)
+
+    ; Uses ImagePut to load an image into the dummy text control.
+    app.AddImage(image, "xm+0")
+
+    app.Show("xCenter y0 AutoSize")
+
+Creates an extended version of the Gui class. The only thing to remember is to use `Gui2` instead of `Gui` for the method `AddImage`.
+
+# Conclusion
+
+The reason why 3 separate methods are shown is because there is not a single ideal method of extending the native AutoHotkey GUI. Instead, you may choose to use any of the above 3 methods according to your own desires.
+
+Finally, here is the code for the dancing GIF above:
+
+    #Requires AutoHotkey v2.0
+    #include ImagePut.ahk
+
+    MyGui := Gui("-DPIScale +Resize")
+    MyBtn := MyGui.Add("Button", "default", "&Load New Image")
+    MyBtn.OnEvent("Click", LoadNewImage)
+    MyRadio := MyGui.Add("Radio", "ym+5 x+10 checked", "Load &actual size")
+    MyGui.Add("Radio", "ym+5 x+10", "Load to &fit screen")
+    MyPic := MyGui.Add("Text", "xm")
+    MyGui.Show()
+
+    LoadNewImage(*)
+    {
+        Image := FileSelect(,, "Select an image:", "Images (*.bmp; *.dib; *.rle; *.jpg; *.jpeg; *.jpe; *.jfif; *.gif; *.emf; *.wmf; *.tif; *.tiff; *.png; *.ico; *.heic; *.hif; *.webp)")
+        if Image = ""
+            return
+        if (MyRadio.Value)  ; Display image at its actual size.
+        {
+            Width := 0
+            Height := 0
+        }
+        else ; Second radio is selected: Resize the image to fit the screen.
+        {
+            Width := A_ScreenWidth - 28  ; Minus 28 to allow room for borders and margins inside.
+            Height := -1  ; "Keep aspect ratio" seems best.
+        }
+        static imagehwnd := 0
+        if imagehwnd
+            ImageDestroy(imagehwnd)
+        MyGui.Title := Image
+        MyPic.move(,,ImageWidth(Image), ImageHeight(Image))
+        imagehwnd := ImageShow(Image,, [0, 0], 0x58000000,, MyPic.hwnd)
+        MyGui.Show("xCenter y0 AutoSize")  ; Resize the window to match the picture size.
+    }
