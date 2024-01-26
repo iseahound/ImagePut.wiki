@@ -8,6 +8,9 @@ And compare that with ImagePut:
 
 Wow! What a difference.
 
+> If you'd like to enable the ability to drag the image and tooltips, just remove the `WS_DISABLED := 0x08000000` window style in the code below. ![image](https://github.com/iseahound/ImagePut/assets/9779668/32ec1cd0-a5d1-47d6-8f37-f74e3b538d88)
+
+
 ## Example #1 - Using ImageShow Directly (scroll down for a better version)
 
 This example shows the inner workings of how ImagePut can take over an AutoHotkey GUI control.
@@ -30,7 +33,7 @@ This example shows the inner workings of how ImagePut can take over an AutoHotke
     display.move(,,ImageWidth(image), ImageHeight(image))
 
     ; Use ImagePut to create a child window, and set the parent as the text control.
-    image_hwnd := ImageShow(image,, [0, 0], 0x40000000 | 0x10000000,, display.hwnd)
+    image_hwnd := ImageShow(image,, [0, 0], 0x40000000 | 0x10000000 | 0x8000000,, display.hwnd)
 
     ; Show the image
     app.Show("xCenter y0 AutoSize")
@@ -56,7 +59,7 @@ The `WS_EX_LAYERED` value must be set, and ImagePut will forcibly set this value
 Now we have all the pieces in place for making a better `Gui.AddPicture()` function.
 
     AddImageToControl(image, GuiControl) {
-        return ImageShow(image,, [0, 0], 0x50000000,, GuiControl.hwnd)
+        return ImageShow(image,, [0, 0], 0x40000000 | 0x10000000,, GuiControl.hwnd)
     }
 
 ## Example #2 - Using a wrapper function to add an Image to the GUI
@@ -77,14 +80,17 @@ Can we make it so that the dummy text box is created as well?
 
     app.Show("xCenter y0 AutoSize")
 
-    ; Using GDI+ directly avoids expensive ImageWidth and ImageHeight calls.
+    ; User Interaction with the image is disabled by default.
     AddImageToGui(gui, image, options, text:="") {
+        static WS_CHILD                  := 0x40000000   ; Creates a child window.
+        static WS_VISIBLE                := 0x10000000   ; Show on creation.
+        static WS_DISABLED               :=  0x8000000   ; Disables Left Click to drag.
         ImagePut.gdiplusStartup()
         pBitmap := ImagePutBitmap(image)
         DllCall("gdiplus\GdipGetImageWidth", "ptr", pBitmap, "uint*", &width:=0)
         DllCall("gdiplus\GdipGetImageHeight", "ptr", pBitmap, "uint*", &height:=0)
         display := Gui.Add("Text", options " w" width " h" height, text)
-        display.imagehwnd := ImagePut.show(pBitmap,, [0, 0], 0x50000000,, display.hwnd)
+        display.imagehwnd := ImagePut.show(pBitmap,, [0, 0], WS_CHILD | WS_VISIBLE | WS_DISABLED,, display.hwnd)
         ImagePut.gdiplusShutdown()
         return display
     }
@@ -100,12 +106,15 @@ Can we do better?
 
     class Gui2 extends Gui {
         AddImage(image, options, text:="") {
+            static WS_CHILD                  := 0x40000000   ; Creates a child window.
+            static WS_VISIBLE                := 0x10000000   ; Show on creation.
+            static WS_DISABLED               :=  0x8000000   ; Disables Left Click to drag.
             ImagePut.gdiplusStartup()
             pBitmap := ImagePutBitmap(image)
             DllCall("gdiplus\GdipGetImageWidth", "ptr", pBitmap, "uint*", &width:=0)
             DllCall("gdiplus\GdipGetImageHeight", "ptr", pBitmap, "uint*", &height:=0)
             display := this.Add("Text", options " w" width " h" height, text)
-            display.imagehwnd := ImagePut.show(pBitmap,, [0, 0], 0x50000000,, display.hwnd)
+            display.imagehwnd := ImagePut.show(pBitmap,, [0, 0], WS_CHILD | WS_VISIBLE | WS_DISABLED,, display.hwnd)
             ImagePut.gdiplusShutdown()
             return display
         }
