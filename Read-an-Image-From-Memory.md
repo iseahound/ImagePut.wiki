@@ -24,10 +24,12 @@ Choose one of the of following representations:
 Note that any missing parameters such as (size) can be calculated from the other existing values.
 
     buf := ImagePutBuffer("https://picsum.photos/800")
+    ptr := buf.ptr
+    size := buf.size
 
-    ImagePutWindow({ptr: buf.ptr, size: buf.size, width: 800, height: 800, stride:800*4}, 1)
-    ImagePutWindow({ptr: buf.ptr, width: 800, height: 800}, 2)
-    ImagePutWindow({ptr: buf.ptr, height: 800, stride:800*4}, 3)
-    ImagePutWindow({ptr: buf.ptr, size: buf.size, width: 800}, 4)
-    ImagePutWindow({ptr: buf.ptr, size: buf.size, height: 800}, 5)
-    ImagePutWindow({ptr: buf.ptr, size: buf.size, stride:800*4}, 6)
+    ImagePutWindow({ptr: ptr, size: size, width: 800, height: 800, stride:800*4}, 1)
+    ImagePutWindow({ptr: ptr, width: 800, height: 800}, 2)
+    ImagePutWindow({ptr: ptr, height: 800, stride:800*4}, 3)
+    ImagePutWindow({ptr: ptr, size: size, width: 800}, 4)
+    ImagePutWindow({ptr: ptr, size: size, height: 800}, 5)
+    ImagePutWindow({ptr: ptr, size: size, stride:800*4}, 6)
