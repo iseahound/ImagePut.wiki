@@ -8,7 +8,8 @@ And compare that with ImagePut:
 
 Wow! What a difference.
 
-> [image](https://github.com/iseahound/ImagePut/assets/9779668/32ec1cd0-a5d1-47d6-8f37-f74e3b538d88) If you'd like to enable the ability to drag the image and tooltips, just remove the `WS_DISABLED := 0x08000000` window style in the code below. !
+> [image](https://github.com/iseahound/ImagePut/assets/9779668/32ec1cd0-a5d1-47d6-8f37-f74e3b538d88)
+If you'd like to enable the ability to drag the image and tooltips, just remove the `WS_DISABLED := 0x08000000` window style in the code below. !
 
 
 ## Example #1 - Using ImageShow Directly (scroll down for a better version)
