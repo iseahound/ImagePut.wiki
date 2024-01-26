@@ -100,7 +100,7 @@ Supported encodings / compression formats are listed under file.
 
 Known Issue: If there is a file and window with the same name, the file will always be resolved first. Use `ImageShow({window: MyHwnd})` to select the window.
 
-#### Outputs:
+## Complete Function List
 
 * [ImagePutBase64(image, extension, quality)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputbase64image-extension-quality)
 * [ImagePutBitmap(image)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputbitmapimage)
@@ -122,10 +122,11 @@ Known Issue: If there is a file and window with the same name, the file will alw
 * [ImagePutWallpaper(image)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwallpaperimage)
 * [ImagePutWICBitmap(image)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwicbitmapimage)
 * [ImagePutWindow(image, title, pos, style, styleEx, parent)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent)
-* [ImageShow(image, title, pos, style, styleEx, parent)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageshowimage-title-pos-style-styleex-parent)
+
 
 #### Extra Functions:
 
+* [ImageShow(image, title, pos, style, styleEx, parent)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageshowimage-title-pos-style-styleex-parent) - Basically shows the image without the window border. Great for animated GIFs.
 * ImageWidth(image)
 * ImageHeight(image)
 * ImageDestroy(image)
