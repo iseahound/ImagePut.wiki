@@ -129,7 +129,7 @@ Known Issue: If there is a file and window with the same name, the file will alw
 * [ImageShow(image, title, pos, style, styleEx, parent)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageshowimage-title-pos-style-styleex-parent) - Basically shows the image without the window border. Great for animated GIFs.
 * ImageWidth(image)
 * ImageHeight(image)
-* ImageDestroy(image) - Use with the return value of any of the above output functions to destroy the image.
+* ImageDestroy(image) - Cleans up the effects of any of the above output functions. Pass in the return values to destroy the image.
 * ImageEqual(images*) - Compare any number of images.
 
 #### See Details: [Cropping and Scaling Images](https://github.com/iseahound/ImagePut/wiki/Crop,-Scale,-&-Other-Flags#crop)
