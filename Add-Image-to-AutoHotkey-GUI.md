@@ -8,6 +8,25 @@ And compare that with ImagePut:
 
 Wow! What a difference.
 
-```
-ImageShow(image,
-          ,[0, 0],0x40000000 | 0x10000000,,Pic2.hwnd)
+    #Requires AutoHotkey v2.0
+    #include ImagePut.ahk
+
+    image := FileSelect(,, "Select an image:", "Images (bmp; *.dib; *.rle; *.jpg; *.jpeg; *.jpe; *.jfif; *.gif; *.emf; *.wmf; *.tif; *.tiff; *.png; *.ico; *.heic; *.hif; *.webp)")
+
+    ; Make the GUI resizable and not affected by DPI scaling.
+    app := Gui("-DPIScale +Resize")
+
+    ; Sets the image filepath as the window title.
+    app.Title := image
+
+    ; Create a dummy text control to repurpose for ImagePut's functionality.
+    display := app.Add("Text", "xm+0")
+
+    ; Must resize the viewable area of the control.
+    display.move(,,ImageWidth(image), ImageHeight(image))
+
+    ; Use ImagePut to create a child window, and set the parent as the text control.
+    image_hwnd := ImageShow(image,, [0, 0], 0x40000000 | 0x10000000,, display.hwnd)
+
+    ; Show the image
+    app.Show("xCenter y0 AutoSize")
