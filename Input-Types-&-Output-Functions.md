@@ -36,29 +36,18 @@ Sometimes you do want to specify the input type, such as when the input may be a
     ; Pretend I have an image viewer open with the title "cats.jpg"
     ImagePutWindow({window: "cats.jpg"}, "❤️") ; In this case that window takes precedence over any files.
 
-## Formats
-
-Supported Input Formats
+## Supported Formats
 
 * bmp, dib, rle
 * jpg, jpeg, jpe, jfif
 * gif
-* emf
-* wmf
+* emf (read only)
+* wmf (read only)
 * tif, tiff
 * png
-* ico
+* ico (read only)
 * heic, hif
-* webp
-
-Supported Output Formats
-
-* bmp, dib, rle
-* jpg, jpeg, jpe, jfif
-* gif
-* tif, tiff
-* png
-* heic, hif
+* webp (read only)
 
 Future: ico, exe, dll
 
