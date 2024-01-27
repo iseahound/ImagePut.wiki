@@ -110,7 +110,9 @@ hwnd := ImageShow("https://picsum.photos/200")
 
 Supported encodings / compression formats are listed under file.
 
-Known Issue: If there is a file and window with the same name, the file will always be resolved first. Use `ImageShow({window: MyHwnd})` to select the window.
+No set order of evaluation is guaranteed. To see the current order of evaluation, please look at the function ImageType on the latest version of ImagePut.
+
+> Known Issue: If there is a file and window with the same name, the file will always be resolved first. Use `ImageShow({window: MyHwnd})` to select the window.
 
 ## Complete Function List
 
