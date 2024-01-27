@@ -10,7 +10,7 @@ but rather some pointer `p` and its `size`.
 
 ### Pointer to Pixel Data
 
-Given a pointer to pixel data, it requires a 2-D shape in order to be interpreted as image data. All pixels are assumed to be 32-bit ARGB by default in the format of `0xAARRGGBB`.
+Given a pointer to pixel data, a 2-D shape is required to be interpreted as image data. All pixels are assumed to be 32-bit ARGB by default in the format of `0xAARRGGBB`.
 
     ; Shapes the buffer into an 800x800 image. The user defines ptr and size.
     buffer := ImagePutBuffer({ptr: ptr, size: size, width: 800, height: 800, stride:800*4})
