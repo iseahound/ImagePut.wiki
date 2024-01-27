@@ -1,4 +1,4 @@
-Let's start with the example from [the AutoHotkey documentation](https://www.autohotkey.com/docs/v2/lib/Gui.htm#ExImageViewer) that uses [Gui.AddPicture](https://www.autohotkey.com/docs/v2/lib/GuiControls.htm#Picture):
+Let's start with the [example](https://www.autohotkey.com/docs/v2/lib/Gui.htm#ExImageViewer) from the AutoHotkey documentation that uses [Gui.AddPicture](https://www.autohotkey.com/docs/v2/lib/GuiControls.htm#Picture):
 
 ![1](https://github.com/iseahound/ImagePut/assets/9779668/3bee23fe-b482-4027-9a69-ffedd94159c3)
 
