@@ -41,6 +41,11 @@ hwnd := ImageShow("https://picsum.photos/200")
     * URI
 * bitmap (pBitmap)
 * buffer
+    * ptr, stride, height
+    * ptr, width, height
+    * ptr, size, width
+    * ptr, size, height
+    * ptr, size, stride
 * clipboard
     * CF_BITMAP
     * CF_DIB
