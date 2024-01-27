@@ -43,9 +43,9 @@ hwnd := ImageShow("https://picsum.photos/200")
 * buffer
     * ptr, stride, height
     * ptr, width, height
+    * ptr, size, stride
     * ptr, size, width
     * ptr, size, height
-    * ptr, size, stride
 * clipboard
     * CF_BITMAP
     * CF_DIB
@@ -72,13 +72,16 @@ hwnd := ImageShow("https://picsum.photos/200")
 * hwnd
 * monitor
 * object
-    * `.hwnd`
     * `.pBitmap`
+    * `.hwnd`
+    * `.ptr`
 * pdf
     * file
     * url
 * randomaccessstream
 * screenshot
+    * `[x, y, w, h]`
+    * `[x, y, w, h, window]` - Relative to a window
 * stream
     * IStream
     * IWICStream
