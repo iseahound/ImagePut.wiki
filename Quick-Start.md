@@ -1,4 +1,4 @@
-### Getting the Latest Version (Method #1)
+## Getting the Latest Version (Method #1)
 
 1. Download a copy of the repository as a [zip file](https://github.com/iseahound/ImagePut/archive/refs/heads/master.zip).
 2. Extract. 
@@ -6,11 +6,11 @@
 
 ![cute anime girl dancing.gif](https://user-images.githubusercontent.com/9779668/218520443-129c64e1-42ae-4bfc-8fbc-94a7d40c9634.gif)
 
-### Stable Release (Method #2)
+## Stable Release (Method #2)
 
 Download the latest stable release here: https://github.com/iseahound/ImagePut/releases
 
-### Copy the script file (Method #3)
+## Copy the script file (Method #3)
 
 1. 
     1. AutoHotkey v1: Save and rename [this file](https://raw.githubusercontent.com/iseahound/ImagePut/master/ImagePut%20(for%20v1).ahk) to ImagePut.ahk 
