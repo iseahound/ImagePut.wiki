@@ -50,7 +50,7 @@ Looking closely at ImageShow we see that:
         0x80000,                 ; WS_EX_LAYERED
         display.hwnd)            ; Sets the GuiControl as the parent
 
-First, the x, y coordinates must be set to (0, 0) or the top-left of the GuiControl. Otherwise, it will attempt to center it in the middle of the screen, which would lead to a large offset like (960, 540) for a 1920 × 1080 screen. 
+First, the x, y coordinates must be set to (0, 0) to position at the top-left of the GuiControl. Forgetting to do this would default to the middle of the screen, which would lead to a large offset like (960, 540) on a 1920 × 1080 monitor. 
 
 The window style `WS_CHILD` signals that this is a child window and that there will be a parent parameter passed through. Attempting to pass a parent parameter without setting `WS_CHILD` is probably an error. See [Raymond Chen's blog post](https://devblogs.microsoft.com/oldnewthing/20100315-00/?p=14613) for an explanation on parent vs owner.
 
