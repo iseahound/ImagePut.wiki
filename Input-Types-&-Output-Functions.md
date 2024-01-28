@@ -375,6 +375,13 @@ Returns an interface pointer to a stream. Do not call `GlobalFree`, ObjRelease w
     ; Create an IStream.
     pStream := ImagePutStream("cats.jpg")
 
+    ; Get the backing hGlobal from the stream.
+    DllCall("ole32\GetHGlobalFromStream", "ptr",pStream, "uint*",hData)
+
+    ; Get a pointer and size to the encoded image.
+    pData := DllCall("GlobalLock", "ptr",hData, "ptr")
+    nSize := DllCall("GlobalSize", "uint",pData) 
+
 ### ImagePutURI(image, extension, quality)
 
 * extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as `.gif` or `*.gif`. Keeps the original extension if possible. Defaults to PNG.
