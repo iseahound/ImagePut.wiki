@@ -52,6 +52,8 @@ Looking closely at ImageShow we see that:
 
 First, the x, y coordinates must be set to (0, 0) to position at the top-left of the GuiControl. Forgetting to do this would default to the middle of the screen, which would lead to a large offset like (960, 540) on a 1920 × 1080 monitor. 
 
+An additional desired width or height can be set. You may choose to omit either the width or height to preserve the existing aspect ratio. E.g. `[0,0,100,100]` or `[0,0,"auto",100]` (Specifying `auto` is optional.)
+
 The window style `WS_CHILD` signals that this is a child window and that there will be a parent parameter passed through. Attempting to pass a parent parameter without setting `WS_CHILD` is probably an error. See [Raymond Chen's blog post](https://devblogs.microsoft.com/oldnewthing/20100315-00/?p=14613) for an explanation on parent vs owner.
 
 > Setting `WS_DISABLED := 0x08000000` will disable Left Click to drag and Right Click to delete.
