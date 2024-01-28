@@ -45,7 +45,7 @@ Looking closely at ImageShow we see that:
     image_hwnd := ImageShow(
         image,                   ; The input image of any type
         "",                      ; Window Title can never be seen
-        [0, 0],                  ; Sets the [x, y] coordinate to top-left 
+        [0, 0],                  ; Sets the [x, y, w, h] coordinate to top-left 
         0x40000000 | 0x10000000, ; WS_CHILD and WS_VISIBLE (Note: Add WS_DISABLED)
         0x80000,                 ; WS_EX_LAYERED
         display.hwnd)            ; Sets the GuiControl as the parent
