@@ -240,3 +240,19 @@ A: No! In order of fastest to slowest:
 4. GdipCreateBitmapFromFile
 
 #4 was rather surprising!
+
+### Q: Does GdipCreateBitmapFromStream advance the seek pointer?
+
+A: For some unknown reason, GdipCreateBitmapFromStream will ignore the seek pointer, and then set the stream to position 4096 without fail.
+
+    ImagePut.gdiplusStartup()
+    image := ImagePutStream("https://i.pinimg.com/474x/9a/ba/60/9aba6040f5c0af8c93b388f5df24c121.jpg")
+    MsgBox (ComCall(5, image, "uint64", 0, "uint", 2, "uint64*", &current:=0), current), "intial"
+
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", image, "ptr*", &pBitmap:=0)
+    ComCall(5, image, "uint64", 0, "uint", 1, "uint64*", &current:=0)
+    ImagePutWindow(pBitmap, current)
+
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", image, "ptr*", &pBitmap:=0)
+    ComCall(5, image, "uint64", 0, "uint", 1, "uint64*", &current:=0)
+    ImagePutWindow(pBitmap, current)
