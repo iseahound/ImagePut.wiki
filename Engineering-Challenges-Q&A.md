@@ -244,19 +244,19 @@ A: For some unknown reason, GdipCreateBitmapFromStream will ignore the seek poin
 A: Yes. In fact it does several things.
 
 1. Adds **3** references to the stream.
-2. Sets the seek pointer to 4096. If the bitmap is read, the seek pointer will be at the end of the file.
-3. Should the seek position be reset to the beginning, all reads from the bitmap will be completely blank. (You can still read from the stream itself normally).
-4. Requires a call to GdipValidateImage to fully read the image and "free" the stream if you intend to utilize the underlying stream for something else. The seek position is always set to the end of the file.
-5. Should never create more than one bitmap on a single underlying stream. Otherwise, only part of the stream will be loaded when all bitmaps are queried at once. Likely a data race.
-6. If you happen to have more than one bitmap on a single underlying stream, you can call GdipCloneImage to eliminate this problem. (probably)
-7. Freeing the stream after creation is perfectly fine.
+2. Sets the seek pointer to 4096. If the bitmap is read, the seek pointer will point at the end of the file.
+3. Should the seek position be reset to the beginning, all reads from the bitmap will be completely blank. However, this does not affect generic stream read/writes.
+4. Requires a call to GdipValidateImage to fully read the image and "free" the stream if you intend to utilize the underlying stream for something else. The seek position is then set to the end of the file.
+5. Should never create more than one bitmap based on a single stream. Otherwise, only part of the stream will be loaded when all bitmaps are queried at once. Most likely a data race.
+6. If you happen to have more than one bitmap on a single underlying stream, you can call GdipCloneImage to eliminate this problem.
+7. Freeing the stream after bitmap creation is perfectly fine. In fact, that's probably what the extra **3** references are for.
 8. If you are unsure whether a stream is being controlled by a GDI+ Bitmap, just clone the stream anyways, and reset the stream pointer (to prevent inheritance of a random seek position). This fixes all problems.
 
 You should just clone the stream instead using `IStream::Clone`. Then call GdipCreateBitmapFromStream.
 
 ### Q: What happens when multiple bitmaps are created from a single stream?
 
-A: Each bitmap after the first contains corrupted image data. (Proof of #5)
+A: Each bitmap after the first contains corrupted image data. **(Proof of #5)**
 
     #Requires AutoHotkey v2
     ImagePut.gdiplusstartup()
@@ -272,7 +272,7 @@ A: Each bitmap after the first contains corrupted image data. (Proof of #5)
 
 ### Q: Can cloning a bitmap fix the problems related to its underlying stream?
 
-A: Yes. To regain the original image data as long as the stream is still alive, create a clone of the given bitmap. (Proof of #6)
+A: Yes. To regain the original image data as long as the stream is still alive, create a clone of the given bitmap. **(Proof of #6)**
 
     #Requires AutoHotkey v2
     ImagePut.gdiplusstartup()
