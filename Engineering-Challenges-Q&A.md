@@ -290,7 +290,7 @@ A: Yes. To regain the original image data as long as the stream is still alive, 
     ; The corrupted image will be blurry. You will have to zoom in to see pixelation.
     MsgBox "Are Images Equal? " (ImageEqual(hwnd1, hwnd2, hwnd3) ? "True" : "False")
 
-Q: Does `CreateStreamOverRandomAccessStream` really return the same stream each time?
+### Q: Does `CreateStreamOverRandomAccessStream` really return the same stream each time?
 
 A: Yes. The user is responsible for cloning the stream to make it unique. `CreateStreamOverRandomAccessStream` should be renamed `GetStreamFromRandomAccessStream`. 
 
