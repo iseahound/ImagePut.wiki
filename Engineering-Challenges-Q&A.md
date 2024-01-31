@@ -268,5 +268,6 @@ A: Yes. In fact it does several things.
 5. Should never create more than one bitmap on a single underlying stream. (probably)
 6. If you happen to have more than one bitmap on a single underlying stream, you can call GdipCloneImage to eliminate this problem. (probably)
 7. Freeing the stream after creation is perfectly fine.
+8. If you are unsure whether a stream is being controlled by a GDI+ Bitmap, just clone the stream anyways, and reset the stream pointer (to prevent inheritance of a random seek position). This fixes all problems.
 
 You should just clone the stream instead using `IStream::Clone`. Then call GdipCreateBitmapFromStream.
