@@ -262,9 +262,9 @@ A: For some unknown reason, GdipCreateBitmapFromStream will ignore the seek poin
 A: Yes. In fact it does several things.
 
 1. Adds **3** references to the stream.
-2. Sets the seek pointer to 4096.
+2. Sets the seek pointer to 4096. If the bitmap is read, the seek pointer will be at the end of the file.
 3. Should the seek position be reset to the beginning, all reads from the bitmap will be completely blank. (You can still read from the stream itself normally).
-4. Requires a call to GdipValidateImage to fully read the image and "free" the stream if you intend to utilize the underlying stream for something else. (probably)
+4. Requires a call to GdipValidateImage to fully read the image and "free" the stream if you intend to utilize the underlying stream for something else. The seek position is always set to the end of the file.
 5. Should never create more than one bitmap on a single underlying stream. (probably)
 6. If you happen to have more than one bitmap on a single underlying stream, you can call GdipCloneImage to eliminate this problem. (probably)
 7. Freeing the stream after creation is perfectly fine.
