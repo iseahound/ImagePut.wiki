@@ -256,3 +256,17 @@ A: For some unknown reason, GdipCreateBitmapFromStream will ignore the seek poin
     DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", image, "ptr*", &pBitmap:=0)
     ComCall(5, image, "uint64", 0, "uint", 1, "uint64*", &current:=0)
     ImagePutWindow(pBitmap, current)
+
+### Q: Does GDI+ control the stream with GdipCreateBitmapFromStream?
+
+A: Yes. In fact it does several things.
+
+1. Adds **3** references to the stream.
+2. Sets the seek pointer to 4096.
+3. Should the seek position be reset to the beginning, all reads from the bitmap will be completely blank. (You can still read from the stream itself normally).
+4. Requires a call to GdipValidateImage to fully read the image and "free" the stream if you intend to utilize the underlying stream for something else. (probably)
+5. Should never create more than one bitmap on a single underlying stream. (probably)
+6. If you happen to have more than one bitmap on a single underlying stream, you can call GdipCloneImage to eliminate this problem. (probably)
+7. Freeing the stream after creation is perfectly fine.
+
+You should just clone the stream instead using `IStream::Clone`. Then call GdipCreateBitmapFromStream.
