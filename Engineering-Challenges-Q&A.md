@@ -289,3 +289,22 @@ A: Yes. To regain the original image data as long as the stream is still alive, 
     hwnd3 := ImagePut.Show(pClone3, "3")
     ; The corrupted image will be blurry. You will have to zoom in to see pixelation.
     MsgBox "Are Images Equal? " (ImageEqual(hwnd1, hwnd2, hwnd3) ? "True" : "False")
+
+Q: Does `CreateStreamOverRandomAccessStream` really return the same stream each time?
+
+A: Yes. The user is responsible for cloning the stream to make it unique. `CreateStreamOverRandomAccessStream` should be renamed `GetStreamFromRandomAccessStream`. 
+
+    #Requires AutoHotkey v2
+    p1 := ImagePutRandomAccessStream("https://picsum.photos/500")
+    p2 := get_RandomAccessStream(p1)
+    p3 := get_RandomAccessStream(p1)
+    MsgBox p2 "`n" p3, "Are the two pointers the same?"
+    ComCall(5, p2, "uint64", 1234, "uint", 1, "uint64*", &current:=0)
+    MsgBox (ComCall(5, p3, "uint64", 0, "uint", 1, "uint64*", &current:=0), current), "seek pointer"
+
+    get_RandomAccessStream(image) {
+        ; Note that the returned stream shares a reference count with the original RandomAccessStream's internal stream.
+        DllCall("ole32\CLSIDFromString", "wstr", "{0000000C-0000-0000-C000-000000000046}", "ptr", CLSID := Buffer(16), "hresult")
+        DllCall("ShCore\CreateStreamOverRandomAccessStream", "ptr", image, "ptr", CLSID, "ptr*", &pStream:=0, "hresult")
+        return pStream
+    }
