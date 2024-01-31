@@ -271,18 +271,18 @@ You should just clone the stream instead using `IStream::Clone`. Then call GdipC
 
 Proof of #6
 
-      #Requires AutoHotkey v2
-      ImagePut.gdiplusstartup()
-      pStream := ImagePutStream("https://picsum.photos/1000.jpg")
-      ImagePutWindow(pStream) ; Original Image
-      DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", &pBitmap1:=0)
-      DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", &pBitmap2:=0) ; Corrupted
-      DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", &pBitmap3:=0) ; Corrupted
-      DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap1, "ptr*", &pClone1:=0)
-      DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap2, "ptr*", &pClone2:=0)
-      DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap3, "ptr*", &pClone3:=0)
-      hwnd1 := ImagePut.Show(pClone1, "1") ; ImagePut.Show() does not clone the bitmap.
-      hwnd2 := ImagePut.Show(pClone2, "2")
-      hwnd3 := ImagePut.Show(pClone3, "3")
-      ; The corrupted image will be blurry. You will have to zoom in to see pixelation.
-      MsgBox "Are Images Equal? " (ImageEqual(hwnd1, hwnd2, hwnd3) ? "True" : "False")
+    #Requires AutoHotkey v2
+    ImagePut.gdiplusstartup()
+    pStream := ImagePutStream("https://picsum.photos/1000.jpg")
+    ImagePutWindow(pStream) ; Original Image
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", &pBitmap1:=0)
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", &pBitmap2:=0) ; Corrupted
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", &pBitmap3:=0) ; Corrupted
+    DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap1, "ptr*", &pClone1:=0)
+    DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap2, "ptr*", &pClone2:=0)
+    DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap3, "ptr*", &pClone3:=0)
+    hwnd1 := ImagePut.Show(pClone1, "1") ; ImagePut.Show() does not clone the bitmap.
+    hwnd2 := ImagePut.Show(pClone2, "2")
+    hwnd3 := ImagePut.Show(pClone3, "3")
+    ; The corrupted image will be blurry. You will have to zoom in to see pixelation.
+    MsgBox "Are Images Equal? " (ImageEqual(hwnd1, hwnd2, hwnd3) ? "True" : "False")
