@@ -195,19 +195,16 @@ Note that the second bitmap is corrupted / blurred. This implies that the first 
 
 A: Each bitmap after the first contains corrupted image data. To regain the original image data as long as the stream is still alive, create a clone of the given bitmap. 
 
-    pStream := ImagePutStream("https://picsum.photos/500")
-    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap1:=0)
-    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap2:=0) ; Corrupted
-    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap3:=0) ; Corrupted
-    DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap, "ptr*", pClone1:=0)
-    DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap, "ptr*", pClone2:=0)
-    DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap, "ptr*", pClone3:=0)
+    ImagePut.gdiplusstartup()
+    pStream := ImagePutStream("https://picsum.photos/1000.jpg")
+    ImagePutWindow(pStream) ; Original Image
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", &pBitmap1:=0)
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", &pBitmap2:=0) ; Corrupted
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", &pBitmap3:=0) ; Corrupted
     ImagePut.Show(pBitmap1, "1") ; ImagePut.Show() does not clone the bitmap.
     ImagePut.Show(pBitmap2, "2")
     ImagePut.Show(pBitmap3, "3")
-    ImagePut.Show(pClone1, "Clone 1")
-    ImagePut.Show(pClone2, "Clone 2")
-    ImagePut.Show(pClone3, "Clone 1")
+    ; The corrupted image will be blurry. You will have to zoom in to see pixelation.
 
 ### Q: Can a DC or a BITMAP be retrieved from a Graphics object?
 
@@ -265,7 +262,7 @@ A: Yes. In fact it does several things.
 2. Sets the seek pointer to 4096. If the bitmap is read, the seek pointer will be at the end of the file.
 3. Should the seek position be reset to the beginning, all reads from the bitmap will be completely blank. (You can still read from the stream itself normally).
 4. Requires a call to GdipValidateImage to fully read the image and "free" the stream if you intend to utilize the underlying stream for something else. The seek position is always set to the end of the file.
-5. Should never create more than one bitmap on a single underlying stream. (probably)
+5. Should never create more than one bitmap on a single underlying stream. Otherwise, only part of the stream will be loaded when all bitmaps are queried at once. Data race.
 6. If you happen to have more than one bitmap on a single underlying stream, you can call GdipCloneImage to eliminate this problem. (probably)
 7. Freeing the stream after creation is perfectly fine.
 8. If you are unsure whether a stream is being controlled by a GDI+ Bitmap, just clone the stream anyways, and reset the stream pointer (to prevent inheritance of a random seek position). This fixes all problems.
