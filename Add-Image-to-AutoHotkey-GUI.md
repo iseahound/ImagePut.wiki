@@ -185,6 +185,8 @@ Finally, here is the code for the dancing GIF above:
 
 ## Bonus: Synchronize Animations
 
+![3 Aqua](https://github.com/iseahound/ImagePut/assets/9779668/7eaee8a0-b469-4b2e-a125-df55610482e3)
+
 To synchronize animations, set the last parameter of `ImageShow` to False. Then, send message `0x8001` to all the frozen windows.
 
     #Requires AutoHotkey v2.0
@@ -206,7 +208,7 @@ To synchronize animations, set the last parameter of `ImageShow` to False. Then,
     height := ImageHeight(image)
 
     ; Must resize the viewable area of the control.
-    display.move(,, width, height)
+    display.move(,, 3*width, height) ; Note: Extend viewable width by 3!!!
 
     ; Use ImagePut to create a child window, and set the parent as the text control.
     image_hwnd1 := ImageShow(image,, [0, 0], 0x40000000 | 0x10000000 | 0x8000000,, display.hwnd, False)
