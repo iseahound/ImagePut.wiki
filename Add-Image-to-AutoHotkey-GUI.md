@@ -48,7 +48,8 @@ Looking closely at ImageShow we see that:
         [0, 0],                  ; Sets the [x, y, w, h] coordinate to top-left 
         0x40000000 | 0x10000000, ; WS_CHILD and WS_VISIBLE (Note: Add WS_DISABLED)
         0x80000,                 ; WS_EX_LAYERED
-        display.hwnd)            ; Sets the GuiControl as the parent
+        display.hwnd             ; Sets the GuiControl as the parent
+        True)                    ; Start Animation?
 
 First, the x, y coordinates must be set to (0, 0) to position at the top-left of the GuiControl. Forgetting to do this would default to the middle of the screen, which would lead to a large offset like (960, 540) on a 1920 × 1080 monitor. 
 
@@ -63,7 +64,7 @@ The `WS_EX_LAYERED` value must be set or ImagePut will forcibly set this value f
 Now we have all the pieces in place for making a better `Gui.AddPicture()` function.
 
     AddImageToControl(image, GuiControl) {
-        return ImageShow(image,, [0, 0], 0x40000000 | 0x10000000,, GuiControl.hwnd)
+        return ImageShow(image,, [0, 0], 0x40000000 | 0x10000000,, GuiControl.hwnd, True)
     }
 
 ## Example #2 - Using a wrapper function to add an Image to the GUI
@@ -181,3 +182,41 @@ Finally, here is the code for the dancing GIF above:
         imagehwnd := ImageShow(Image,, [0, 0], 0x58000000,, MyPic.hwnd)
         MyGui.Show("xCenter y0 AutoSize")  ; Resize the window to match the picture size.
     }
+
+## Bonus: Synchronize Animations
+
+To synchronize animations, set the last parameter of `ImageShow` to False. Then, send message `0x8001` to all the frozen windows.
+
+    #Requires AutoHotkey v2.0
+    #include ImagePut.ahk
+
+    image := FileSelect(,, "Select an image:", "Images (*.bmp; *.dib; *.rle; *.jpg; *.jpeg; *.jpe; *.jfif; *.gif; *.emf; *.wmf; *.tif; *.tiff; *.png; *.ico; *.heic; *.hif; *.webp)")
+
+    ; Make the GUI resizable and not affected by DPI scaling.
+    app := Gui("-DPIScale +Resize")
+
+    ; Sets the image filepath as the window title.
+    app.Title := image
+
+    ; Create a dummy text control to repurpose for ImagePut's functionality.
+    display := app.Add("Text", "xm+0")
+
+    ; Get the width and height.
+    width := ImageWidth(image)
+    height := ImageHeight(image)
+
+    ; Must resize the viewable area of the control.
+    display.move(,, width, height)
+
+    ; Use ImagePut to create a child window, and set the parent as the text control.
+    image_hwnd1 := ImageShow(image,, [0, 0], 0x40000000 | 0x10000000 | 0x8000000,, display.hwnd, False)
+    image_hwnd2 := ImageShow(image,, [width, 0], 0x40000000 | 0x10000000 | 0x8000000,, display.hwnd, False)
+    image_hwnd3 := ImageShow(image,, [2*width, 0], 0x40000000 | 0x10000000 | 0x8000000,, display.hwnd, False)
+
+    ; Show the image
+    app.Show("xCenter y0 AutoSize")
+
+    ; Use PostMessage to asynchronously start playback!
+    PostMessage 0x8001,,,, "ahk_id" image_hwnd1
+    PostMessage 0x8001,,,, "ahk_id" image_hwnd2
+    PostMessage 0x8001,,,, "ahk_id" image_hwnd3
