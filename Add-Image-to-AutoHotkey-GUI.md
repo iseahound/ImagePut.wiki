@@ -187,7 +187,7 @@ Finally, here is the code for the dancing GIF above:
 
 ![3 Aqua](https://github.com/iseahound/ImagePut/assets/9779668/7eaee8a0-b469-4b2e-a125-df55610482e3)
 
-To synchronize animations, set the last parameter of `ImageShow` to False. Then, send message `0x8001` to all the frozen windows.
+To synchronize animations, set the last parameter of `ImageShow` to False. Then, send message `0x8001` to all the frozen image handles.
 
     #Requires AutoHotkey v2.0
     #include ImagePut.ahk
