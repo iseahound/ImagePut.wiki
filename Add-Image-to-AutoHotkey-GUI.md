@@ -45,15 +45,17 @@ Looking closely at ImageShow we see that:
     image_hwnd := ImageShow(
         image,                   ; The input image of any type
         "",                      ; Window Title can never be seen
-        [0, 0],                  ; Sets the [x, y, w, h] coordinate to top-left 
+        [0, 0],                  ; Sets the [x, y, w, h, r] coordinate to top-left. 
         0x40000000 | 0x10000000, ; WS_CHILD and WS_VISIBLE (Note: Add WS_DISABLED := 0x8000000)
         0x80000,                 ; WS_EX_LAYERED
         display.hwnd,            ; Sets the GuiControl as the parent
         True)                    ; Start Animation?
 
-First, the x, y coordinates must be set to (0, 0) to position at the top-left of the GuiControl. Forgetting to do this would default to the middle of the screen, which would lead to a large offset like (960, 540) on a 1920 × 1080 monitor. 
+First, the `x`, `y` coordinates must be set to (0, 0) to position at the top-left of the GuiControl. Forgetting to do this would default to the middle of the screen, which would lead to a large offset like (960, 540) on a 1920 × 1080 monitor. 
 
-An additional desired width or height can be set. You may choose to omit either the width or height to preserve the existing aspect ratio. E.g. `[0,0,100,100]` or `[0,0,"auto",100]` (Specifying `auto` is optional.)
+An additional desired width or height can be set in `w` and `h`. You may choose to omit either the width or height to preserve the existing aspect ratio. E.g. `[0,0,100,100]` or `[0,0,"auto",100]` (Specifying `auto` is optional.)
+
+If a `r` parameter is specified, the `x` and `y` coordinates will be offset relative to that window. For example, `[30, 30, 100, 100, "ahk_class notepad"]` would show the window 30 pixels inside the notepad window.
 
 The window style `WS_CHILD` signals that this is a child window and that there will be a parent parameter passed through. Attempting to pass a parent parameter without setting `WS_CHILD` is probably an error. See [Raymond Chen's blog post](https://devblogs.microsoft.com/oldnewthing/20100315-00/?p=14613) for an explanation on parent vs owner.
 
