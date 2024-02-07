@@ -46,9 +46,9 @@ Looking closely at ImageShow we see that:
         image,                   ; The input image of any type
         "",                      ; Window Title can never be seen
         [0, 0],                  ; Sets the [x, y, w, h] coordinate to top-left 
-        0x40000000 | 0x10000000, ; WS_CHILD and WS_VISIBLE (Note: Add WS_DISABLED)
+        0x40000000 | 0x10000000, ; WS_CHILD and WS_VISIBLE (Note: Add WS_DISABLED := 0x8000000)
         0x80000,                 ; WS_EX_LAYERED
-        display.hwnd             ; Sets the GuiControl as the parent
+        display.hwnd,            ; Sets the GuiControl as the parent
         True)                    ; Start Animation?
 
 First, the x, y coordinates must be set to (0, 0) to position at the top-left of the GuiControl. Forgetting to do this would default to the middle of the screen, which would lead to a large offset like (960, 540) on a 1920 × 1080 monitor. 
