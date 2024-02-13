@@ -180,8 +180,8 @@ Finally, here is the code for the dancing GIF above:
         if imagehwnd
             ImageDestroy(imagehwnd)
         MyGui.Title := Image
-        MyPic.move(,,ImageWidth(Image), ImageHeight(Image))
-        imagehwnd := ImageShow(Image,, [0, 0], 0x58000000,, MyPic.hwnd)
+        imagehwnd := ImageShow(Image,, [0, 0, Width, Height], 0x58000000,, MyPic.hwnd)
+        MyPic.move(,, ImageWidth(imagehwnd), ImageHeight(imagehwnd))
         MyGui.Show("xCenter y0 AutoSize")  ; Resize the window to match the picture size.
     }
 
