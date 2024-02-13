@@ -66,7 +66,7 @@ hwnd := ImageShow("https://picsum.photos/200")
     * ico (read only)
     * heic, hif
     * webp (read only, supports animations)
-    * avif (read only)
+    * avif, avifs (read only)
 * hbitmap
 * hex
 * hicon
