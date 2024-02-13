@@ -58,14 +58,15 @@ hwnd := ImageShow("https://picsum.photos/200")
 * file
     * bmp, dib, rle
     * jpg, jpeg, jpe, jfif
-    * gif
+    * gif (supports animations)
     * emf (read only)
     * wmf (read only)
     * tif, tiff
     * png
     * ico (read only)
     * heic, hif
-    * webp (read only)
+    * webp (read only, supports animations)
+    * avif (read only)
 * hbitmap
 * hex
 * hicon
