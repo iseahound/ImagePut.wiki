@@ -220,12 +220,12 @@ To synchronize animations, set the last parameter of `ImageShow` to False. Then,
     ; Show the image
     app.Show("xCenter y0 AutoSize")
 
-    ; Use PostMessage to asynchronously start playback!
-    PostMessage 0x8001,,,, "ahk_id" image_hwnd1
-    PostMessage 0x8001,,,, "ahk_id" image_hwnd2
-    PostMessage 0x8001,,,, "ahk_id" image_hwnd3
-
     ; Some useful functions.
-    Play() => PostMessage 0x8001,,,, "ahk_id" image_hwnd1
-    Pause() => PostMessage 0x8002,,,, "ahk_id" image_hwnd1
-    Stop() => PostMessage 0x8002, 1,,, "ahk_id" image_hwnd1
+    Play(hwnd) => PostMessage 0x8001,,,, hwnd
+    Pause(hwnd) => PostMessage 0x8002,,,, hwnd
+    Stop(hwnd) => PostMessage 0x8002, 1,,, hwnd
+
+    ; Use PostMessage to asynchronously start playback!
+    Play("ahk_id" image_hwnd1)
+    Play("ahk_id" image_hwnd2)
+    Play("ahk_id" image_hwnd3)
