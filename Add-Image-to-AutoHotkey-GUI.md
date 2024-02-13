@@ -2,7 +2,7 @@ Let's start with the [example](https://www.autohotkey.com/docs/v2/lib/Gui.htm#Ex
 
 ![1](https://github.com/iseahound/ImagePut/assets/9779668/3bee23fe-b482-4027-9a69-ffedd94159c3)
 
-And compare that with ImagePut: [\[code + image\]](https://github.com/iseahound/ImagePut/wiki/Add-Image-to-AutoHotkey-GUI#conclusion) Note: Supports **WEBP** and **HEIC**.
+And compare that with ImagePut: [\[code + image\]](https://github.com/iseahound/ImagePut/wiki/Add-Image-to-AutoHotkey-GUI#conclusion) Note: Supports **WEBP** and **HEIC**. Does not support animated AVIF.
 
 ![Animation](https://github.com/iseahound/ImagePut/assets/9779668/1eaac5e9-6cbe-450d-9684-d2c608817ab4)
 
@@ -224,3 +224,8 @@ To synchronize animations, set the last parameter of `ImageShow` to False. Then,
     PostMessage 0x8001,,,, "ahk_id" image_hwnd1
     PostMessage 0x8001,,,, "ahk_id" image_hwnd2
     PostMessage 0x8001,,,, "ahk_id" image_hwnd3
+
+    ; Some useful functions.
+    Play() => PostMessage 0x8001,,,, "ahk_id" image_hwnd1
+    Pause() => PostMessage 0x8002,,,, "ahk_id" image_hwnd1
+    Stop() => PostMessage 0x8002, 1,,, "ahk_id" image_hwnd1
