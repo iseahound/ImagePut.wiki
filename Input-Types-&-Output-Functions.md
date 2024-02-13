@@ -48,7 +48,7 @@ Sometimes you do want to specify the input type, such as when the input may be a
 * ico (read only)
 * heic, hif
 * webp (read only, supports animations)
-* avif (read only)
+* avif, avifs (read only)
 
 Future: ico, exe, dll
 
