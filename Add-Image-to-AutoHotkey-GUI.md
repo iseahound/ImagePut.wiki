@@ -20,7 +20,7 @@ This example shows the inner workings of how ImagePut can take over an AutoHotke
     #Requires AutoHotkey v2.0
     #include ImagePut.ahk
 
-    image := FileSelect(,, "Select an image:", "Images (*.bmp; *.dib; *.rle; *.jpg; *.jpeg; *.jpe; *.jfif; *.gif; *.emf; *.wmf; *.tif; *.tiff; *.png; *.ico; *.heic; *.hif; *.webp)")
+    image := FileSelect(,, "Select an image:", "Images (*.bmp; *.dib; *.rle; *.jpg; *.jpeg; *.jpe; *.jfif; *.gif; *.emf; *.wmf; *.tif; *.tiff; *.png; *.ico; *.heic; *.hif; *.webp; *avif; *avifs)")
 
     ; Make the GUI resizable and not affected by DPI scaling.
     app := Gui("-DPIScale +Resize")
@@ -76,7 +76,7 @@ Can we make it so that the dummy text box is created as well?
     #Requires AutoHotkey v2.0
     #include ImagePut.ahk
 
-    image := FileSelect(,, "Select an image:", "Images (*.bmp; *.dib; *.rle; *.jpg; *.jpeg; *.jpe; *.jfif; *.gif; *.emf; *.wmf; *.tif; *.tiff; *.png; *.ico; *.heic; *.hif; *.webp)")
+    image := FileSelect(,, "Select an image:", "Images (*.bmp; *.dib; *.rle; *.jpg; *.jpeg; *.jpe; *.jfif; *.gif; *.emf; *.wmf; *.tif; *.tiff; *.png; *.ico; *.heic; *.hif; *.webp; *avif; *avifs)")
 
     ; Make the GUI resizable and not affected by DPI scaling.
     ; Sets the image filepath as the window title.
@@ -127,7 +127,7 @@ Can we do better?
         }
     }
 
-    image := FileSelect(,, "Select an image:", "Images (*.bmp; *.dib; *.rle; *.jpg; *.jpeg; *.jpe; *.jfif; *.gif; *.emf; *.wmf; *.tif; *.tiff; *.png; *.ico; *.heic; *.hif; *.webp)")
+    image := FileSelect(,, "Select an image:", "Images (*.bmp; *.dib; *.rle; *.jpg; *.jpeg; *.jpe; *.jfif; *.gif; *.emf; *.wmf; *.tif; *.tiff; *.png; *.ico; *.heic; *.hif; *.webp; *avif; *avifs)")
 
     ; Make the GUI resizable and not affected by DPI scaling.
     ; Sets the image filepath as the window title.
@@ -163,7 +163,7 @@ Finally, here is the code for the dancing GIF above:
 
     LoadNewImage(*)
     {
-        Image := FileSelect(,, "Select an image:", "Images (*.bmp; *.dib; *.rle; *.jpg; *.jpeg; *.jpe; *.jfif; *.gif; *.emf; *.wmf; *.tif; *.tiff; *.png; *.ico; *.heic; *.hif; *.webp)")
+        Image := FileSelect(,, "Select an image:", "Images (*.bmp; *.dib; *.rle; *.jpg; *.jpeg; *.jpe; *.jfif; *.gif; *.emf; *.wmf; *.tif; *.tiff; *.png; *.ico; *.heic; *.hif; *.webp; *avif; *avifs)")
         if Image = ""
             return
         if (MyRadio.Value)  ; Display image at its actual size.
@@ -194,7 +194,7 @@ To synchronize animations, set the last parameter of `ImageShow` to False. Then,
     #Requires AutoHotkey v2.0
     #include ImagePut.ahk
 
-    image := FileSelect(,, "Select an image:", "Images (*.bmp; *.dib; *.rle; *.jpg; *.jpeg; *.jpe; *.jfif; *.gif; *.emf; *.wmf; *.tif; *.tiff; *.png; *.ico; *.heic; *.hif; *.webp)")
+    image := FileSelect(,, "Select an image:", "Images (*.bmp; *.dib; *.rle; *.jpg; *.jpeg; *.jpe; *.jfif; *.gif; *.emf; *.wmf; *.tif; *.tiff; *.png; *.ico; *.heic; *.hif; *.webp; *avif; *avifs)")
 
     ; Make the GUI resizable and not affected by DPI scaling.
     app := Gui("-DPIScale +Resize")
