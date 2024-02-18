@@ -229,3 +229,8 @@ To synchronize animations, set the last parameter of `ImageShow` to False. Then,
     Play("ahk_id" image_hwnd1)
     Play("ahk_id" image_hwnd2)
     Play("ahk_id" image_hwnd3)
+
+    ; Press F1 to Play, F2 to Pause, and F3 to Stop.
+    F1:: Play("ahk_id" image_hwnd1)
+    F2:: Pause("ahk_id" image_hwnd1)
+    F3:: Stop("ahk_id" image_hwnd1)
