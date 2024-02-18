@@ -224,6 +224,7 @@ To synchronize animations, set the last parameter of `ImageShow` to False. Then,
     Play(hwnd) => PostMessage(0x8001,,,, hwnd)
     Pause(hwnd) => PostMessage(0x8002,,,, hwnd)
     Stop(hwnd) => PostMessage(0x8002, 1,,, hwnd)
+    Restart(hwnd) => PostMessage(0x8001, 1,,, hwnd)
 
     ; Use PostMessage to asynchronously start playback!
     Play("ahk_id" image_hwnd1)
