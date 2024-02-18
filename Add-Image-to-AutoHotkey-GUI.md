@@ -222,9 +222,10 @@ To synchronize animations, set the last parameter of `ImageShow` to False. Then,
 
     ; Some useful functions.
     Play(hwnd) => PostMessage(0x8001,,,, hwnd)
+    Restart(hwnd) => PostMessage(0x8001, 1,,, hwnd)
     Pause(hwnd) => PostMessage(0x8002,,,, hwnd)
     Stop(hwnd) => PostMessage(0x8002, 1,,, hwnd)
-    Restart(hwnd) => PostMessage(0x8001, 1,,, hwnd)
+    PlayPause(hwnd) => PostMessage(0x8003,,,, hwnd)
     IsPlaying(hwnd) => DllCall("GetWindowLong", "ptr", hwnd, "int", 4*A_PtrSize, "ptr")
 
     ; Use PostMessage to asynchronously start playback!
