@@ -308,3 +308,34 @@ A: Yes. The user is responsible for cloning the stream to make it unique. `Creat
         DllCall("ShCore\CreateStreamOverRandomAccessStream", "ptr", image, "ptr", CLSID, "ptr*", &pStream:=0, "hresult")
         return pStream
     }
+
+### Q: If a MemoryStream is cloned, can a handle to its memory be retrieved with `GetHGlobalFromStream`?
+
+A: Surprisingly yes. Only works on Windows 8+ as previous versions did not support `IStream::Clone`.
+
+    ; Create an IStream.
+    pStream := ImagePutStream("cats.jpg")
+
+    ; Get the backing hGlobal from the stream.
+    DllCall("ole32\GetHGlobalFromStream", "ptr", pStream, "uint*", &handle:=0)
+
+    ; Get a pointer and size to the encoded image.
+    ptr := DllCall("GlobalLock", "ptr", handle, "ptr")
+    size := DllCall("GlobalSize", "uint", handle)
+
+    pMemStream := DllCall("shlwapi\SHCreateMemStream", "ptr", ptr, "uint", size, "ptr")
+
+    ; Fails to retrieve a handle to the memory as expected.
+    ; DllCall("ole32\GetHGlobalFromStream", "ptr", pMemStream, "uint*", &handle:=0, "hresult")
+
+    ; Succeeds???
+    pMemStreamClone := StreamToStream(pStream)
+    DllCall("ole32\GetHGlobalFromStream", "ptr", pMemStreamClone, "uint*", &handle:=0, "hresult")
+
+    StreamToStream(image) {
+        ; Creates a new, separate stream. Necessary to separate reference counting through a clone.
+        ComCall(Clone := 13, image, "ptr*", &pStream:=0)
+        ; Ensures that a duplicated stream does not inherit the original seek position.
+        DllCall("shlwapi\IStream_Reset", "ptr", pStream, "hresult")
+        return pStream
+    }
