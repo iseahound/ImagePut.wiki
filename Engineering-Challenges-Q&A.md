@@ -283,12 +283,25 @@ Yet creating a RandomAccessStream over a Stream returns a new RandomAccessStream
     }
 
 
-### Q: How does creating a bitmap from a stream work?
+### Q: What does `GdipCreateBitmapFromStream` actually do?
 
-A: Each created bitmap increments the reference count of the stream by 3. The resulting bitmap is a wrapper around the stream. Image data is only copied on `LockBits` with the read flag set, in addition to being drawn on through a graphics object. When copying image data from the stream to the bitmap's internal buffer, the stream is locked.
+A: Yes. In fact it does several things.
+
+1. Adds **3** references to the stream.
+2. Sets the seek pointer to 4096. If the bitmap is read, the seek pointer will point at the end of the file.
+3. Should the seek position be reset to the beginning, all reads from the bitmap will be completely blank. However, this does not affect generic stream read/writes.
+4. Requires a call to `GdipValidateImage` to fully read the image and "free" the stream if you intend to utilize the underlying stream for something else. The seek position is then set to the end of the file.
+5. Should never create more than one bitmap based on a single stream. Otherwise, only part of the stream will be loaded when all bitmaps are queried at once. Most likely a data race.
+6. If you happen to have more than one bitmap on a single underlying stream, you can call GdipCloneImage to eliminate this problem.
+7. Freeing the stream after bitmap creation is perfectly fine. In fact, that's probably what the extra **3** references are for.
+8. If you are unsure whether a stream is being controlled by a GDI+ Bitmap, just clone the stream anyways, and reset the stream pointer (to prevent the inheritance of a random seek position **#2**). This fixes all problems.
+9. `GdipCreateBitmapFromStream` is a lazy wrapper. Image data is copied when:
+    * `LockBits` wis called with the read flag set
+    * When being drawn on via `pGraphics`
+    * in any other case when the file needs to be read.
 
 
-### Q: Does GdipCreateBitmapFromStream advance the seek pointer?
+### Q: Does GdipCreateBitmapFromStream advance the seek pointer? **(Proof of #2)**
 
 A: For some unknown reason, GdipCreateBitmapFromStream will ignore the seek pointer, and then set the stream to position 4096 without fail.
 
@@ -304,24 +317,10 @@ A: For some unknown reason, GdipCreateBitmapFromStream will ignore the seek poin
     ComCall(5, image, "uint64", 0, "uint", 1, "uint64*", &current:=0)
     ImagePutWindow(pBitmap, current)
 
-### Q: Does GDI+ control the stream with GdipCreateBitmapFromStream?
 
-A: Yes. In fact it does several things.
+### Q: Is it bad to create multiple bitmaps from the same stream? **(Proof of #5)**
 
-1. Adds **3** references to the stream.
-2. Sets the seek pointer to 4096. If the bitmap is read, the seek pointer will point at the end of the file.
-3. Should the seek position be reset to the beginning, all reads from the bitmap will be completely blank. However, this does not affect generic stream read/writes.
-4. Requires a call to GdipValidateImage to fully read the image and "free" the stream if you intend to utilize the underlying stream for something else. The seek position is then set to the end of the file.
-5. Should never create more than one bitmap based on a single stream. Otherwise, only part of the stream will be loaded when all bitmaps are queried at once. Most likely a data race.
-6. If you happen to have more than one bitmap on a single underlying stream, you can call GdipCloneImage to eliminate this problem.
-7. Freeing the stream after bitmap creation is perfectly fine. In fact, that's probably what the extra **3** references are for.
-8. If you are unsure whether a stream is being controlled by a GDI+ Bitmap, just clone the stream anyways, and reset the stream pointer (to prevent inheritance of a random seek position). This fixes all problems.
-
-You should just clone the stream instead using `IStream::Clone`. Then call GdipCreateBitmapFromStream.
-
-### Q: What happens when multiple bitmaps are created from a single stream?
-
-A: Each bitmap after the first contains corrupted image data. **(Proof of #5)**
+A: **Yes, it is wrong.** Each bitmap after the first contains corrupted image data.
 
     #Requires AutoHotkey v2
     ImagePut.gdiplusstartup()
@@ -335,9 +334,10 @@ A: Each bitmap after the first contains corrupted image data. **(Proof of #5)**
     ImagePut.Show(pBitmap3, "3")
     ; The corrupted image will be blurry. You will have to zoom in to see pixelation.
 
-### Q: Can cloning a bitmap fix the problems related to its underlying stream?
 
-A: Yes. To regain the original image data as long as the stream is still alive, create a clone of the given bitmap. **(Proof of #6)**
+### Q: Can cloning a bitmap fix the problems shown above? **(Proof of #6)**
+
+A: **Yes.** Creating a bitmap clone using `GdipCloneImage` is considered to be best practice when dealing with a `pBitmap` of unknown provenance. So long as the backing stream is still alive, a clone of the bitmap will reread the stream and erase corruption.
 
     #Requires AutoHotkey v2
     ImagePut.gdiplusstartup()
