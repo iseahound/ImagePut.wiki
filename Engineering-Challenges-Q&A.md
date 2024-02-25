@@ -366,10 +366,10 @@ A: **Yes.** Creating a bitmap clone using `GdipCloneImage` is considered to be b
 A: Well it happens when multiple bitmaps have been created from a single stream. Lazily, they all try to read the source data at the same time, causing corruption. If clones of the bitmaps are created, and then read at the same time, more corruption may occur.
 
 The below example shows that the original bitmaps remain pristine while their clones are corrupted. I suppose the best practice is to either:
-
 * Create a new stream, and then a bitmap from that fresh stream
 * Or create a new bitmap and immediately validate it.
 
+```
     ImagePut.gdiplusStartup()
     pStream := ImagePutStream("https://picsum.photos/500")
     DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", &pBitmap1:=0)
@@ -388,3 +388,4 @@ The below example shows that the original bitmaps remain pristine while their cl
     ; Otherwise the originals are corrupted.
     MsgBox "Are Images Equal? " (ImageEqual(hwnd4, hwnd5, hwnd6) ? "True" : "False")
     MsgBox "Are Clones Equal? " (ImageEqual(hwnd1, hwnd2, hwnd3) ? "True" : "False")
+```
