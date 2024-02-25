@@ -20,9 +20,7 @@ For a nice 32 base64 and 48 hex string length.
 
 Source: https://stackoverflow.com/questions/2570633/smallest-filesize-for-transparent-single-pixel-image
 
-### Q: What is the smallest image accepted by GDI+?
-
-A: At least when using the `CloneImage` and `CreateBitmapFromScan0` functions, the smallest valid bitmap is 1x1 or else it returns 0 as the pointer.
+## GDI and GDI+
 
 ### Q: Can the mysterious stock bitmap ever be leaked?
 
@@ -31,6 +29,14 @@ A: No. Although it cannot be retrieved via `GetStockObject`, it can be retrieved
     ; Get a pointer to the mysterious stock bitmap.
     ; See: https://devblogs.microsoft.com/oldnewthing/20100416-00/?p=14313
     MsgBox % obm := DllCall("CreateBitmap", "int", 0, "int", 0, "uint", 1, "uint", 1, "ptr", 0, "ptr")
+
+### Q: What is the smallest image accepted by GDI+?
+
+A: At least when using the `CloneImage` and `CreateBitmapFromScan0` functions, the smallest valid bitmap is 1x1 or else it returns 0 as the pointer.
+
+### Q: What is an image and what is a bitmap?
+
+A: Within the context of GDI+, an image is either a metafile or a bitmap. Under the Liskov substitution principle, all image functions work on bitmaps.
 
 ### Q: How to convert between an HBITMAP and a BITMAP with transparency?
 
@@ -58,13 +64,47 @@ Words:
 6) Do the following in order: Create a DIB. Create a Bitmap. Lock the Bitmap and point the output to the DIB. Use Trick #1 - copy the pixels to the DIB, erasing any top-down/bottom-up distinctions. Use Trick #2 - Unlock the bits, which copies the 24-bit pARGB data in a DIB into 32-bit ARGB pixels.
 7) Clean up and return the bitmap.
 
-### Q: What is the distinction between a MemoryStream and a Stream?
 
-A: They are the same until you attempt to call `CreateStreamOnHGlobal` which retrieves the handle (can be locked into a pointer) to the memory that backs the data.
+## Streams
 
-Streams are created by `CreateStreamOnHGlobal`. However, some people will call `GetHGlobalFromStream` on ImagePut stream outputs. To accommodate their expectations, all outputs will always be regular streams that support `GetHGlobalFromStream`.
 
-MemoryStreams are created by `SHCreateMemStream`. MemoryStreams have completely abstracted away the concept of physical memory backing the data. Think of it this way: being able to lock the underlying memory would prevent the stream from being able to grow and reallocate memory if needed. By preventing this unsafe behavior, code now works as it should. All incoming streams are assumed to be MemoryStream inputs and will never be locked to accept as many inputs as possible.
+### Q: What is the distinction between a Stream and a MemoryStream?
+
+A: Streams are created by `CreateStreamOnHGlobal`. MemoryStreams are created by `SHCreateMemStream`. The main difference is that a stream supports `GetHGlobalFromStream`, retrieving a handle to its underlying memory, while a memory stream does not.
+
+See: https://learn.microsoft.com/en-us/windows/win32/api/shlwapi/nf-shlwapi-shcreatememstream
+
+
+### Q: If a MemoryStream is cloned, can a handle to its memory be retrieved with `GetHGlobalFromStream`?
+
+A: Surprisingly yes. Only works on Windows 8+ as previous versions did not support `IStream::Clone`.
+
+    ; Create an IStream.
+    pStream := ImagePutStream("cats.jpg")
+
+    ; Get the backing hGlobal from the stream.
+    DllCall("ole32\GetHGlobalFromStream", "ptr", pStream, "uint*", &handle:=0)
+
+    ; Get a pointer and size to the encoded image.
+    ptr := DllCall("GlobalLock", "ptr", handle, "ptr")
+    size := DllCall("GlobalSize", "uint", handle)
+
+    pMemStream := DllCall("shlwapi\SHCreateMemStream", "ptr", ptr, "uint", size, "ptr")
+
+    ; Fails to retrieve a handle to the memory as expected.
+    ; DllCall("ole32\GetHGlobalFromStream", "ptr", pMemStream, "uint*", &handle:=0, "hresult")
+
+    ; Succeeds???
+    pMemStreamClone := StreamToStream(pStream)
+    DllCall("ole32\GetHGlobalFromStream", "ptr", pMemStreamClone, "uint*", &handle:=0, "hresult")
+
+    StreamToStream(image) {
+        ; Creates a new, separate stream. Necessary to separate reference counting through a clone.
+        ComCall(Clone := 13, image, "ptr*", &pStream:=0)
+        ; Ensures that a duplicated stream does not inherit the original seek position.
+        DllCall("shlwapi\IStream_Reset", "ptr", pStream, "hresult")
+        return pStream
+    }
 
 ### Q: How does reference counting work with Streams and RandomAccessStreams?
 
@@ -129,11 +169,6 @@ Yet creating a RandomAccessStream over a Stream returns a new RandomAccessStream
         return pRandomAccessStream
     }
 
-### Q: What is an image and what is a bitmap?
-
-A: Within the context of GDI+, an image is either a metafile or a bitmap. Under the Liskov substitution principle, all image functions work on bitmaps.
-
-For this project, an image is a base64, stream, clipboard, file, etc. And a bitmap refers to a GDI+ bitmap and a hbitmap to a GDI bitmap. Occasionally the BMP file format which is closely related to an hbitmap may pop up as well.
 
 ### Q: How does creating a bitmap from a stream work?
 
@@ -309,33 +344,3 @@ A: Yes. The user is responsible for cloning the stream to make it unique. `Creat
         return pStream
     }
 
-### Q: If a MemoryStream is cloned, can a handle to its memory be retrieved with `GetHGlobalFromStream`?
-
-A: Surprisingly yes. Only works on Windows 8+ as previous versions did not support `IStream::Clone`.
-
-    ; Create an IStream.
-    pStream := ImagePutStream("cats.jpg")
-
-    ; Get the backing hGlobal from the stream.
-    DllCall("ole32\GetHGlobalFromStream", "ptr", pStream, "uint*", &handle:=0)
-
-    ; Get a pointer and size to the encoded image.
-    ptr := DllCall("GlobalLock", "ptr", handle, "ptr")
-    size := DllCall("GlobalSize", "uint", handle)
-
-    pMemStream := DllCall("shlwapi\SHCreateMemStream", "ptr", ptr, "uint", size, "ptr")
-
-    ; Fails to retrieve a handle to the memory as expected.
-    ; DllCall("ole32\GetHGlobalFromStream", "ptr", pMemStream, "uint*", &handle:=0, "hresult")
-
-    ; Succeeds???
-    pMemStreamClone := StreamToStream(pStream)
-    DllCall("ole32\GetHGlobalFromStream", "ptr", pMemStreamClone, "uint*", &handle:=0, "hresult")
-
-    StreamToStream(image) {
-        ; Creates a new, separate stream. Necessary to separate reference counting through a clone.
-        ComCall(Clone := 13, image, "ptr*", &pStream:=0)
-        ; Ensures that a duplicated stream does not inherit the original seek position.
-        DllCall("shlwapi\IStream_Reset", "ptr", pStream, "hresult")
-        return pStream
-    }
