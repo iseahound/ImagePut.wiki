@@ -47,8 +47,13 @@ Sometimes you do want to specify the input type, such as when the input may be a
 * png
 * ico (read only)
 * heic, hif
-* webp (read only, supports animations)
+* webp (supports animations, read only)
 * avif, avifs (read only)
+
+The following formats are rendered:
+
+* pdf
+* svg
 
 Future: ico, exe, dll
 
