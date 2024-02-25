@@ -345,47 +345,23 @@ A: **Yes, it is wrong.** Each bitmap after the first contains corrupted image da
 A: **Yes.** Creating a bitmap clone using `GdipCloneImage` is considered to be best practice when dealing with a `pBitmap` of unknown provenance. So long as the backing stream is still alive, a clone of the bitmap will reread the stream and erase corruption.
 
     #Requires AutoHotkey v2
-    ImagePut.gdiplusstartup()
-    pStream := ImagePutStream("https://picsum.photos/1000.jpg")
-    ImagePutWindow(pStream) ; Original Image
+    ImagePut.gdiplusStartup()
+    pStream := ImagePutStream("https://picsum.photos/500")
     DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", &pBitmap1:=0)
     DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", &pBitmap2:=0) ; Corrupted
     DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", &pBitmap3:=0) ; Corrupted
+    hwnd1 := ImagePut.Show(pBitmap1, "1") ; ImagePut.Show() does not clone the bitmap.
+    hwnd2 := ImagePut.Show(pBitmap2, "2")
+    hwnd3 := ImagePut.Show(pBitmap3, "3")
     DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap1, "ptr*", &pClone1:=0)
+    DllCall("gdiplus\GdipImageForceValidation", "ptr", pClone1)
     DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap2, "ptr*", &pClone2:=0)
+    DllCall("gdiplus\GdipImageForceValidation", "ptr", pClone2)
     DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap3, "ptr*", &pClone3:=0)
-    hwnd1 := ImagePut.Show(pClone1, "1") ; ImagePut.Show() does not clone the bitmap.
-    hwnd2 := ImagePut.Show(pClone2, "2")
-    hwnd3 := ImagePut.Show(pClone3, "3")
+    DllCall("gdiplus\GdipImageForceValidation", "ptr", pClone3)
+    hwnd4 := ImagePutWindow(pClone1, "Clone 1") ; ImagePut.put_window() does not clone the bitmap.
+    hwnd5 := ImagePutWindow(pClone2, "Clone 2")
+    hwnd6 := ImagePutWindow(pClone3, "Clone 3")
     ; The corrupted image will be blurry. You will have to zoom in to see pixelation.
     MsgBox "Are Images Equal? " (ImageEqual(hwnd1, hwnd2, hwnd3) ? "True" : "False")
-
-
-### Q: Explain the data race that occurs.
-
-A: Well it happens when multiple bitmaps have been created from a single stream. Lazily, they all try to read the source data at the same time, causing corruption. If clones of the bitmaps are created, and then read at the same time, more corruption may occur.
-
-The below example shows that the original bitmaps remain pristine while their clones are corrupted. I suppose the best practice is to either:
-* Create a new stream, and then a bitmap from that fresh stream
-* Or create a new bitmap and immediately validate it.
-
-```
-ImagePut.gdiplusStartup()
-pStream := ImagePutStream("https://picsum.photos/500")
-DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", &pBitmap1:=0)
-DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", &pBitmap2:=0) ; Corrupted
-DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", &pBitmap3:=0) ; Corrupted
-hwnd1 := ImagePut.Show(pBitmap1, "1") ; ImagePut.Show() does not clone the bitmap.
-hwnd2 := ImagePut.Show(pBitmap2, "2")
-hwnd3 := ImagePut.Show(pBitmap3, "3")
-DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap1, "ptr*", &pClone1:=0)
-DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap2, "ptr*", &pClone2:=0)
-DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap3, "ptr*", &pClone3:=0)
-hwnd4 := ImagePutWindow(pClone1, "Clone 1") ; ImagePut.put_window() does not clone the bitmap.
-hwnd5 := ImagePutWindow(pClone2, "Clone 2")
-hwnd6 := ImagePutWindow(pClone3, "Clone 3")
-; This here is pretty interesting. If you put ImagePut.show() below cloneimage, then clone image is corrupted.
-; Otherwise the originals are corrupted.
-MsgBox "Are Images Equal? " (ImageEqual(hwnd4, hwnd5, hwnd6) ? "True" : "False")
-MsgBox "Are Clones Equal? " (ImageEqual(hwnd1, hwnd2, hwnd3) ? "True" : "False")
-```
+    MsgBox "Are Clones Equal? " (ImageEqual(hwnd4, hwnd5, hwnd6) ? "True" : "False")
