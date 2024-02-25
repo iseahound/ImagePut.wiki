@@ -356,9 +356,9 @@ A: **Yes.** Creating a bitmap clone using `GdipCloneImage` is considered to be b
     DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap1, "ptr*", &pClone1:=0)
     DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap2, "ptr*", &pClone2:=0)
     DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap3, "ptr*", &pClone3:=0)
-    hwnd4 := ImagePutWindow(pClone1, "Clone 1") ; ImagePut.put_window() does not clone the bitmap.
-    hwnd5 := ImagePutWindow(pClone2, "Clone 2")
-    hwnd6 := ImagePutWindow(pClone3, "Clone 3")
+    hwnd4 := ImagePut.Show(pClone1, "Clone 1") ; ImagePut.put_window() does not clone the bitmap.
+    hwnd5 := ImagePut.Show(pClone2, "Clone 2")
+    hwnd6 := ImagePut.Show(pClone3, "Clone 3")
     ; The corrupted image will be blurry. You will have to zoom in to see pixelation.
     MsgBox "Are Images Equal? " (ImageEqual(hwnd1, hwnd2, hwnd3) ? "True" : "False")
     MsgBox "Are Clones Equal? " (ImageEqual(hwnd4, hwnd5, hwnd6) ? "True" : "False")
