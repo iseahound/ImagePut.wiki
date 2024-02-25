@@ -25,7 +25,7 @@ For a nice 32 base64 and 48 hex string length.
 Source: https://stackoverflow.com/questions/2570633/smallest-filesize-for-transparent-single-pixel-image
 
 
-## Q: What are the best practices for dealing with bitmaps and streams?
+### Q: What are the best practices for dealing with bitmaps and streams?
 
 A: TL;DR Always clone your stream (you don't know what might be controlling it), and always clone your GDI+ bitmap (you don't know if its corrupted or not)
 
