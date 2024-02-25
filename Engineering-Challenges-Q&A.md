@@ -359,3 +359,23 @@ A: **Yes.** Creating a bitmap clone using `GdipCloneImage` is considered to be b
     hwnd3 := ImagePut.Show(pClone3, "3")
     ; The corrupted image will be blurry. You will have to zoom in to see pixelation.
     MsgBox "Are Images Equal? " (ImageEqual(hwnd1, hwnd2, hwnd3) ? "True" : "False")
+
+
+    ImagePut.gdiplusStartup()
+    pStream := ImagePutStream("https://picsum.photos/500")
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", &pBitmap1:=0)
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", &pBitmap2:=0) ; Corrupted
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", &pBitmap3:=0) ; Corrupted
+    hwnd1 := ImagePut.Show(pBitmap1, "1") ; ImagePut.Show() does not clone the bitmap.
+    hwnd2 := ImagePut.Show(pBitmap2, "2")
+    hwnd3 := ImagePut.Show(pBitmap3, "3")
+    DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap1, "ptr*", &pClone1:=0)
+    DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap2, "ptr*", &pClone2:=0)
+    DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap3, "ptr*", &pClone3:=0)
+    hwnd4 := ImagePutWindow(pClone1, "Clone 1") ; ImagePut.put_window() does not clone the bitmap.
+    hwnd5 := ImagePutWindow(pClone2, "Clone 2")
+    hwnd6 := ImagePutWindow(pClone3, "Clone 3")
+    ; This here is pretty interesting. If you put ImagePut.show() below cloneimage, then clone image is corrupted.
+    ; Otherwise the originals are corrupted.
+    MsgBox "Are Images Equal? " (ImageEqual(hwnd1, hwnd2, hwnd3) ? "True" : "False")
+    MsgBox "Are Clones Equal? " (ImageEqual(hwnd1, hwnd2, hwnd3) ? "True" : "False")
