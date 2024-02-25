@@ -24,6 +24,12 @@ For a nice 32 base64 and 48 hex string length.
 
 Source: https://stackoverflow.com/questions/2570633/smallest-filesize-for-transparent-single-pixel-image
 
+
+## Q: What are the best practices for dealing with bitmaps and streams?
+
+A: TL;DR Always clone your stream (you don't know what might be controlling it), and always clone your GDI+ bitmap (you don't know if its corrupted or not)
+
+
 ## GDI
 
 
@@ -294,12 +300,11 @@ A: Yes. In fact it does several things.
 5. Should never create more than one bitmap based on a single stream. Otherwise, only part of the stream will be loaded when all bitmaps are queried at once. Most likely a data race.
 6. If you happen to have more than one bitmap on a single underlying stream, you can call GdipCloneImage to eliminate this problem.
 7. Freeing the stream after bitmap creation is perfectly fine. In fact, that's probably what the extra **3** references are for.
-8. If you are unsure whether a stream is being controlled by a GDI+ Bitmap, just clone the stream anyways, and reset the stream pointer (to prevent the inheritance of a random seek position **#2**). This fixes all problems.
+8. If you are unsure whether a stream is being controlled by a GDI+ Bitmap, just clone the stream anyways, and reset the stream pointer (to prevent the inheritance of a random seek position **#2**). Use `IStream::Clone`. Then call GdipCreateBitmapFromStream.
 9. `GdipCreateBitmapFromStream` is a lazy wrapper. Image data is copied when:
     * `LockBits` wis called with the read flag set
     * When being drawn on via `pGraphics`
     * in any other case when the file needs to be read.
-
 
 ### Q: Does GdipCreateBitmapFromStream advance the seek pointer? **(Proof of #2)**
 
