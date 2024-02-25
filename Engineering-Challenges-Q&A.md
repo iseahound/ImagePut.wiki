@@ -354,11 +354,8 @@ A: **Yes.** Creating a bitmap clone using `GdipCloneImage` is considered to be b
     hwnd2 := ImagePut.Show(pBitmap2, "2")
     hwnd3 := ImagePut.Show(pBitmap3, "3")
     DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap1, "ptr*", &pClone1:=0)
-    DllCall("gdiplus\GdipImageForceValidation", "ptr", pClone1)
     DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap2, "ptr*", &pClone2:=0)
-    DllCall("gdiplus\GdipImageForceValidation", "ptr", pClone2)
     DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap3, "ptr*", &pClone3:=0)
-    DllCall("gdiplus\GdipImageForceValidation", "ptr", pClone3)
     hwnd4 := ImagePutWindow(pClone1, "Clone 1") ; ImagePut.put_window() does not clone the bitmap.
     hwnd5 := ImagePutWindow(pClone2, "Clone 2")
     hwnd6 := ImagePutWindow(pClone3, "Clone 3")
