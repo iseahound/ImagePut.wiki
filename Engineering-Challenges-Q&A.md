@@ -1,6 +1,6 @@
 ## Challenges encountered when developing ImagePut
 
-### Q: Why does the following regex `([a])+` fail for long strings? 
+### Q: Why does the following regex `([a])+` fail for long strings?
 
 A: I don't know. AutoHotkey hates the 1+ operation and will only permit it for short input strings. As a workaround, use the Kleene star (possessive) `([a]{2})*+`. instead. The counter bracket is irrelevant, `([a][a])+` would fail also. This workaround is used in the detection of hexadecimal and base64 strings.
 
@@ -22,7 +22,7 @@ Source: https://stackoverflow.com/questions/2570633/smallest-filesize-for-transp
 
 ### Q: What is the smallest image accepted by GDI+?
 
-A: At least when using the `CloneImage` and `CreateBitmapFromScan0` functions, the smallest valid bitmap is 1x1 or else it returns 0 as the pointer. 
+A: At least when using the `CloneImage` and `CreateBitmapFromScan0` functions, the smallest valid bitmap is 1x1 or else it returns 0 as the pointer.
 
 ### Q: Can the mysterious stock bitmap ever be leaked?
 
@@ -62,13 +62,13 @@ Words:
 
 A: They are the same until you attempt to call `CreateStreamOnHGlobal` which retrieves the handle (can be locked into a pointer) to the memory that backs the data.
 
-Streams are created by `CreateStreamOnHGlobal`. However, some people will call `GetHGlobalFromStream` on ImagePut stream outputs. To accommodate their expectations, all outputs will always be regular streams that support `GetHGlobalFromStream`. 
+Streams are created by `CreateStreamOnHGlobal`. However, some people will call `GetHGlobalFromStream` on ImagePut stream outputs. To accommodate their expectations, all outputs will always be regular streams that support `GetHGlobalFromStream`.
 
 MemoryStreams are created by `SHCreateMemStream`. MemoryStreams have completely abstracted away the concept of physical memory backing the data. Think of it this way: being able to lock the underlying memory would prevent the stream from being able to grow and reallocate memory if needed. By preventing this unsafe behavior, code now works as it should. All incoming streams are assumed to be MemoryStream inputs and will never be locked to accept as many inputs as possible.
 
 ### Q: How does reference counting work with Streams and RandomAccessStreams?
 
-A: A RandomAccessStream is always created over a Stream despite any attempt to imply otherwise. So, when creating a Stream from a RandomAccessStream, the internal stream is returned. As such, this internal stream always starts with a reference count of 2, 1 for the RandomAccessStream, and another for itself. 
+A: A RandomAccessStream is always created over a Stream despite any attempt to imply otherwise. So, when creating a Stream from a RandomAccessStream, the internal stream is returned. As such, this internal stream always starts with a reference count of 2, 1 for the RandomAccessStream, and another for itself.
 
 Note how the second stream has a reference count of +1 the first stream. They are the same stream!
 
@@ -100,7 +100,7 @@ Note how the second stream has a reference count of +1 the first stream. They ar
 Yet creating a RandomAccessStream over a Stream returns a new RandomAccessStream each time! Each RandomAccessStream starts with a reference count of 1.
 
     p1 := ImagePutStream("https://picsum.photos/500")
-    MsgBox % "pStream References: " GetRefCount(p1) ; Displays 1. 
+    MsgBox % "pStream References: " GetRefCount(p1) ; Displays 1.
 
     p2 := set_RandomAccessStream(p1)
     ObjAddRef(p2)
@@ -108,10 +108,10 @@ Yet creating a RandomAccessStream over a Stream returns a new RandomAccessStream
     ObjAddRef(p2)
     ObjAddRef(p2)
     ObjAddRef(p2)
-    MsgBox % "First pRandomAccessStream References: " GetRefCount(p2) ; Displays 6. 
+    MsgBox % "First pRandomAccessStream References: " GetRefCount(p2) ; Displays 6.
 
     p3 := set_RandomAccessStream(p1)
-    MsgBox % "Second pRandomAccessStream References: " GetRefCount(p3) ; Displays 1. 
+    MsgBox % "Second pRandomAccessStream References: " GetRefCount(p3) ; Displays 1.
 
     GetRefCount(p) {
         ObjAddRef(p)
@@ -131,13 +131,13 @@ Yet creating a RandomAccessStream over a Stream returns a new RandomAccessStream
 
 ### Q: What is an image and what is a bitmap?
 
-A: Within the context of GDI+, an image is either a metafile or a bitmap. Under the Liskov substitution principle, all image functions work on bitmaps. 
+A: Within the context of GDI+, an image is either a metafile or a bitmap. Under the Liskov substitution principle, all image functions work on bitmaps.
 
-For this project, an image is a base64, stream, clipboard, file, etc. And a bitmap refers to a GDI+ bitmap and a hbitmap to a GDI bitmap. Occasionally the BMP file format which is closely related to an hbitmap may pop up as well.  
+For this project, an image is a base64, stream, clipboard, file, etc. And a bitmap refers to a GDI+ bitmap and a hbitmap to a GDI bitmap. Occasionally the BMP file format which is closely related to an hbitmap may pop up as well.
 
 ### Q: How does creating a bitmap from a stream work?
 
-A: Each created bitmap increments the reference count of the stream by 3. The resulting bitmap is a wrapper around the stream. Image data is only copied on `LockBits` with the read flag set, in addition to being drawn on through a graphics object. When copying image data from the stream to the bitmap's internal buffer, the stream is locked. 
+A: Each created bitmap increments the reference count of the stream by 3. The resulting bitmap is a wrapper around the stream. Image data is only copied on `LockBits` with the read flag set, in addition to being drawn on through a graphics object. When copying image data from the stream to the bitmap's internal buffer, the stream is locked.
 
 ### Q: How to clone a bitmap?
 
@@ -145,7 +145,7 @@ A: Call `CloneImageArea` on the bitmap to preserve the original image pixel form
 
 ### Q: Can I clone a bitmap clone?
 
-A: Yes! In fact, clones of clones reference the original. 
+A: Yes! In fact, clones of clones reference the original.
 
     pStream := ImagePutStream("https://picsum.photos/500")
     DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap1:=0)
@@ -166,11 +166,11 @@ A: Yes! This isn't C#, where there is a lock on the original bitmap.
 
 ### Q: How to push image data into a bitmap?
 
-A: Call `GdipImageForceValidation` immediately after bitmap creation. This operation fails silently if not called immediately following bitmap creation. 
+A: Call `GdipImageForceValidation` immediately after bitmap creation. This operation fails silently if not called immediately following bitmap creation.
 
-The following code will fail silently. All `DllCall`s return 0 indicating success. This outcome will not change even if sleeps are added between lines, or asynchronous non-blocking timers are used. 
+The following code will fail silently. All `DllCall`s return 0 indicating success. This outcome will not change even if sleeps are added between lines, or asynchronous non-blocking timers are used.
 
-    ; Incorrect code. 
+    ; Incorrect code.
     pStream := ImagePutStream("https://picsum.photos/500")
     DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap1:=0)
     DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap2:=0)
@@ -193,12 +193,21 @@ Note that the second bitmap is corrupted / blurred. This implies that the first 
 
 ### Q: Can a DC or a BITMAP be retrieved from a Graphics object?
 
-A: Yes, but they will be write-only as a graphics object is write-only. Any drawn pixels cannot be retrieved. 
+A: Yes, but they will be write-only as a graphics object is write-only. Any drawn pixels cannot be retrieved.
 
-For a special case where this is not true, I believe that if you already have access to the device context, then create a graphics object on top of it, and retrieve the device context from the graphics object, the two handles to the device context should be identical. This becomes a mechanism whereby passing the graphics object is equivalent to passing the device context itself. This can be done by calling the following functions in order: CreateCompatibleDC, CreateDIBSection (hbm), and SelectObject to put the hbm on the hdc. In other words, passing a `pGraphics` from the hdc or just the `hdc` (and creating a pGraphics later) is the same thing. 
-    
+For a special case where this is not true, I believe that if you already have access to the device context, then create a graphics object on top of it, and retrieve the device context from the graphics object, the two handles to the device context should be identical. This becomes a mechanism whereby passing the graphics object is equivalent to passing the device context itself. This can be done by calling the following functions in order: CreateCompatibleDC, CreateDIBSection (hbm), and SelectObject to put the hbm on the hdc. In other words, passing a `pGraphics` from the hdc or just the `hdc` (and creating a pGraphics later) is the same thing.
+
 
 ### Q: Is the fastest way to load a file SHCreateStreamOnFileEx?
+
+A: No! In order of fastest to slowest:
+
+1. GlobalAlloc and CreateStreamOnHGlobal.
+2. SHCreateStreamOnFileEx
+3. GdipLoadImageFromFile
+4. GdipCreateBitmapFromFile
+
+#4 was rather surprising!
 
     from_file(filepath) {
         DllCall("shlwapi\SHCreateStreamOnFileEx"
@@ -213,15 +222,6 @@ For a special case where this is not true, I believe that if you already have ac
         ObjRelease(pFileStream)
         return pBitmap
     }
-
-A: No! In order of fastest to slowest:
-
-1. GlobalAlloc and CreateStreamOnHGlobal.
-2. SHCreateStreamOnFileEx
-3. GdipLoadImageFromFile
-4. GdipCreateBitmapFromFile
-
-#4 was rather surprising!
 
 ### Q: Does GdipCreateBitmapFromStream advance the seek pointer?
 
@@ -292,7 +292,7 @@ A: Yes. To regain the original image data as long as the stream is still alive, 
 
 ### Q: Does `CreateStreamOverRandomAccessStream` really return the same stream each time?
 
-A: Yes. The user is responsible for cloning the stream to make it unique. `CreateStreamOverRandomAccessStream` should be renamed `GetStreamFromRandomAccessStream`. 
+A: Yes. The user is responsible for cloning the stream to make it unique. `CreateStreamOverRandomAccessStream` should be renamed `GetStreamFromRandomAccessStream`.
 
     #Requires AutoHotkey v2
     p1 := ImagePutRandomAccessStream("https://picsum.photos/500")
