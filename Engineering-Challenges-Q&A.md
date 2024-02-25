@@ -1,8 +1,12 @@
-## Challenges encountered when developing ImagePut
+# Challenges encountered when developing ImagePut
+
+## General Questions
+
 
 ### Q: Why does the following regex `([a])+` fail for long strings?
 
 A: I don't know. AutoHotkey hates the 1+ operation and will only permit it for short input strings. As a workaround, use the Kleene star (possessive) `([a]{2})*+`. instead. The counter bracket is irrelevant, `([a][a])+` would fail also. This workaround is used in the detection of hexadecimal and base64 strings.
+
 
 ### Q: What is the shortest possible image encoded into base64 and hex?
 
@@ -20,7 +24,8 @@ For a nice 32 base64 and 48 hex string length.
 
 Source: https://stackoverflow.com/questions/2570633/smallest-filesize-for-transparent-single-pixel-image
 
-## GDI and GDI+
+## GDI
+
 
 ### Q: Can the mysterious stock bitmap ever be leaked?
 
@@ -30,13 +35,74 @@ A: No. Although it cannot be retrieved via `GetStockObject`, it can be retrieved
     ; See: https://devblogs.microsoft.com/oldnewthing/20100416-00/?p=14313
     MsgBox % obm := DllCall("CreateBitmap", "int", 0, "int", 0, "uint", 1, "uint", 1, "ptr", 0, "ptr")
 
+## GDI+
+
+
 ### Q: What is the smallest image accepted by GDI+?
 
 A: At least when using the `CloneImage` and `CreateBitmapFromScan0` functions, the smallest valid bitmap is 1x1 or else it returns 0 as the pointer.
 
+
 ### Q: What is an image and what is a bitmap?
 
 A: Within the context of GDI+, an image is either a metafile or a bitmap. Under the Liskov substitution principle, all image functions work on bitmaps.
+
+
+### Q: Can a DC or a BITMAP be retrieved from a Graphics object?
+
+A: Yes, but they will be write-only as a graphics object is write-only. Any drawn pixels cannot be retrieved.
+
+For a special case where this is not true, I believe that if you already have access to the device context, then create a graphics object on top of it, and retrieve the device context from the graphics object, the two handles to the device context should be identical. This becomes a mechanism whereby passing the graphics object is equivalent to passing the device context itself. This can be done by calling the following functions in order: CreateCompatibleDC, CreateDIBSection (hbm), and SelectObject to put the hbm on the hdc. In other words, passing a `pGraphics` from the hdc or just the `hdc` (and creating a pGraphics later) is the same thing.
+
+
+### Q: How to clone a bitmap?
+
+A: Call `CloneImageArea` on the bitmap to preserve the original image pixel format. Note that cloning creates a wrapper. See: https://stackoverflow.com/a/13935966
+
+
+### Q: Can I clone a bitmap clone?
+
+A: Yes! In fact, clones of clones reference the original backing source such as a stream.
+
+
+### Q: Can the original bitmap be deleted before the clone?
+
+A: Yes! This isn't C#, where there is a lock on the original bitmap.
+
+    ImagePut.gdiplusStartup()
+    DllCall("gdiplus\GdipCreateBitmapFromFile", "wstr", "cats.jpg", "ptr*", pBitmap:=0)
+    DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap, "ptr*", pBitmapClone:=0)
+    DllCall("gdiplus\GdipDisposeImage", "ptr", pBitmap)
+    ImagePut.Show(pBitmapClone)
+
+
+### Q: Can image pixels be immediately loaded into a bitmap? (non-lazy operation)
+
+A: Call `GdipImageForceValidation` immediately after bitmap creation. This operation fails silently if not called immediately following bitmap creation.
+
+The following code will fail silently. All `DllCall`s return 0 indicating success. This outcome will not change even if sleeps are added between lines, or asynchronous non-blocking timers are used.
+
+    ; Incorrect code.
+    pStream := ImagePutStream("https://picsum.photos/500")
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap1:=0)
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap2:=0)
+    DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap1)
+    DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap2)
+    ImagePut.Show(pBitmap1, "1") ; ImagePut.Show() does not clone the bitmap.
+    ImagePut.Show(pBitmap2, "2") ; This image is corrupted or blurred.
+
+Correct. Validation must be collated to each creation of the bitmap.
+
+    pStream := ImagePutStream("https://picsum.photos/500")
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap1:=0)
+    DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap1)
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap2:=0)
+    DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap2)
+    ImagePut.Show(pBitmap1, "1") ; ImagePut.Show() does not clone the bitmap.
+    ImagePut.Show(pBitmap2, "2")
+
+Note that the second bitmap is corrupted / blurred. This implies that the first bitmap has the superior lock (?). It is unknown why the first bitmap is not corrupted, as I expected. (The use of ImagePut.Show() over ImagePutShow() bypasses the use of `CloneImage` on the input bitmap.)
+
 
 ### Q: How to convert between an HBITMAP and a BITMAP with transparency?
 
@@ -66,6 +132,32 @@ Words:
 
 
 ## Streams
+
+
+### Q: Is the fastest way to load a file SHCreateStreamOnFileEx?
+
+A: No! In order of fastest to slowest:
+
+1. GlobalAlloc and CreateStreamOnHGlobal.
+2. SHCreateStreamOnFileEx
+3. GdipLoadImageFromFile
+4. GdipCreateBitmapFromFile
+
+#4 was rather surprising!
+
+    from_file(filepath) {
+        DllCall("shlwapi\SHCreateStreamOnFileEx"
+                    ,   "wstr", filepath
+                    ,   "uint", 0               ; STGM_READ | STGM_FAILIFTHERE
+                    ,   "uint", 0x80            ; FILE_ATTRIBUTE_NORMAL
+                    ,    "int", False           ; fCreate should be False to open the file.
+                    ,    "ptr", 0               ; pstmTemplate (reserved)
+                    ,   "ptr*", pFileStream:=0
+                    ,   "uint")
+        DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pFileStream, "ptr*", pBitmap:=0)
+        ObjRelease(pFileStream)
+        return pBitmap
+    }
 
 
 ### Q: What is the distinction between a Stream and a MemoryStream?
@@ -105,6 +197,27 @@ A: Surprisingly yes. Only works on Windows 8+ as previous versions did not suppo
         DllCall("shlwapi\IStream_Reset", "ptr", pStream, "hresult")
         return pStream
     }
+
+
+### Q: Does `CreateStreamOverRandomAccessStream` really return the same stream each time?
+
+A: Yes. The user is responsible for cloning the stream to make it unique. `CreateStreamOverRandomAccessStream` should be renamed `GetStreamFromRandomAccessStream`.
+
+    #Requires AutoHotkey v2
+    p1 := ImagePutRandomAccessStream("https://picsum.photos/500")
+    p2 := get_RandomAccessStream(p1)
+    p3 := get_RandomAccessStream(p1)
+    MsgBox p2 "`n" p3, "Are the two pointers the same?"
+    ComCall(5, p2, "uint64", 1234, "uint", 1, "uint64*", &current:=0)
+    MsgBox (ComCall(5, p3, "uint64", 0, "uint", 1, "uint64*", &current:=0), current), "seek pointer"
+
+    get_RandomAccessStream(image) {
+        ; Note that the returned stream shares a reference count with the original RandomAccessStream's internal stream.
+        DllCall("ole32\CLSIDFromString", "wstr", "{0000000C-0000-0000-C000-000000000046}", "ptr", CLSID := Buffer(16), "hresult")
+        DllCall("ShCore\CreateStreamOverRandomAccessStream", "ptr", image, "ptr", CLSID, "ptr*", &pStream:=0, "hresult")
+        return pStream
+    }
+
 
 ### Q: How does reference counting work with Streams and RandomAccessStreams?
 
@@ -174,89 +287,6 @@ Yet creating a RandomAccessStream over a Stream returns a new RandomAccessStream
 
 A: Each created bitmap increments the reference count of the stream by 3. The resulting bitmap is a wrapper around the stream. Image data is only copied on `LockBits` with the read flag set, in addition to being drawn on through a graphics object. When copying image data from the stream to the bitmap's internal buffer, the stream is locked.
 
-### Q: How to clone a bitmap?
-
-A: Call `CloneImageArea` on the bitmap to preserve the original image pixel format. Note that cloning creates a wrapper. See: https://stackoverflow.com/a/13935966
-
-### Q: Can I clone a bitmap clone?
-
-A: Yes! In fact, clones of clones reference the original.
-
-    pStream := ImagePutStream("https://picsum.photos/500")
-    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap1:=0)
-    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap2:=0)
-    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap3:=0)
-
-Although the 3 bitmaps above are not equal, you can clone them, and they will somehow reference the original stream.
-
-### Q: Can the original bitmap be deleted before the clone?
-
-A: Yes! This isn't C#, where there is a lock on the original bitmap.
-
-    ImagePut.gdiplusStartup()
-    DllCall("gdiplus\GdipCreateBitmapFromFile", "wstr", "cats.jpg", "ptr*", pBitmap:=0)
-    DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap, "ptr*", pBitmapClone:=0)
-    DllCall("gdiplus\GdipDisposeImage", "ptr", pBitmap)
-    ImagePut.Show(pBitmapClone)
-
-### Q: How to push image data into a bitmap?
-
-A: Call `GdipImageForceValidation` immediately after bitmap creation. This operation fails silently if not called immediately following bitmap creation.
-
-The following code will fail silently. All `DllCall`s return 0 indicating success. This outcome will not change even if sleeps are added between lines, or asynchronous non-blocking timers are used.
-
-    ; Incorrect code.
-    pStream := ImagePutStream("https://picsum.photos/500")
-    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap1:=0)
-    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap2:=0)
-    DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap1)
-    DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap2)
-    ImagePut.Show(pBitmap1, "1") ; ImagePut.Show() does not clone the bitmap.
-    ImagePut.Show(pBitmap2, "2") ; This image is corrupted or blurred.
-
-Correct. Validation must be collated to each creation of the bitmap.
-
-    pStream := ImagePutStream("https://picsum.photos/500")
-    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap1:=0)
-    DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap1)
-    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap2:=0)
-    DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap2)
-    ImagePut.Show(pBitmap1, "1") ; ImagePut.Show() does not clone the bitmap.
-    ImagePut.Show(pBitmap2, "2")
-
-Note that the second bitmap is corrupted / blurred. This implies that the first bitmap has the superior lock (?). It is unknown why the first bitmap is not corrupted, as I expected. (The use of ImagePut.Show() over ImagePutShow() bypasses the use of `CloneImage` on the input bitmap.)
-
-### Q: Can a DC or a BITMAP be retrieved from a Graphics object?
-
-A: Yes, but they will be write-only as a graphics object is write-only. Any drawn pixels cannot be retrieved.
-
-For a special case where this is not true, I believe that if you already have access to the device context, then create a graphics object on top of it, and retrieve the device context from the graphics object, the two handles to the device context should be identical. This becomes a mechanism whereby passing the graphics object is equivalent to passing the device context itself. This can be done by calling the following functions in order: CreateCompatibleDC, CreateDIBSection (hbm), and SelectObject to put the hbm on the hdc. In other words, passing a `pGraphics` from the hdc or just the `hdc` (and creating a pGraphics later) is the same thing.
-
-
-### Q: Is the fastest way to load a file SHCreateStreamOnFileEx?
-
-A: No! In order of fastest to slowest:
-
-1. GlobalAlloc and CreateStreamOnHGlobal.
-2. SHCreateStreamOnFileEx
-3. GdipLoadImageFromFile
-4. GdipCreateBitmapFromFile
-
-#4 was rather surprising!
-
-    from_file(filepath) {
-        DllCall("shlwapi\SHCreateStreamOnFileEx"
-                    ,   "wstr", filepath
-                    ,   "uint", 0               ; STGM_READ | STGM_FAILIFTHERE
-                    ,   "uint", 0x80            ; FILE_ATTRIBUTE_NORMAL
-                    ,    "int", False           ; fCreate should be False to open the file.
-                    ,    "ptr", 0               ; pstmTemplate (reserved)
-                    ,   "ptr*", pFileStream:=0
-                    ,   "uint")
-        DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pFileStream, "ptr*", pBitmap:=0)
-        ObjRelease(pFileStream)
-        return pBitmap
-    }
 
 ### Q: Does GdipCreateBitmapFromStream advance the seek pointer?
 
@@ -324,23 +354,3 @@ A: Yes. To regain the original image data as long as the stream is still alive, 
     hwnd3 := ImagePut.Show(pClone3, "3")
     ; The corrupted image will be blurry. You will have to zoom in to see pixelation.
     MsgBox "Are Images Equal? " (ImageEqual(hwnd1, hwnd2, hwnd3) ? "True" : "False")
-
-### Q: Does `CreateStreamOverRandomAccessStream` really return the same stream each time?
-
-A: Yes. The user is responsible for cloning the stream to make it unique. `CreateStreamOverRandomAccessStream` should be renamed `GetStreamFromRandomAccessStream`.
-
-    #Requires AutoHotkey v2
-    p1 := ImagePutRandomAccessStream("https://picsum.photos/500")
-    p2 := get_RandomAccessStream(p1)
-    p3 := get_RandomAccessStream(p1)
-    MsgBox p2 "`n" p3, "Are the two pointers the same?"
-    ComCall(5, p2, "uint64", 1234, "uint", 1, "uint64*", &current:=0)
-    MsgBox (ComCall(5, p3, "uint64", 0, "uint", 1, "uint64*", &current:=0), current), "seek pointer"
-
-    get_RandomAccessStream(image) {
-        ; Note that the returned stream shares a reference count with the original RandomAccessStream's internal stream.
-        DllCall("ole32\CLSIDFromString", "wstr", "{0000000C-0000-0000-C000-000000000046}", "ptr", CLSID := Buffer(16), "hresult")
-        DllCall("ShCore\CreateStreamOverRandomAccessStream", "ptr", image, "ptr", CLSID, "ptr*", &pStream:=0, "hresult")
-        return pStream
-    }
-
