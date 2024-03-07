@@ -69,16 +69,13 @@ hwnd := ImageShow("https://picsum.photos/200")
     * avif, avifs (read only)
 * hbitmap
 * hex
-* hicon
+* hicon / hcursor
 * hwnd
 * monitor
 * object
     * `.pBitmap`
     * `.hwnd`
     * `.ptr`
-* pdf
-    * file
-    * url
 * randomaccessstream
 * screenshot
     * `[x, y, w, h]`
