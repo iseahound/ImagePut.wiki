@@ -164,7 +164,7 @@ Search for multiple colors where each color channel has its own variation.
 
 ## PixelSearchAll
 
-Returns a nested array `[[x, y], [x2, y2], [x3, y3]...]` of all searches found. Options are identical to PixelSearch, **see above** ⬆️.
+Returns a nested array `[[x, y], [x2, y2], [x3, y3]...]`. Options are identical to PixelSearch, **see above** ⬆️.
 
     pic := ImagePutBuffer("https://picsum.photos/800")     ; Load image
     pic.show() ; or ImageShow(pic)                         ; Show image
