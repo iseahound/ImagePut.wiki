@@ -84,7 +84,7 @@ A: Yes! This isn't C#, where there is a lock on the original bitmap.
     DllCall("gdiplus\GdipDisposeImage", "ptr", pBitmap)
     ImagePut.Show(pBitmapClone)
 
-**No**! If you're using GdipCreateBitmapFromScan0, you have to maintain the integrity of the original buffer.
+**No**! If you're using `GdipCreateBitmapFromScan0`, you have to maintain the integrity of the original buffer.
 
 
 ### Q: Can image pixels be immediately loaded into a bitmap? (non-lazy operation)
