@@ -84,8 +84,14 @@ A: Yes! This isn't C#, where there is a lock on the original bitmap.
     DllCall("gdiplus\GdipDisposeImage", "ptr", pBitmap)
     ImagePut.Show(pBitmapClone)
 
-**No**! If you're using `GdipCreateBitmapFromScan0`, you have to maintain the integrity of the original buffer.
+**No**! If you're using `GdipCreateBitmapFromScan0`, you have to maintain the integrity of the original buffer. The code below fails because the bitmap was disposed.
 
+    x := ImagePutBuffer("24.jpg")
+    DllCall("gdiplus\GdipCreateBitmapFromScan0"
+    , "int", x.width, "int", x.height, "int", 0, "int", 0x26200A, "ptr", x.ptr, "ptr*", &p:=0)
+    DllCall("gdiplus\GdipCloneImage", "ptr", p, "ptr*", &s:=0)
+    DllCall("gdiplus\GdipDisposeImage", "ptr", p)
+    ImageShow(s)
 
 ### Q: Does cloning a bitmap change its pixel format?
 
