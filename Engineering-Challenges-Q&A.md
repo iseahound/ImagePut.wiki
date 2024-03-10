@@ -27,7 +27,6 @@ Source: https://stackoverflow.com/questions/2570633/smallest-filesize-for-transp
 
 ### Q: What are the best practices for dealing with bitmaps and streams?
 
-A: 
 * Always clone your stream as the seek position may be controlled by another program
 * Always clone your GDI+ bitmap as:
     * it may be corrupted
