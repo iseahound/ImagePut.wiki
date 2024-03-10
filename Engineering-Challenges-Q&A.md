@@ -87,6 +87,11 @@ A: Yes! This isn't C#, where there is a lock on the original bitmap.
 **No**! If you're using `GdipCreateBitmapFromScan0`, you have to maintain the integrity of the original buffer.
 
 
+### Q: Does cloning a bitmap change its pixel format?
+
+A: No! It does not change whether using `GdipCloneImage` or `GdipCloneBitmapAreaI`. Moreover, it does not change 24bpp images to 32bpp images, nor does it act differently when preseneted with a bitmap of negative stride. Any notion of negative stride is always converted to positive stride when `LockBits` is called. Any pixel format conversions are always executed correctly when `LockBits` is called. This includes images that have a palette attached to them. So there is no need to directly specify a pixel format with `GdipCloneBitmapAreaI` unless you'd like to convert formats. Additionally, the backing streams are maintained with both cloning functions. Therefore, GIFs will still remain animated for example.
+
+
 ### Q: Can image pixels be immediately loaded into a bitmap? (non-lazy operation)
 
 A: Call `GdipImageForceValidation` immediately after bitmap creation. This operation fails silently if not called immediately following bitmap creation.
@@ -140,6 +145,16 @@ Words:
 5) For the second trick we'll use something special, a hidden flag in GdipBitmapLockBits that lets us determine where the return data will be buffered. You see, we get to choose where the output of the function will be, and I choose to put it where my DIB is. Importantly, I set another flag to display the output data as PARGB, the same format as a DIB.
 6) Do the following in order: Create a DIB. Create a Bitmap. Lock the Bitmap and point the output to the DIB. Use Trick #1 - copy the pixels to the DIB, erasing any top-down/bottom-up distinctions. Use Trick #2 - Unlock the bits, which copies the 24-bit pARGB data in a DIB into 32-bit ARGB pixels.
 7) Clean up and return the bitmap.
+
+
+### Q: Can a GDI+ Bitmap have negative stride?
+
+A: Yes. The Scan0 must point to `ptr + (Height-1)*Stride`. Stride must also be negative in `GdipCreateBitmapFromScan0`.
+
+
+### Q: What does LockBits actually do?
+
+A: (1) It copies the data into a buffer, which can either (a) allocated by GDI+ (b) allocated by the user. (2) It converts from one pixel format to the other. (3) It removes any negative stride.
 
 
 ## Streams
