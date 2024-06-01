@@ -241,3 +241,5 @@ To synchronize animations, set the last parameter of `ImageShow` to False. Then,
     F1:: Play("ahk_id" image_hwnd1)
     F2:: Pause("ahk_id" image_hwnd1)
     F3:: Stop("ahk_id" image_hwnd1)
+    F4:: PrevFrame("ahk_id" image_hwnd1)
+    F5:: NextFrame("ahk_id" image_hwnd1)
