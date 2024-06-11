@@ -19,7 +19,7 @@ The output depends on the number of parameters passed to the for-loop.
 #### Reference
 
 1. color - The color is an ARGB unsigned 32-bit integer with 256 values for each color channel. 
-2. index, color - The index is a sequential ordering of pixels starting from zero.
+2. x, y - Yields (x, y) coordinates sequentially.
 3. x, y, color - The [x, y] coordinates denote the current x, y position of the color.
 4. Invalid number of parameters.
 5. Invalid number of parameters.
@@ -36,6 +36,11 @@ The 1-parameter for-loop returns only the ARGB pixel.
 
     for color in pic
         MsgBox color
+
+The 2-parameter example
+
+    for x, y in pic
+        pic[x, y] := 0xFF0000 ; Sets the x, y to red.
 
 The 3-parameter for-loop returns the x, y coordinate and the ARGB pixel. 
 
@@ -55,8 +60,3 @@ The 7-parameter for-loop returns the x, y coordinate, the ARGB pixel, and the re
         MsgBox x ", " y
         . "`n" c
         . "`n" r ", " g ", " b ", " a
-
-The 2-parameter for-loop returns the index (starting from zero) and the ARGB color, as if the image were a 1-dimensional array.
-
-    for index, color in pic
-        MsgBox index, color
