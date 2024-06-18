@@ -235,7 +235,7 @@ Returns an empty string in AutoHotkey v1 and the ClipboardAll() object in AutoHo
 
 ![stars](https://github.com/iseahound/ImagePut/assets/9779668/b8ff9e16-5662-4853-bb04-70428b60f122)
 
-### ImagePutCursor(image, xHotspot, yHotspot)
+### ImagePutCursor(image, xHotspot?, yHotspot?)
 
 * xHotspot, yHotspot - Specify the cursor’s “click point” using x and y coordinates. The default value is the center of the image.
 
