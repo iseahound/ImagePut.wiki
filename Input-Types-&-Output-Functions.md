@@ -163,7 +163,7 @@ Future: ico, exe, dll
 
 ## Output Functions
 
-### ImagePutBase64(image, extension, quality)
+### ImagePutBase64(image, extension?, quality?)
 
 * extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png, heic, hif. Can be written as `gif`, `.gif` or `*.gif`. Defaults to PNG or the original extension when possible.
 * quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
