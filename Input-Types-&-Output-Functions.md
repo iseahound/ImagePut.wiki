@@ -269,6 +269,17 @@ Returns `"desktop"`. Creates an invisible window behind the desktop icons contai
     ; Show the image behind the desktop icons.
     ImagePutDesktop("cats.jpg")
 
+### ImagePutEncodedBuffer(image, extension?, quality?)
+
+* extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png, heic, hif. Can be written as `gif`, `.gif` or `*.gif`. Defaults to PNG or the original extension when possible.
+* quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
+
+Returns a buffer object that contains the encoded image. Similar to an IStream except stored inside an AutoHotkey Buffer object. This buffer object does not contain any additional methods or properties beyond `ptr` and `size`.
+
+    ; Place the encoded WEBP inside a buffer.
+    buf := ImagePutEncodedBuffer("https://mathiasbynens.be/demo/animated-webp-supported.webp")
+    ImageShow(buf) ; Note that all frames are preserved because the image was not decoded.
+
 ### ImagePutExplorer(image, default?)
 
 * default - `A_Desktop` if not specified.
@@ -382,6 +393,34 @@ Returns an `[x,y,w,h]` array. Copies the image directly onto the screen’s devi
     ; Temporarily show the image on the screen.
     ImagePutScreenshot("cats.jpg")
 
+### ImagePutSharedBuffer(image, name?)
+
+* name - A Windows-level global name for the FileMapping object.
+
+Returns a buffer object that can be opened in another process. See: [PixelSearch and ImageSearch](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch) for additional methods and properties. This function allows one script to communicate with another script using interprocess communication. Changes made to the image in one script will affect the other script.
+
+**Script 1**
+
+    #include ImagePut.ahk
+    a := ImagePutSharedBuffer("https://picsum.photos/800", "test123")
+    a.show(1, "Main Script") ; Don't close this window unless you make the script persistent.
+
+    MsgBox "change picture to blue?"
+    for x, y in a
+        a[x, y] := 0x0ABAB5
+    ; Re-run the worker script to see changes!
+
+**Script 2**
+
+    #include ImagePut.ahk
+
+    ; Read the shared memory only.
+    ImagePutWindow("test123", "Worker Script Test #1")
+
+    ; or if you need to open the buffer for two-way communication
+    b := ImagePutSharedBuffer("test123")
+    b.show(1, "Worker Script Test #2")
+
 ### ImagePutStream(image, extension?, quality?)
 
 * extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png, heic, hif. Can be written as `gif`, `.gif` or `*.gif`. Defaults to PNG or the original extension when possible.
@@ -399,7 +438,7 @@ Returns an interface pointer to a stream. Do not call `GlobalFree`, ObjRelease w
     pData := DllCall("GlobalLock", "ptr",hData, "ptr")
     nSize := DllCall("GlobalSize", "uint",pData) 
 
-### ImagePutURI(image, extension?, quality?)
+### ImagePutUri(image, extension?, quality?)
 
 * extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png, heic, hif. Can be written as `gif`, `.gif` or `*.gif`. Defaults to PNG or the original extension when possible.
 * quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
@@ -408,6 +447,16 @@ Returns a base64 string with a URI header. Same as ImagePutBase64 except a MIME 
 
     ; Creates a URI base64 string
     URI := ImagePutURI("cats.jpg") ; data:image/jpeg;base64,/9j/4QDeRX
+
+### ImagePutUrl(image, extension?, quality?)
+
+* extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png, heic, hif. Can be written as `gif`, `.gif` or `*.gif`. Defaults to PNG or the original extension when possible.
+* quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
+
+Uploads the image to Imgur and returns a URL. **Useful for testing purposes only. YOU WILL GET IP BANNED FOR ABUSE.**
+
+    ; Upload image to Imgur
+    Run ImagePutUrl("cats.jpg")
 
 ### ImagePutWallpaper(image)
 
