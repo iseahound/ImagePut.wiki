@@ -165,7 +165,7 @@ Future: ico, exe, dll
 
 ### ImagePutBase64(image, extension, quality)
 
-* extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as `.gif` or `*.gif`. Keeps the original extension if possible. Defaults to PNG.
+* extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png, heic, hif. Can be written as `gif`, `.gif` or `*.gif`. Defaults to PNG or the original extension when possible.
 * quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
 Returns a base64 string.
@@ -173,7 +173,7 @@ Returns a base64 string.
     ; Create a base64 string.
     base64 := ImagePutBase64("cats.jpg")
 
-    ; Base64 png encode.
+    ; Base64 encoded as png.
     base64 := ImagePutBase64("cats.jpg", "png")
 
     ; Compress jpeg further.
@@ -181,7 +181,7 @@ Returns a base64 string.
 
 ### ImagePutBitmap(image)
 
-Returns a GDI+ bitmap pointer. Must call `ImageDestroy()` when finished to prevent a GDI+ object leak. Consider using ImagePutBuffer() instead.
+Returns a GDI+ bitmap pointer. Must call `ImageDestroy()` when finished to prevent a GDI+ object leak. *Consider using ImagePutBuffer() instead.*
 
     ; pToken := Gdip_Startup()            ; Alternative if #include Gdip_All.ahk
     ImagePut.gdiplusStartup()             ; Initialize GDI+
@@ -193,11 +193,11 @@ Returns a GDI+ bitmap pointer. Must call `ImageDestroy()` when finished to preve
 
     pBitmap := ImagePutBitmap("cats.jpg")        ; 1500 fps (same speed as ImagePutBuffer)
     pBitmap := ImagePutBitmap({file:"cats.jpg"}) ; 2600 fps (skip type inference)
-    pBitmap := ImagePut.from_file("cats.jpg")    ; 4356 fps (built-in function)
+    pBitmap := ImagePut.FileToBitmap("cats.jpg") ; 4356 fps (built-in function)
 
 ### ImagePutBuffer(image)
 
-Returns a buffer object. This is a smart pointer that will automatically dispose of the bitmap when the variable is freed. It also contains its own GDI+ scope, so any calls to `pToken := Gdip_Startup()` or `ImagePut.gdiplusStartup()` are unnecessary. Access the raw pointer via `buffer.pBitmap`.
+Returns a buffer object with `.ptr`, `.size`, and `.width` x `.height` properties. This is a smart pointer that will automatically dispose of the bitmap when the variable is freed. It also contains its own GDI+ scope, so any calls to `pToken := Gdip_Startup()` or `ImagePut.gdiplusStartup()` are unnecessary. Access the raw pointer via `buffer.pBitmap`. See: [PixelSearch & ImageSearch](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch) for additional options.
 
     ; Create a buffer object.
     buf := ImagePutBuffer("cats.jpg")
@@ -209,7 +209,7 @@ Returns a buffer object. This is a smart pointer that will automatically dispose
     width := buf.width, height := buf.height
 
     ; Show color of pixel at x, y.
-    MsgBox % buf[20, 33] ; Returns a ARGB value.
+    MsgBox % buf[20, 33] ; Returns an ARGB value.
 
     ; Find a white pixel using pixel search.
     if xy := buf.PixelSearch(0xFFFFFF)
@@ -217,12 +217,23 @@ Returns a buffer object. This is a smart pointer that will automatically dispose
     else
         MsgBox % "Try again. No white pixel was found!"
 
+    ; Iterate over the image
+    pic := ImagePutBuffer([0, 0, 100, 100]) ; Capture 100 x 100 from top-left of screen 
+    for x, y in pic
+        pic[x, y] := 0x00FF00               ; Turns every pixel green.
+    pic.show(1)                             ; Or ImagePutWindow(pic)
+
 ### ImagePutClipboard(image)
 
-Returns an empty string in AutoHotkey v1, and the ClipboardAll() object in AutoHotkey v2. The image is placed onto the clipboard twice, once as a PNG stream supporting transparency and another as a bottom-up hBitmap.
+Returns an empty string in AutoHotkey v1 and the ClipboardAll() object in AutoHotkey v2. The image is placed onto the clipboard twice, once as a PNG stream supporting transparency and another as a bottom-up hBitmap. Preserves GIF and WEBP animations when possible. See the [decode](https://github.com/iseahound/ImagePut/wiki/Crop,-Scale,-&-Other-Flags#decode) flag for details.
 
     ; Saves the file onto the clipboard.
     ImagePutClipboard("cats.jpg")
+
+    ; Copy animated GIFs too!
+    ImagePutClipboard("
+
+![stars](https://github.com/iseahound/ImagePut/assets/9779668/b8ff9e16-5662-4853-bb04-70428b60f122)
 
 ### ImagePutCursor(image, xHotspot, yHotspot)
 
@@ -273,15 +284,15 @@ Returns the filepath of the image. Saves the image into the most recent explorer
 
 ### ImagePutFile(image, filepath, quality)
 
-* filepath - The output filepath. Can be a filename or a folder.
-    * If the directory is omitted, default to the current working directory.
-    * If the filename is omitted, default to the current time.
-    * If the extension is omitted, default to the original encoding if available, else PNG.
-    * Use an ending backslash such as `D:\Pictures\` to disambiguate directories from files.
-    * Creates all folders in filepath.
-    * An output directory can be used in combination with a file extension such as `D:\Pictures\.gif` to save all images as GIFs.
-    * A filename that matches an extension such as `D:\Pictures\gif` is assumed to be the extension and the output filepath will be `D:\Pictures\<Timestamp>.gif`.
-    * If the filename is `0` or `1`, images will be saved as an ascending sequence of natural numbers.
+* filepath - Can be a filename `D:\Pictures\photo.png` or a folder `D:\Pictures\`. ⬅️ Note the ending backslash for folders.
+    * Creates all the folders in filepath.
+    * If there is no directory, default to the current working directory.
+    * If there is no filename, default to the current date and time.
+    * If there is no extension, default to the original encoding if available, else PNG.
+    * Supported extensions: bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png, heic, hif.
+    * For example, use `D:\Pictures\.gif` with no filename to save all images as GIFs.
+    * If the last token matches an extension such as bmp in `C:\Photos\bmp`, the output directory will be `C:\Photos\` and the file becomes `<Timestamp>.gif`.
+    * For convenience, if the filename is `0` or `1`, images will be saved as an ascending sequence of natural numbers.
         * All other filenames except timestamps, `0`, and `1` will overwrite existing files of the same name.
     * Linux style forward slashes are supported.
 * quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
@@ -292,19 +303,19 @@ Returns the filepath.
     filepath := ImagePutFile({cursor: A_Cursor, scale: 5}, "cursor.png")
     ImageShow(filepath)
 
-    ; Create a file using the current timestamp.
-    ImagePutFile("cats.jpg")
+    ; Creates a file with a default name.
+    ImagePutFile("https://picsum.photos/1000") ; Filename: 2024-06-18 00꞉20꞉18.jpg
 
-    ; Create a file as a GIF.
-    ImagePutFile("cats.jpg", ".gif") ; or "gif"
+    ; Save image as a GIF.
+    ImagePutFile("https://picsum.photos/1000", ".gif") ; or "gif"
 
-    ; Create a file inside a directory.
+    ; Place image inside directory.
     ImagePutFile("cats.jpg", "pics\") ; Ending backslash is required to create new directories.
 
     ; Create a file inside a directory as a GIF.
     ImagePutFile("cats.jpg", "pics\.gif") ; or "pics\gif"
 
-    ; Create a file using an ascending sequence of numbers starting from 0 or 1.
+    ; Special Case: Use 0 or 1 as the filename to save the filename as 1.jpg, 2.jpg, 3.jpg... etc.
     ImagePutFile("cats.jpg", 0) ; or "1.gif"
 
 ### ImagePutHBitmap(image, alpha)
@@ -327,7 +338,7 @@ The pixel format of an hBitmap is pre-multiplied alpha RGB (pARGB). Therefore an
 
 ### ImagePutHex(image, extension, quality)
 
-* extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as `.gif` or `*.gif`. Keeps the original extension if possible. Defaults to PNG.
+* extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png, heic, hif. Can be written as `gif`, `.gif` or `*.gif`. Defaults to PNG or the original extension when possible.
 * quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
 Returns a hexadecimal string.
@@ -344,7 +355,7 @@ Returns an hIcon handle.
 
 ### ImagePutRandomAccessStream(image, extension, quality)
 
-* extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as `.gif` or `*.gif`. Keeps the original extension if possible. Defaults to TIFF for speed.
+* extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png, heic, hif. Can be written as `gif`, `.gif` or `*.gif`. Defaults to PNG or the original extension when possible.
 * quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
 Returns an interface pointer to a RandomAccessStream.
@@ -354,7 +365,7 @@ Returns an interface pointer to a RandomAccessStream.
 
 ### ImagePutSafeArray(image, extension, quality)
 
-* extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as `.gif` or `*.gif`. Keeps the original extension if possible. Defaults to PNG.
+* extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png, heic, hif. Can be written as `gif`, `.gif` or `*.gif`. Defaults to PNG or the original extension when possible.
 * quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
 Returns a SafeArray COM object. Useful for sending data to web APIs.
@@ -373,7 +384,7 @@ Returns an `[x,y,w,h]` array. Copies the image directly onto the screen’s devi
 
 ### ImagePutStream(image, extension, quality)
 
-* extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as `.gif` or `*.gif`. Keeps the original extension if possible. Defaults to TIFF for speed.
+* extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png, heic, hif. Can be written as `gif`, `.gif` or `*.gif`. Defaults to PNG or the original extension when possible.
 * quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
 Returns an interface pointer to a stream. Do not call `GlobalFree`, ObjRelease will free the underlying memory when the reference count reaches zero.
@@ -390,13 +401,13 @@ Returns an interface pointer to a stream. Do not call `GlobalFree`, ObjRelease w
 
 ### ImagePutURI(image, extension, quality)
 
-* extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png. Can be written as `.gif` or `*.gif`. Keeps the original extension if possible. Defaults to PNG.
+* extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png, heic, hif. Can be written as `gif`, `.gif` or `*.gif`. Defaults to PNG or the original extension when possible.
 * quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
-Returns a base64 string with a URI header. Same as ImagePutBase64. Can be used on all files, not just images.
+Returns a base64 string with a URI header. Same as ImagePutBase64 except a MIME type is added such as: `image/webp`. Can be used on all files, not just images.
 
-    ; Create a URI base64 string.
-    URI := ImagePutURI("cats.jpg")
+    ; Creates a URI base64 string
+    URI := ImagePutURI("cats.jpg") ; data:image/jpeg;base64,/9j/4QDeRX
 
 ### ImagePutWallpaper(image)
 
@@ -419,6 +430,8 @@ Returns a pointer to a WICBitmap interface.
 * style - A hexadecimal value describing the window style.
 * styleEx - A hexadecimal value describing the extended window style.
 * parent - The hwnd of the parent window. Defaults to A_ScriptHwnd.
+* playback - If True, animations will be played when the window is shown. Defaults to True.
+* cache - If True, all animation frames are cached into memory. If False, animations may lag as frames are decoded. Defaults to False.
 
 Returns a window handle. Displays the image in a window on a transparent background with a titlebar surrounded by a thin border. Move the window by dragging the image. Right click the window to close. Scales to fit the primary screen.
 
