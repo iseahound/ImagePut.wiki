@@ -123,7 +123,7 @@ No set order of evaluation is guaranteed. To see the current order of evaluation
 * [ImagePutClipboard(image)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputclipboardimage)
 * [ImagePutCursor(image, xHotspot, yHotspot)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputcursorimage-xhotspot-yhotspot)
 * [ImagePutDC(image, alpha)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputdcimage-alpha)
-* [ImagePutDesktop(image)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputdesktopimage)
+* [ImagePutDesktop(image, title?, pos?, style?, styleEx?, parent?, playback?, cache?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputdesktopimage-title-pos-style-styleex-parent-playback-cache)
 * [ImagePutExplorer(image, default)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputexplorerimage-default)
 * [ImagePutFile(image, filepath, quality)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputfileimage-filepath-quality)
 * [ImagePutHBitmap(image, alpha)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputhbitmapimage-alpha)
