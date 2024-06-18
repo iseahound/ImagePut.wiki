@@ -248,7 +248,7 @@ Returns `"A_Cursor"`. The image is set as the new cursor.
     Sleep 20000
     ImageDestroy(A_Cursor) ; Same as: DllCall("SystemParametersInfo", "uint", 20, "uint", 0, "ptr", 0, "uint", 2)
 
-### ImagePutDC(image, alpha)
+### ImagePutDC(image, alpha?)
 
 * alpha - An RGB color can be specified as the replacement color for transparent pixels.
 
@@ -269,7 +269,7 @@ Returns `"desktop"`. Creates an invisible window behind the desktop icons contai
     ; Show the image behind the desktop icons.
     ImagePutDesktop("cats.jpg")
 
-### ImagePutExplorer(image, default)
+### ImagePutExplorer(image, default?)
 
 * default - `A_Desktop` if not specified.
 
@@ -282,7 +282,7 @@ Returns the filepath of the image. Saves the image into the most recent explorer
     ; Place the image into the user's documents folder if there are no explorer windows open.
     ImagePutExplorer(ClipboardAll, A_MyDocuments)
 
-### ImagePutFile(image, filepath, quality)
+### ImagePutFile(image, filepath?, quality?)
 
 * filepath - Can be a filename `D:\Pictures\photo.png` or a folder `D:\Pictures\`. ⬅️ Note the ending backslash for folders.
     * Creates all the folders in filepath.
@@ -318,7 +318,7 @@ Returns the filepath.
     ; Special Case: Use 0 or 1 as the filename to save the filename as 1.jpg, 2.jpg, 3.jpg... etc.
     ImagePutFile("cats.jpg", 0) ; or "1.gif"
 
-### ImagePutHBitmap(image, alpha)
+### ImagePutHBitmap(image, alpha?)
 
 * alpha - An alpha color can be specified as the replacement color for transparent pixels.
 
@@ -336,7 +336,7 @@ The pixel format of an hBitmap is pre-multiplied alpha RGB (pARGB). Therefore an
     hBitmap := ImagePutHBitmap("https://i.imgur.com/PBy1WBT.png")
     MsgBox % ImageEqual(hBitmap, "https://i.imgur.com/PBy1WBT.png")
 
-### ImagePutHex(image, extension, quality)
+### ImagePutHex(image, extension?, quality?)
 
 * extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png, heic, hif. Can be written as `gif`, `.gif` or `*.gif`. Defaults to PNG or the original extension when possible.
 * quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
@@ -353,7 +353,7 @@ Returns an hIcon handle.
     ; Create an hIcon.
     hIcon := ImagePutHIcon("cats.jpg")
 
-### ImagePutRandomAccessStream(image, extension, quality)
+### ImagePutRandomAccessStream(image, extension?, quality?)
 
 * extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png, heic, hif. Can be written as `gif`, `.gif` or `*.gif`. Defaults to PNG or the original extension when possible.
 * quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
@@ -363,7 +363,7 @@ Returns an interface pointer to a RandomAccessStream.
     ; Create an IRandomAccessStream.
     pRandomAccessStream := ImagePutRandomAccessStream("cats.jpg")
 
-### ImagePutSafeArray(image, extension, quality)
+### ImagePutSafeArray(image, extension?, quality?)
 
 * extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png, heic, hif. Can be written as `gif`, `.gif` or `*.gif`. Defaults to PNG or the original extension when possible.
 * quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
@@ -373,7 +373,7 @@ Returns a SafeArray COM object. Useful for sending data to web APIs.
     ; Create a SafeArray.
     SafeArray := ImagePutSafeArray("cats.jpg")
 
-### ImagePutScreenshot(image, alpha)
+### ImagePutScreenshot(image, alpha?)
 
 * alpha - An alpha color can be specified as the replacement color for transparent pixels.
 
@@ -382,7 +382,7 @@ Returns an `[x,y,w,h]` array. Copies the image directly onto the screen’s devi
     ; Temporarily show the image on the screen.
     ImagePutScreenshot("cats.jpg")
 
-### ImagePutStream(image, extension, quality)
+### ImagePutStream(image, extension?, quality?)
 
 * extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png, heic, hif. Can be written as `gif`, `.gif` or `*.gif`. Defaults to PNG or the original extension when possible.
 * quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
@@ -399,7 +399,7 @@ Returns an interface pointer to a stream. Do not call `GlobalFree`, ObjRelease w
     pData := DllCall("GlobalLock", "ptr",hData, "ptr")
     nSize := DllCall("GlobalSize", "uint",pData) 
 
-### ImagePutURI(image, extension, quality)
+### ImagePutURI(image, extension?, quality?)
 
 * extension - bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png, heic, hif. Can be written as `gif`, `.gif` or `*.gif`. Defaults to PNG or the original extension when possible.
 * quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
@@ -423,7 +423,7 @@ Returns a pointer to a WICBitmap interface.
     ; Create a WICBitmap.
     wicBitmap := ImagePutWICBitmap("cats.jpg")
 
-### ImagePutWindow(image, title, pos, style, styleEx, parent)
+### ImagePutWindow(image, title?, pos?, style?, styleEx?, parent?, playback?, cache?)
 
 * title - A string to be shown on the titlebar.
 * pos - An `[x,y,w,h]` coordinate array with optional elements describes the initial window position.
@@ -440,9 +440,9 @@ Returns a window handle. Displays the image in a window on a transparent backgro
 
 ## Additional Functions
 
-### ImageShow(image, title, pos, style, styleEx, parent)
+### ImageShow(image, title?, pos?, style?, styleEx?, parent?, playback?, cache?)
 
-Same functionality as [ImagePutWindow](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent) except the image is shown without a titlebar and border.
+See [ImagePutWindow](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent) for parameter descriptions. Same as ImagePutWindow except the image is shown without a titlebar caption.
 
     ImageShow("cats.jpg")
 
