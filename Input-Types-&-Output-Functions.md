@@ -181,7 +181,7 @@ Returns a base64 string.
 
 ### ImagePutBitmap(image)
 
-Returns a GDI+ bitmap pointer. Must call `ImageDestroy()` when finished to prevent a GDI+ object leak. *Consider using ImagePutBuffer() instead.*
+Returns a GDI+ bitmap pointer. Must call `ImageDestroy()` when finished to prevent a GDI+ object leak. **Consider using ImagePutBuffer() instead.**
 
     ; pToken := Gdip_Startup()            ; Alternative if #include Gdip_All.ahk
     ImagePut.gdiplusStartup()             ; Initialize GDI+
@@ -231,7 +231,7 @@ Returns an empty string in AutoHotkey v1 and the ClipboardAll() object in AutoHo
     ImagePutClipboard("cats.jpg")
 
     ; Copy animated GIFs too!
-    ImagePutClipboard("
+    ImagePutClipboard("https://github.com/iseahound/ImagePut/assets/9779668/b8ff9e16-5662-4853-bb04-70428b60f122")
 
 ![stars](https://github.com/iseahound/ImagePut/assets/9779668/b8ff9e16-5662-4853-bb04-70428b60f122)
 
