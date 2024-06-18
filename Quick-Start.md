@@ -135,8 +135,8 @@ No set order of evaluation is guaranteed. To see the current order of evaluation
 * [ImagePutScreenshot(image, alpha?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputscreenshotimage-alpha)
 * [ImagePutSharedBuffer(image, name?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputsharedbufferimage-name)
 * [ImagePutStream(image, extension?, quality?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputstreamimage-extension-quality)
-* [ImagePutUri(image, extension?, quality?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputuriimage-extension-quality)
-* [ImagePutUrl(image, extension?, quality?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputurlimage-extension-quality)
+* [ImagePutUri(image, extension?, quality?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputuriimage-extension-quality) - Uniform Resource Identifier
+* [ImagePutUrl(image, extension?, quality?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputurlimage-extension-quality) - Uploads to Imgur.
 * [ImagePutWallpaper(image)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwallpaperimage)
 * [ImagePutWICBitmap(image)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwicbitmapimage)
 * [ImagePutWindow(image, title?, pos?, style?, styleEx?, parent?, playback?, cache?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent-playback-cache)
