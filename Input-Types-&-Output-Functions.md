@@ -260,9 +260,9 @@ Returns a GDI device context handle.
     ; Replace any alpha transparency with a white background.
     hdc := ImagePutDC("cats.jpg", 0xFFFFFF)
 
-### ImagePutDesktop(image)
+### ImagePutDesktop(image, title?, pos?, style?, styleEx?, parent?, playback?, cache?)
 
-Returns `"desktop"`. Creates an invisible window behind the desktop icons containing the image.
+Returns `"desktop"`. Creates an invisible window behind the desktop icons containing the image. See [ImagePutWindow](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent) for details.
 
 > Warning! This functionality relies on an unsupported and undocumented feature.
 
