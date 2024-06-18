@@ -67,6 +67,9 @@ hwnd := ImageShow("https://picsum.photos/200")
     * heic, hif
     * webp (read only, supports animations)
     * avif, avifs (read only)
+    * The following formats are rendered:
+        * pdf
+        * svg
 * hbitmap
 * hex
 * hicon / hcursor
