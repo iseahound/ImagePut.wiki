@@ -117,31 +117,34 @@ No set order of evaluation is guaranteed. To see the current order of evaluation
 
 ## Complete Function List
 
-* [ImagePutBase64(image, extension, quality)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputbase64image-extension-quality)
+* [ImagePutBase64(image, extension?, quality?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputbase64image-extension-quality)
 * [ImagePutBitmap(image)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputbitmapimage)
 * [ImagePutBuffer(image)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputbufferimage) - Creates a pixel buffer for PixelSearch and ImageSearch. 
 * [ImagePutClipboard(image)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputclipboardimage)
-* [ImagePutCursor(image, xHotspot, yHotspot)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputcursorimage-xhotspot-yhotspot)
-* [ImagePutDC(image, alpha)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputdcimage-alpha)
+* [ImagePutCursor(image, xHotspot?, yHotspot?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputcursorimage-xhotspot-yhotspot)
+* [ImagePutDC(image, alpha?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputdcimage-alpha)
 * [ImagePutDesktop(image, title?, pos?, style?, styleEx?, parent?, playback?, cache?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputdesktopimage-title-pos-style-styleex-parent-playback-cache)
-* [ImagePutExplorer(image, default)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputexplorerimage-default)
-* [ImagePutFile(image, filepath, quality)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputfileimage-filepath-quality)
-* [ImagePutHBitmap(image, alpha)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputhbitmapimage-alpha)
-* [ImagePutHex(image, extension, quality)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputheximage-extension-quality)
+* [ImagePutEncodedBuffer(image, extension?, quality?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputencodedbufferimage-extension-quality)
+* [ImagePutExplorer(image, default?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputexplorerimage-default)
+* [ImagePutFile(image, filepath?, quality?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputfileimage-filepath-quality)
+* [ImagePutHBitmap(image, alpha?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputhbitmapimage-alpha)
+* [ImagePutHex(image, extension?, quality?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputheximage-extension-quality)
 * [ImagePutHIcon(image)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputhiconimage)
-* [ImagePutRandomAccessStream(image, extension, quality)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputrandomaccessstreamimage-extension-quality)
-* [ImagePutSafeArray(image, extension, quality)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputsafearrayimage-extension-quality)
-* [ImagePutScreenshot(image, alpha)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputscreenshotimage-alpha)
-* [ImagePutStream(image, extension, quality)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputstreamimage-extension-quality)
-* [ImagePutURI(image, extension, quality)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputuriimage-extension-quality)
+* [ImagePutRandomAccessStream(image, extension?, quality?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputrandomaccessstreamimage-extension-quality)
+* [ImagePutSafeArray(image, extension?, quality?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputsafearrayimage-extension-quality)
+* [ImagePutScreenshot(image, alpha?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputscreenshotimage-alpha)
+* [ImagePutSharedBuffer(image, name?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputsharedbufferimage-name)
+* [ImagePutStream(image, extension?, quality?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputstreamimage-extension-quality)
+* [ImagePutUri(image, extension?, quality?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputuriimage-extension-quality)
+* [ImagePutUrl(image, extension?, quality?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputurlimage-extension-quality)
 * [ImagePutWallpaper(image)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwallpaperimage)
 * [ImagePutWICBitmap(image)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwicbitmapimage)
-* [ImagePutWindow(image, title, pos, style, styleEx, parent)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent)
+* [ImagePutWindow(image, title?, pos?, style?, styleEx?, parent?, playback?, cache?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent-playback-cache)
 
 
 #### Extra Functions:
 
-* [ImageShow(image, title, pos, style, styleEx, parent)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageshowimage-title-pos-style-styleex-parent) - Basically shows the image without the window border. Great for animated GIFs.
+* [ImageShow(image, title?, pos?, style?, styleEx?, parent?, playback?, cache?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageshowimage-title-pos-style-styleex-parent-playback-cache) - Basically shows the image without the window border. Great for animated GIFs.
 * ImageWidth(image)
 * ImageHeight(image)
 * ImageDestroy(image) - Cleans up the effects of any of the above output functions. Pass in the return values to destroy the image.
