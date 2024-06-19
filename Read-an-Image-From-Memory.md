@@ -25,7 +25,7 @@ Internally, `ImagePut.BufferToBitmap(shape)` is called and creates a `pBitmap` f
     buf := ImagePutBuffer(shape)     ; Copies data into ImagePut managed memory
     test := ""                       ; Frees the backing pointer
 
-    ImagePutWindow(buf, "The clone has its memory managed by ImagePut")
+    ImagePutWindow(buf.pBitmap, "The clone has its memory managed by ImagePut")
     MsgBox "Danger! Use after free. Will throw as the backing memory is freed."
     ImagePutWindow(pBitmap, "should not be shown")
     
