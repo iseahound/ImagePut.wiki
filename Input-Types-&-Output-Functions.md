@@ -124,6 +124,8 @@ To make the background of an image transparent such as when loading a sprite use
     ImagePutWindow(1) ; First monitor
     ImagePutWindow(2) ; Second monitor
 
+**Object** - Any object with a `.pBitmap` property.
+
 **RandomAccessStream** - Pointer to an IRandomAccessStream interface.
 
 **SafeArray** - A COM Object created with `ComObjArray(0x11, size)`.
