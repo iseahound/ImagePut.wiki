@@ -59,27 +59,29 @@ Future: ico, exe, dll
 
 ## Input Types
 
-**base64** - A base64 string with an optional data URI scheme. Can start with `data:image/png;base64,`
+**Base64** - A base64 string with an optional data URI scheme. Can start with `data:image/png;base64,`
 
     ; Transparent green pixel.
     ImagePutWindow("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==")
 
-**bitmap** - Pointer to a GDI+ bitmap.
+**Bitmap** - Pointer to a GDI+ bitmap.
 
-**buffer** - Any object with a `.pBitmap` property. This can be a smart pointer created by `ImagePutBuffer`.
+**Buffer** - Any object with a `.pBitmap` property. This can be a smart pointer created by `ImagePutBuffer`.
 
-**clipboard** - The built-in `ClipboardAll` variable.
+**Clipboard** - The built-in `ClipboardAll` variable.
 
 > Note: In AutoHotkey v1, `ClipboardAll` is equal to the empty string [when used as a function parameter.](https://www.autohotkey.com/docs/misc/Clipboard.htm#limitations)
 
     ImagePutWindow(ClipboardAll) ; AutoHotkey v1
     ImagePutWindow(ClipboardAll) ; or ClipboardAll() for AutoHotkey v2
 
-**cursor** - The built-in variable `A_Cursor` or [any of its values.](https://www.autohotkey.com/docs/Variables.htm#Cursor)
+**Cursor** - The built-in variable `A_Cursor` or [any of its values.](https://www.autohotkey.com/docs/Variables.htm#Cursor)
 
-**dc** - Handle to a device context. An hBitmap should be selected onto the device context.
+**DC** - Handle to a device context. An hBitmap should be selected onto the device context.
 
-**desktop** - The case insensitive string `"desktop"`.
+**Desktop** - The case insensitive string `"desktop"`.
+
+**EncodedBuffer**
 
 **file** - A file path to an image. Supported image formats: bmp, gif, jpg, png, tiff.
 
