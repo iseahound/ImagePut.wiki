@@ -141,7 +141,7 @@ To make the background of an image transparent such as when loading a sprite use
     ImagePutWindow([0, 0, 200, 200, "A"])
 
     ; When using a hwnd or a Window Title, declare the image type as a screenshot. 
-    ImagePutWindow({screenshot: "ahk_class notepad"})
+    ImagePutWindow({screenshot: "ahk_class notepad"}) ; Could be ahk_class Notepad (case sensitive)
 
     ; Use object notation to add crop or scale:
     ImagePutWindow({screenshot: "ahk_class notepad", crop: [0, 0, 100, 100]})
