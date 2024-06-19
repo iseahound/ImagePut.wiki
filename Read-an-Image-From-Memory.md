@@ -37,8 +37,8 @@ Because ImagePut is smart, it's possible to make do with less information. For e
 Choose one of the of following representations:
 
 1. ptr, size, width, height, stride
-2. ptr, (optional size), width, height
-3. ptr, (optional size), stride, height
+2. ptr, width, height
+3. ptr, stride, height
 4. ptr, size, width
 5. ptr, size, height
 6. ptr, size, stride
