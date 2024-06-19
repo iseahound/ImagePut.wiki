@@ -64,9 +64,13 @@ Future: ico, exe, dll
     ; Transparent green pixel.
     ImagePutWindow("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==")
 
-**Bitmap** - Pointer to a GDI+ bitmap.
+**Bitmap** - Pointer to a GDI+ bitmap commonly called `pBitmap`.
 
-**Buffer** - Any object with a `.pBitmap` property. This can be a smart pointer created by `ImagePutBuffer`.
+**Buffer** - This can be a smart pointer created by `ImagePutBuffer`. Or any object with a sufficient combination of `.ptr`, `.size`, `.width`,  `.height`, `.stride`, and  `.pitch`. See [Reading an Image From Memory](https://github.com/iseahound/ImagePut/wiki/Read-an-Image-From-Memory) for details.
+
+    ; Creates a 800 x 800 image from memory.
+    shape := {ptr: p, size: size, width: 800, height:800, stride: 800}
+    ImagePutWindow(shape)
 
 **Clipboard** - The built-in `ClipboardAll` variable.
 
