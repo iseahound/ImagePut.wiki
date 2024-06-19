@@ -160,7 +160,12 @@ A: Yes. The Scan0 must point to `ptr + (Height-1)*Stride`. Stride must also be n
 
 ### Q: What does LockBits actually do?
 
-A: (1) It copies the data into a buffer, which can either (a) allocated by GDI+ (b) allocated by the user. (2) It converts from one pixel format to the other. (3) It removes any negative stride.
+A: 
+1. It copies the data into a buffer, which can either be
+    a. allocated by GDI+ 
+    b. allocated by the user. 
+2. It converts from one pixel format to the other. 
+3. It removes any negative stride.
 
 
 ## Streams
