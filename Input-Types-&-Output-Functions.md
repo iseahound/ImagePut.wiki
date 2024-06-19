@@ -186,6 +186,8 @@ To make the background of an image transparent such as when loading a sprite use
 
 The `ImagePut.ImageType(image)` function can be used to return one of the above strings.
 
+    MsgBox ImagePut.ImageType("https://picsum.photos/200")
+
 ## Output Functions
 
 ### ImagePutBase64(image, extension?, quality?)
