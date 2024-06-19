@@ -16,7 +16,21 @@ Given a pointer to pixel data, a 2-D shape is required to be interpreted as imag
     shape := {ptr: ptr, size: size, width: 800, height: 800, stride:800*4}
     buf := ImagePutBuffer(shape)
 
-Internally, `ImagePut.from_buffer(shape)` is called and creates a `pBitmap` from the given width, height, and stride. You may call `from_buffer` directly to get a `pBitmap` to avoid any redundant memory copies. Calling `pBitmap := ImagePutBitmap(shape)` returns a cloned bitmap. 
+Internally, `ImagePut.BufferToBitmap(shape)` is called and creates a `pBitmap` from the given width, height, and stride. `pBitmap := ImagePutBitmap(shape)` is a special function where **the user owns the pointer**. Therefore, to create a `pBitmap` that isn't backed by user owned memory you must make a copy with `ImagePutBuffer` which manages the memory for you:
+
+    ; Example showing how the pBitmap created via ImagePutBitmap is backed by user owned memory.
+    test := ImagePutBuffer("https://picsum.photos/1000")
+    shape := {ptr: test.ptr, size: test.size, width: test.width, height: test.height}
+    pBitmap := ImagePutBitmap(shape) ; Backed by user owned memory
+    buf := ImagePutBuffer(shape)     ; Copies data into ImagePut managed memory
+    test := ""                       ; Frees the backing pointer
+
+    ImagePutWindow(buf, "The clone has its memory managed by ImagePut")
+    MsgBox "Danger! Use after free. Will throw as the backing memory is freed."
+    ImagePutWindow(pBitmap, "should not be shown")
+    
+
+So, when in doubt make sure to use ImagePutBuffer() as it will always copy the memory into itself.
 
 Because ImagePut is smart, it's possible to make do with less information. For example, the stride can be omitted, leaving just the width and height.
 
