@@ -184,6 +184,8 @@ To make the background of an image transparent such as when loading a sprite use
     ImagePutWindow({screenshot: "Untitled - Notepad", crop: [0, 0, 100, 100]}) ; Uses BitBlt for screen capture
     ImagePutWindow({window: "Untitled - Notepad", crop: [0, 0, 100, 100]})     ; Uses PrintWindow for window capture
 
+#### The `ImagePut.ImageType(image)` function can be used to return one of the above strings.
+
 ## Output Functions
 
 ### ImagePutBase64(image, extension?, quality?)
