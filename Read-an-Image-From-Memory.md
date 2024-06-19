@@ -13,7 +13,7 @@ but rather some pointer `p` and its `size`.
 Given a pointer to pixel data, a 2-D shape is required to be interpreted as image data. All pixels are assumed to be 32-bit ARGB by default in the format of `0xAARRGGBB`.
 
     ; Shapes the buffer into an 800x800 image. The user defines ptr and size.
-    shape := ptr: ptr, size: size, width: 800, height: 800, stride:800*4}
+    shape := {ptr: ptr, size: size, width: 800, height: 800, stride:800*4}
     buf := ImagePutBuffer(shape)
 
 Internally, `ImagePut.from_buffer(shape)` is called and creates a `pBitmap` from the given width, height, and stride. You may call `from_buffer` directly to get a `pBitmap` to avoid any redundant memory copies. Calling `pBitmap := ImagePutBitmap(shape)` returns a cloned bitmap. 
