@@ -162,8 +162,8 @@ A: Yes. The Scan0 must point to `ptr + (Height-1)*Stride`. Stride must also be n
 
 A: 
 1. It copies the data into a buffer, which can either be
-    1. allocated by GDI+ 
-    2. allocated by the user. 
+    * allocated by GDI+ 
+    * allocated by the user. 
 2. It converts from one pixel format to the other. 
 3. It removes any negative stride.
 
