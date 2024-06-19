@@ -154,11 +154,11 @@ To make the background of an image transparent such as when loading a sprite use
 
 **Url** - A url must begin with `https://` or `ftp://`.
 
-**wallpaper** - The literal case insensitive string `"wallpaper"`.
+**Wallpaper** - The literal case insensitive string `"wallpaper"`.
 
-**wicBitmap** - Pointer to a Windows Imaging Component bitmap.
+**WICBitmap** - Pointer to a Windows Imaging Component bitmap commonly named `IWICBitmap`.
 
-**window** - Any string that matches the window title. Is affected by [SetTitleMatchMode](https://www.autohotkey.com/docs/commands/SetTitleMatchMode.htm). Use the special variable [`"A"`](https://www.autohotkey.com/docs/misc/WinTitle.htm#ActiveWindow) to match the current active window. Supports `ahk_id`, `ahk_class`, `ahk_pid`, etc. See [WinTitle](https://www.autohotkey.com/docs/misc/WinTitle.htm) for details. Uses the PrintWindow API.
+**Window** - Any string that matches the window title. Is affected by [SetTitleMatchMode](https://www.autohotkey.com/docs/commands/SetTitleMatchMode.htm). Use the special variable [`"A"`](https://www.autohotkey.com/docs/misc/WinTitle.htm#ActiveWindow) to match the current active window. Supports `ahk_id`, `ahk_class`, `ahk_pid`, etc. See [WinTitle](https://www.autohotkey.com/docs/misc/WinTitle.htm) for details. Uses the PrintWindow API.
 
 > Warning: `ahk_class` is case sensitive.
 
@@ -170,7 +170,7 @@ To make the background of an image transparent such as when loading a sprite use
     ImagePutWindow("ahk_id" 0x1234) ; Recommended for safe checking of valid hwnd.
 
     ; Window Class
-    ImagePutWindow("ahk_class notepad")
+    ImagePutWindow("ahk_class notepad") ; Could be ahk_class Notepad (case sensitive)
 
     ; Current Active Window
     ImagePutWindow("A")
