@@ -57,6 +57,25 @@ The following formats are rendered:
 
 Future: ico, exe, dll
 
+To open up every page of a PDF document use:
+
+    ; Process a PDF document.
+    ImagePutWindow("document.pdf")
+
+    ; Using a page number.
+    ImagePutWindow({pdf:"document.pdf", index:2}) ; page 2.
+
+    ; Process every page.
+    loop
+        try ImagePutWindow({pdf:"document.pdf", index:A_Index})
+        catch
+            break
+
+To make the background of an image transparent such as when loading a sprite use:
+
+    ImagePutWindow({sprite: true, image: "character.bmp"})
+
+
 ## Input Types
 
 **Base64** - A base64 string with an optional data URI scheme. Can start with `data:image/png;base64,`
@@ -81,45 +100,39 @@ Future: ico, exe, dll
 
 **Cursor** - The built-in variable `A_Cursor` or [any of its values.](https://www.autohotkey.com/docs/Variables.htm#Cursor)
 
-**DC** - Handle to a device context. An hBitmap should be selected onto the device context.
+**DC** - Handle to a device context. If an hBitmap is not selected onto the device context, a default black 1x1 pixel will be returned.
 
-**Desktop** - The case insensitive string `"desktop"`.
+**Desktop** - The literal case insensitive string `"desktop"` refers to the first window anchored behind the desktop icons. This special window can be created by the result of `ImagePutDesktop` or another third party program. 
 
-**EncodedBuffer**
+**EncodedBuffer** - Any image encoded as a file format such as WEBP stored inside a block of memory. This is different from a regular buffer object which stores pixel data directly. Imagine loading a PNG file into memory without decoding it.
 
-**file** - A file path to an image. Supported image formats: bmp, gif, jpg, png, tiff.
+**File** - A file path to an image. [Supported image formats](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#supported-formats)
 
     ImagePutWindow("cats.jpg")
 
-**hBitmap** - Handle to a GDI bitmap. When converting a hBitmap with transparency, visually similar but not pixel perfect images are created due to the impreciseness of division. This is a result of converting from a pre-multiplied ARGB to an ARGB pixel format.
+**HBitmap** - Handle to a GDI bitmap.
 
-**hex** - A hexadecimal string representing an encoded image.
+> Note: When converting a hBitmap with transparency, visually similar but not pixel perfect images are created due to the impreciseness of division. This is a result of converting from a pre-multiplied ARGB to an ARGB pixel format.
 
-**hIcon** - Handle to a GDI icon.
+**Hex** - A hexadecimal string representing an encoded image. Similar to base64 encoding except takes up more space.
 
-**monitor** - The monitor number. The number `0` denotes the entire virtual screen.
+**HIcon / HCursor** - Handle to a GDI icon or cursor. The only difference is the presence of an (x, y) coordinate that determines the hotspot or a point on the image that preformes a clicking action.
+
+**Monitor** - A monitor number between 0 and the number of monitors connected to the PC. The number `0` denotes the entire virtual screen. The number `1` denotes the primary monitor. The number `2` denotes a secondary number and so on...
 
     ImagePutWindow(0) ; Whole screen
     ImagePutWindow(1) ; First monitor
     ImagePutWindow(2) ; Second monitor
 
-**pdf** - A file path to a pdf file.
+**RandomAccessStream** - Pointer to an IRandomAccessStream interface.
 
-    ; Process a PDF document.
-    ImagePutWindow("document.pdf")
+**SafeArray** - A COM Object created with `ComObjArray(0x11, size)`.
 
-    ; Using a page number.
-    ImagePutWindow({pdf:"document.pdf", index:2}) ; page 2.
+**Screenshot** - Screen coordinates in an `[x,y,w,h]` or `[x,y,w,h,r] array. When a [WinTitle](https://www.autohotkey.com/docs/misc/WinTitle.htm) is specified as `r`, the `(x, y)` become relative to that window. Uses BitBlt.
 
-    ; Process every page.
-    loop
-        try ImagePutWindow({pdf:"document.pdf", index:A_Index})
-        catch
-            break
+> Note: A special syntax exists to take a screenshot of a window by specifying `ImagePutWindow({screenshot: [WinTitle](https://www.autohotkey.com/docs/misc/WinTitle.htm))`
 
-**RandomAccessStream** - Pointer to a RandomAccessStream interface.
-
-**screenshot** - Screen coordinates in an `[x,y,w,h]` or `[x,y,w,h,r] array where r is relative to a window. Can also be a hwnd or the [window title](https://www.autohotkey.com/docs/misc/WinTitle.htm). Uses BitBlt.
+> Warning: `ahk_class` is case sensitive.
 
     ; From the top-left (0, 0) with 200 width and 200 height.
     ImagePutWindow([0, 0, 200, 200])
@@ -133,19 +146,21 @@ Future: ico, exe, dll
     ; Use object notation to add crop or scale:
     ImagePutWindow({screenshot: "ahk_class notepad", crop: [0, 0, 100, 100]})
 
-**stream** - Pointer to a stream interface. This can be a memory stream, a file stream, an IWICStream, or anything that inherits from IStream.
+**SharedBuffer** - Should be created via `ImagePutSharedBuffer`. A global Windows name that denotes a file mapping object that is shared between processes. If you wish to create your own FileMapping prefix your global name with `ImagePut_` and omit the prefix when using ImagePut. The structure of an ImagePut specific FileMapping is the width and height as 32-bit unsigned integers followed by the image pixels. The stride or pitch can be interpreted from the size of the FileMapping and the height.
 
-**sprite** - Must be explicitly declared as: `{sprite:"character.bmp"}`. Can be a file path or a url. Samples the top-left pixel and sets all pixels of that color as transparent.
+**Stream** - Pointer to an IStream interface. This can be a memory stream, a file stream, an IWICStream, or anything that inherits from IStream.
 
-    ImagePutWindow({sprite: "character.bmp"})
+**Uri** - A base64 string that begins with meta such as `data:image/png;base64,`.
 
-**url** - A url must begin with `https://` or `ftp://`.
+**Url** - A url must begin with `https://` or `ftp://`.
 
-**wallpaper** - The case insensitive string `"wallpaper"`.
+**wallpaper** - The literal case insensitive string `"wallpaper"`.
 
 **wicBitmap** - Pointer to a Windows Imaging Component bitmap.
 
 **window** - Any string that matches the window title. Is affected by [SetTitleMatchMode](https://www.autohotkey.com/docs/commands/SetTitleMatchMode.htm). Use the special variable [`"A"`](https://www.autohotkey.com/docs/misc/WinTitle.htm#ActiveWindow) to match the current active window. Supports `ahk_id`, `ahk_class`, `ahk_pid`, etc. See [WinTitle](https://www.autohotkey.com/docs/misc/WinTitle.htm) for details. Uses the PrintWindow API.
+
+> Warning: `ahk_class` is case sensitive.
 
     ; Window Title
     ImagePutWindow("Untitled - Notepad")
