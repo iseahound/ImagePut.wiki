@@ -168,6 +168,7 @@ A:
 3. It removes any negative stride.
 
 
+
 ## Streams
 
 
@@ -320,6 +321,10 @@ Yet creating a RandomAccessStream over a Stream returns a new RandomAccessStream
     }
 
 
+### Q: Does `GdipSaveImageToStream` move the stream pointer?
+
+A: Yes, by some random amount.
+
 ### Q: What does `GdipCreateBitmapFromStream` actually do?
 
 A: Yes. In fact it does several things.
@@ -331,7 +336,7 @@ A: Yes. In fact it does several things.
 5. Should never create more than one bitmap based on a single stream. Otherwise, only part of the stream will be loaded when all bitmaps are queried at once. Most likely a data race.
 6. If you happen to have more than one bitmap on a single underlying stream, you can call GdipCloneImage to eliminate this problem.
 7. Freeing the stream after bitmap creation is perfectly fine. In fact, that's probably what the extra **3** references are for.
-8. If you are unsure whether a stream is being controlled by a GDI+ Bitmap, just clone the stream anyways, and reset the stream pointer (to prevent the inheritance of a random seek position **#2**). Use `IStream::Clone`. Then call GdipCreateBitmapFromStream.
+8. If you are unsure whether a stream is being controlled by a GDI+ Bitmap, just clone the stream anyways, and reset the stream pointer (to prevent the inheritance of a random seek position **#2**). Steps: (1) Use `IStream::Clone`. (2) If loading with GDI+ call GdipCreateBitmapFromStream OR (2) If using the stream for something else, reset the stream pointer with `IStream_Reset`.
 9. `GdipCreateBitmapFromStream` is a lazy wrapper. Image data is copied when:
     * `LockBits` wis called with the read flag set
     * When being drawn on via `pGraphics`
