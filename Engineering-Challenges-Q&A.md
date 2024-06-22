@@ -256,6 +256,31 @@ A: Yes. The user is responsible for cloning the stream to make it unique. `Creat
         return pStream
     }
 
+In addition, the returned IStream has its seek position reset to 0 by `CreateStreamOverRandomAccessStream`...
+
+    ; Create a stream and set its seek position to 100.
+    stream := ImagePutStream("https://picsum.photos/200")
+    ComCall(Seek := 5, stream, "uint64", 100, "uint", 0, "uint64*", &current:=0)
+
+    ; Create a RandomAccessStream, which has its separate seek pointer.
+    IID_IRandomAccessStream := Buffer(16)
+    DllCall("ole32\IIDFromString", "wstr", "{905A0FE1-BC53-11DF-8C49-001E4FC686DA}", "ptr", IID_IRandomAccessStream , "hresult")
+    DllCall("shcore\CreateRandomAccessStreamOverStream", "ptr", stream, "uint", 1, "ptr", IID_IRandomAccessStream, "ptr*", &IRandomAccessStream:=0, "hresult")
+
+    (ComCall(Seek := 5, stream, "uint64", 0, "uint", 1, "uint64*", &current), current != 0 && MsgBox("Seek Position still: " current))
+
+    ; CreateStreamOverRandomAccessStream just resets the seek position to 0 and returns the original stream!
+    IID_IStream := Buffer(16)
+    DllCall("ole32\IIDFromString", "wstr", "{0000000C-0000-0000-C000-000000000046}", "ptr", IID_IStream, "hresult")
+    DllCall("shcore\CreateStreamOverRandomAccessStream", "ptr", IRandomAccessStream, "ptr", IID_IStream, "ptr*", &stream2:=0, "hresult")
+
+    (ComCall(Seek := 5, stream, "uint64", 0, "uint", 1, "uint64*", &current), MsgBox("Seek Position is: " current " ?" ))
+
+    ; Test to show that the streams are the same!
+    ComCall(Seek := 5, stream, "uint64", 100, "uint", 0, "uint64*", &current:=0)
+    (ComCall(Seek := 5, stream, "uint64", 0, "uint", 1, "uint64*", &current), current != 0 && MsgBox(current))
+    (ComCall(Seek := 5, stream2, "uint64", 0, "uint", 1, "uint64*", &current), current != 0 && MsgBox(current))
+
 
 ### Q: How does reference counting work with Streams and RandomAccessStreams?
 
