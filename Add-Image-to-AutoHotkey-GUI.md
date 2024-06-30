@@ -1,8 +1,8 @@
-Let's start with the [example](https://www.autohotkey.com/docs/v2/lib/Gui.htm#ExImageViewer) from the AutoHotkey documentation that uses [Gui.AddPicture](https://www.autohotkey.com/docs/v2/lib/GuiControls.htm#Picture):
+Default AutoHotkey [example](https://www.autohotkey.com/docs/v2/lib/Gui.htm#ExImageViewer) using [Gui.AddPicture]:(https://www.autohotkey.com/docs/v2/lib/GuiControls.htm#Picture):
 
 ![1](https://github.com/iseahound/ImagePut/assets/9779668/3bee23fe-b482-4027-9a69-ffedd94159c3)
 
-And compare that with ImagePut: [\[code + image\]](https://github.com/iseahound/ImagePut/wiki/Add-Image-to-AutoHotkey-GUI#conclusion) Note: Supports **WEBP** and **HEIC**. Does not support animated AVIF.
+Animations with ImagePut: [\[code + image\]](https://github.com/iseahound/ImagePut/wiki/Add-Image-to-AutoHotkey-GUI#conclusion) Note: Supports **WEBP** and **HEIC**. Does not support animated AVIF.
 
 ![Animation](https://github.com/iseahound/ImagePut/assets/9779668/1eaac5e9-6cbe-450d-9684-d2c608817ab4)
 
