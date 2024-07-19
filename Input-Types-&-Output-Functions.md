@@ -310,9 +310,9 @@ Returns a buffer object that contains the encoded image. Similar to an IStream e
 
 ### ImagePutExplorer(image, default?)
 
-* default - `A_Desktop` if not specified.
+* default - If no explorer window is found, specifies a default location to place the file such as `A_Desktop`. If omitted, no paste will be performed.
 
-Returns the filepath of the image. Saves the image into the most recent explorer window the user has open. If this cannot be found, defaults to the default parameter or the desktop. If the mouse cursor is hovering the desktop, the file will be saved onto the desktop.
+Returns the filepath of the image. Saves the image into the **most recent** explorer window the user has open. If this cannot be found, defaults to the default parameter.
 
     ; This function is useful for copying images from Figma.
     ; Paste the image on the clipboard into an open explorer window.
