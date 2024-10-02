@@ -172,9 +172,9 @@ A:
 ## Streams
 
 
-### Q: Is the fastest way to load a file SHCreateStreamOnFileEx?
+### Q: What is the fastest way to load a file?
 
-A: No! In order of fastest to slowest:
+A: In order of fastest to slowest:
 
 1. GlobalAlloc and CreateStreamOnHGlobal.
 2. SHCreateStreamOnFileEx
