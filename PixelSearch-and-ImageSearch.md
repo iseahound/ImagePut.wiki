@@ -26,7 +26,7 @@ For all 20+ input types, see [here](https://github.com/iseahound/ImagePut/wiki/I
 * ptr - The pointer to the byte array holding the image.
 * size - The size of the byte array.
 * width, height - Get the width and height of the image.
-* stride, pitch - Calculates the scanline length (greater than or equal to width)
+* stride, pitch - Calculates the scanline length using `size // height`
 * pBitmap - A GDI+ Bitmap reference to the byte array.
 
 #### Basic Methods
