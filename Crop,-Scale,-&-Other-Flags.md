@@ -59,7 +59,7 @@ Use the `upscale` and `downscale` flags to force a single scaling direction. Thi
 
 ### Minsize / Maxsize
 
-Sets the minimum or maximum dimensions of the image. Minsize will fill the image to the dimensions (rightmost). Maxsize will fit the image (center). 
+Sets the minimum or maximum dimensions of the image. Minsize will fill the image to the dimensions. (See rightmost image below.) Maxsize will fit the image. (See center image below.)
 
 ![image](https://github.com/user-attachments/assets/51b16df9-d39a-4e8e-9697-5e7bc5287ab6)
 
