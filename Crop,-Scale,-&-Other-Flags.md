@@ -69,9 +69,9 @@ Sets the minimum or maximum dimensions of the image. Minsize will fill the image
     ; This image size will never exceed the maximum dimensions of 1000 x 1000.
     ImagePutWindow({image: "cats.jpg", maxsize: [1000, 1000]})
 
-> Note 1: You can combine `minsize` **and** `maxsize` with one of the following: `upscale`, `downscale`, or `scale`.
+> Note 1: You can combine `minsize` AND `maxsize` with one of the following: `upscale`, `downscale`, or `scale`.
 
-> Note 2: A single value such as `minsize: [250]` will assume a 250 x 250 box. Likewise `maxsize: [250]` does the same.
+> Note 2: A single value such as `minsize: [250]` or `maxsize: [250]` will assume a 250 x 250 box.
 
 ### Decode
 
