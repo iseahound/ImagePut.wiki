@@ -55,7 +55,7 @@ Use the `upscale` and `downscale` flags to force a single scaling direction. Thi
     ; Resize to 640 x 480 if and only if the input is bigger.
     ImagePutWindow({image: "cats.jpg", downscale: [640, 480]})
 
-> Note: Setting a single value array such as `downscale: [300]` will fill the image such that one side is exactly 300 and the other edge is a bigger value. Using `upscale: [1000]` will fit the image such that one edge is exactly 1000 and the other edge is smaller than 1000. Consider using `minsize` and `maxsize` to specify the width and height.
+> Note: Setting a single value array such as `downscale: [300]` will fill the image such that one side is exactly 300 and the other edge bigger than 300. Using `upscale: [1000]` will fit the image such that one edge is exactly 1000 and the other edge is smaller than 1000. Consider using `minsize` and `maxsize` instead to specify a 2-parameter width and height.
 
 ### Minsize / Maxsize
 
