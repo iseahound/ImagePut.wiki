@@ -45,7 +45,7 @@ To calculate a missing edge, use a size array and replace one of the parameters 
     ImagePutWindow({image: "cats.jpg", scale: ["", 480]})
     ImagePutWindow({image: "cats.jpg", scale: ["auto", 480]}) ; Easier to understand.
 
-### UpScale / DownScale
+### Upscale / Downscale
 
 Use the `upscale` and `downscale` flags to force a single scaling direction. This can be useful to enforce upscaling or downscaling only. You can substitute `"auto"` as one of the dimensions to preserve the aspect ratio. 
 
@@ -57,9 +57,9 @@ Use the `upscale` and `downscale` flags to force a single scaling direction. Thi
 
 > Note: Setting a single value array such as `downscale: [300]` will fill the image such that one side is exactly 300 and the other edge is a bigger value. Using `upscale: [1000]` will fit the image such that one edge is exactly 1000 and the other edge is smaller than 1000. Consider using `minsize` and `maxsize` to specify the width and height.
 
-### MinSize / MaxSize
+### Minsize / Maxsize
 
-Sets the minimum or maximum dimensions of the image. MinSize will fill the image to the dimensions. MaxSize will fit the image. 
+Sets the minimum or maximum dimensions of the image. Minsize will fill the image to the dimensions. Maxsize will fit the image. 
 
 ![image](https://github.com/user-attachments/assets/51b16df9-d39a-4e8e-9697-5e7bc5287ab6)
 
