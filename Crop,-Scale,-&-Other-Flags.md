@@ -47,13 +47,31 @@ To calculate a missing edge, use a size array and replace one of the parameters 
 
 ### Upscale / Downscale
 
-Use the `upscale` and `downscale` flags to force a single direction. This can be useful to enforce upscaling or downscaling only.  
+Use the `upscale` and `downscale` flags to force a single scaling direction. This can be useful to enforce upscaling or downscaling only. You can substitute `"auto"` as one of the dimensions to preserve the aspect ratio. 
 
     ; Resize to 640 x 480 if and only if the input is smaller.
     ImagePutWindow({image: "cats.jpg", upscale: [640, 480]})
 
     ; Resize to 640 x 480 if and only if the input is bigger.
     ImagePutWindow({image: "cats.jpg", downscale: [640, 480]})
+
+> Note: Setting a single value array such as `downscale: [300]` will fill the image such that one side is exactly 300 and the other edge is a bigger value. Using `upscale: [1000]` will fit the image such that one edge is exactly 1000 and the other edge is smaller than 1000. Consider using `minsize` and `maxsize` to specify the width and height.
+
+### MinSize / MaxSize
+
+Sets the minimum or maximum dimensions of the image. MinSize will fill the image to the dimensions. MaxSize will fit the image. 
+
+![image](https://github.com/user-attachments/assets/51b16df9-d39a-4e8e-9697-5e7bc5287ab6)
+
+    ; This will ensure that the image has a minimum width of 300 and a minimum height of 200.
+    ImagePutWindow({image: "cats.jpg", minsize: [300, 200]})
+
+    ; This image size will never exceed the maximum dimensions of 1000 x 1000.
+    ImagePutWindow({image: "cats.jpg", maxsize: [1000, 1000]})
+
+> Note 1: You can combine `minsize` and `maxsize` with either `upscale`, `downscale`, or `scale`.
+
+> Note 2: A single value such as `minsize: [250]` will assume a 250 x 250 box. Likewise `maxsize: [250]` does the same.
 
 ### Decode
 
