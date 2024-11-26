@@ -63,6 +63,7 @@ Use `buf.crop(0, 0, 1000, 200)` instead.
 `ImagePutBuffer` always creates a copy of the memory:
 
     buf := ImagePutBuffer({ptr: ptr, size: size, width: 300, height: 200, stride:300*4})
+    MsgBox buf.pBitmap
 
 To directly give ownership of the pointer to ImagePut without copying:
 
