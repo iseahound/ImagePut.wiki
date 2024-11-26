@@ -52,7 +52,7 @@ It is possible to alter the width and height after the fact. This may lead to re
 
 Use `buf.crop(0, 0, 1000, 200)` instead.
 
-#### Ownership
+## Ownership
 
 `pBitmap := ImagePutBitmap(shape)` is **the only special function where the user owns the pointer**. In other words, if the user writes to the pointer, all changes are reflected on the pBitmap. Likewise, if the pointer is deleted the pBitmap becomes a dangling pointer referencing freed memory, also known as a bug.
 
