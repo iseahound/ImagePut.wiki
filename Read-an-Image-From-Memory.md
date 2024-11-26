@@ -1,19 +1,22 @@
-Chances are, if you are reading this page, you have a pointer to memory and would like to convert it to an image.
+Chances are, your pointer is **not**:
 
-So that means your pointer is very likely not going to be a:
+* an `IStream`
+* an `IRandomAccessStream`
+* or a `pBitmap`
 
-* IStream
-* IRandomAccessStream
-* pBitmap
-
-but rather some pointer `p` and its `size`.
+but rather some pointer `ptr` and its `size`.
 
 ### Pointer to Pixel Data
 
-Given a pointer to pixel data, a 2-D shape is required to be interpreted as image data. All pixels are assumed to be 32-bit ARGB by default in the format of `0xAARRGGBB`.
+Given a pointer to pixel data, create a 2-D shape by adding `width` **or** `height`. All pixels are assumed to be 32-bit ARGB by default in the format of `0xAARRGGBB`.
 
-    ; Shapes the buffer into an 800x800 image. The user defines ptr and size.
-    shape := {ptr: ptr, size: size, width: 800, height: 800, stride:800*4}
+    ; Shapes the buffer into an 300x200 image. The user defines ptr and size.
+    shape := {ptr: ptr, size: size, width: 300, height: 200, stride:300*4}
+    buf := ImagePutBuffer(shape)
+
+    ; Only width or height is needed to infer a 2-D shape.
+    shape := {ptr: ptr, size: size, width: 300}
+    shape := {ptr: ptr, size: size, height: 200}
     buf := ImagePutBuffer(shape)
 
 Internally, `ImagePut.BufferToBitmap(shape)` is called and creates a `pBitmap` from the given width, height, and stride. `pBitmap := ImagePutBitmap(shape)` is a special function where **the user owns the pointer**. Therefore, to create a `pBitmap` that isn't backed by user owned memory you must make a copy with `ImagePutBuffer` which manages the memory for you:
