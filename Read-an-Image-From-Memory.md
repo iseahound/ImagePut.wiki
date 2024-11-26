@@ -35,6 +35,7 @@ Full definition:
 
 A Scan0 refers to the first scanline of the image. In a top-down bitmap, the ptr = Scan0. In a bottom-up bitmap, the ptr refers to the beginning of the allocated memory, while the Scan0 points to the last row of the bitmap. Because the Scan0 points to the last row of the allocated memory, the Scan0 should be negative here, to allow the image to be read from the bottom to the top. Hence the name bottom-up bitmap.
 
+> Whether to pass the ptr or the Scan0 depends on the signs of the height and stride:
 > 1. Case 1: (+) height (+) stride -> Use ptr or Scan0 (top-down bitmap)
 > 2. Case 2: (+) height (-) stride -> Use Scan0 only (bottom-up bitmap)
 > 3. Case 3: (-) height (+) stride -> Use ptr only (bottom-up bitmap)
