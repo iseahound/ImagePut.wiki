@@ -28,7 +28,7 @@ Full definition:
     shape := {ptr: ptr, size: size, width: 300, height: 200, stride:300*4}
     buf := ImagePutBuffer(shape)
 
-#### Bottom-up bitmaps, negative Height, Negative Stride, and Scan0 - Skip this section if you don't understand.
+#### Bottom-up bitmaps, Negative Height, Negative Stride, and Scan0 - Skip this section if you don't understand.
 
 1. A negative height will flip the image.
 2. The stride could be negative if you are passing a Scan0 instead of a ptr.
