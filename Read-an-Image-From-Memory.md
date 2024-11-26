@@ -43,7 +43,7 @@ A Scan0 refers to the first scanline of the image. In a top-down bitmap, the ptr
 
 #### Changing width, height or stride after creation
 
-It is possible to alter the width and height after the fact. However, this may lead to read errors.
+It is possible to alter the width and height after the fact. However, this may lead to read errors if the allocated memory is not big enough.
 
     ; Reduces the height of the image to 200.
     buf := ImagePutBuffer("cats.jpg")
