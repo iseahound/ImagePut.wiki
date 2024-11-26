@@ -54,7 +54,7 @@ Use `buf.crop(0, 0, 1000, 200)` instead.
 
 ## Ownership
 
-`pBitmap := ImagePutBitmap(shape)` is **the only special function where the user owns the pointer**. In other words, if the user writes to the pointer, all changes are reflected on the pBitmap. Likewise, if the pointer is deleted the pBitmap becomes a dangling pointer referencing freed memory, also known as a bug.
+`pBitmap := ImagePutBitmap(shape)` **is the only special function where the user owns the pointer**. In other words, if the user writes to the pointer, all changes are reflected on the pBitmap. Likewise, if the pointer is deleted the pBitmap becomes a dangling pointer referencing freed memory, also known as a bug.
 
 > Internally, `ImagePut.BufferToBitmap(shape)` is called and creates a `pBitmap` from the given width, height, and stride. 
 
@@ -80,7 +80,7 @@ To directly give ownership of the pointer to ImagePut without copying:
     obj := ""            ; Delete the original object.
     buf.show(1)
 
-Another example using the constructor of BitmapBuffer(ptr?, size?, width?, height?):
+Another example using the constructor of `ImagePut.BitmapBuffer(ptr?, size?, width?, height?)`:
 
     ; Allocate global memory.
     size := 4 * 300 * 200
