@@ -483,9 +483,9 @@ Returns a base64 string with a URI header. Same as ImagePutBase64 except a MIME 
 
 Uploads the image to Imgur and returns a URL. **Useful for testing purposes only. YOU WILL GET IP BANNED FOR ABUSE.**
 
-> Images uploaded to Imgur are permanently uploaded. Do not use this function with sensitive data. They cannot ever be deleted.
+> Note 1: Images are permanently uploaded. Do not use this function with sensitive data. NO DELETION IS POSSIBLE.
 
-> I am not the owner of the API key. 
+> Note 2: I am not the owner of the API key. 
 
     ; Upload image to Imgur
     Run ImagePutUrl("cats.jpg")
