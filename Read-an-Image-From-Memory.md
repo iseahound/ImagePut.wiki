@@ -6,17 +6,19 @@ Chances are, your pointer is **not**:
 
 but rather some pointer `ptr` and its `size`.
 
-### Pointer to Pixel Data
+#### Pointer to Pixel Data
 
 Given a pointer to pixel data, create a 2-D shape by adding `width` **or** `height`. All pixels are assumed to be 32-bit ARGB by default in the format of `0xAARRGGBB`.
-
-    ; Shapes the buffer into an 300x200 image. The user defines ptr and size.
-    shape := {ptr: ptr, size: size, width: 300, height: 200, stride:300*4}
-    buf := ImagePutBuffer(shape)
 
     ; Only width or height is needed to infer a 2-D shape.
     shape := {ptr: ptr, size: size, width: 300}
     shape := {ptr: ptr, size: size, height: 200}
+    buf := ImagePutBuffer(shape)
+
+Full definition:
+
+    ; Shapes the buffer into an 300x200 image. The user defines ptr and size.
+    shape := {ptr: ptr, size: size, width: 300, height: 200, stride:300*4}
     buf := ImagePutBuffer(shape)
 
 Internally, `ImagePut.BufferToBitmap(shape)` is called and creates a `pBitmap` from the given width, height, and stride. `pBitmap := ImagePutBitmap(shape)` is a special function where **the user owns the pointer**. Therefore, to create a `pBitmap` that isn't backed by user owned memory you must make a copy with `ImagePutBuffer` which manages the memory for you:
