@@ -117,7 +117,7 @@ No set order of evaluation is guaranteed. To see the current order of evaluation
 
 ## Complete Function List
 
-* [ImagePutBase64](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputbase64image-extension-quality)(image, extension?, quality?)
+* [ImagePutBase64(image, extension?, quality?)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputbase64image-extension-quality)
 * [ImagePutBitmap(image)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputbitmapimage)
 * [ImagePutBuffer(image)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputbufferimage) - Creates a pixel buffer for PixelSearch and ImageSearch. 
 * [ImagePutClipboard(image)](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputclipboardimage)
