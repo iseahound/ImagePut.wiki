@@ -56,7 +56,7 @@ Use `buf.crop(0, 0, 1000, 200)` instead.
 
 `pBitmap := ImagePutBitmap(shape)` is **the only special function where the user owns the pointer**. In other words, if the user writes to the pointer, all changes are reflected on the pBitmap. Likewise, if the pointer is deleted the pBitmap becomes a dangling pointer referencing freed memory, also known as a bug.
 
-> Note: Internally, `ImagePut.BufferToBitmap(shape)` is called and creates a `pBitmap` from the given width, height, and stride. 
+> Internally, `ImagePut.BufferToBitmap(shape)` is called and creates a `pBitmap` from the given width, height, and stride. 
 
 #### Giving pointer ownership to ImagePut
 
