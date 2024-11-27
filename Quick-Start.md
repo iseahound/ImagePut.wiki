@@ -33,9 +33,7 @@ hwnd := ImageShow("https://picsum.photos/200")
 
 3. Run the above script. You should see a randomly generated image on screen. Press `Win` + `c` or `Win` + `s` to activate the hotkeys.
 
-# Overview list:
-
-#### Accepts:
+## Accepts:
 
 * base64
     * URI
