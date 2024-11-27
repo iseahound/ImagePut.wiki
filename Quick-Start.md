@@ -87,9 +87,6 @@ hwnd := ImageShow("https://picsum.photos/200")
     * MemoryStream
     * FileStream
     * Anything that inherits from IStream
-* sprite
-    * file
-    * url
 * url
 * wallpaper
 * wicbitmap
