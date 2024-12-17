@@ -76,6 +76,8 @@ All parameters are optional.
 
 #### Stride / Pitch
 
+The stride is always the number of bytes and never the number of bits.
+
     buf.stride := 4 * width  ; set stride manually if needed
 
 ## Ownership
