@@ -54,6 +54,8 @@ It is possible to alter the width and height after the fact. This may lead to re
 
 Use `buf.crop(0, 0, 1000, 200)` instead.
 
+
+## ImagePut.BitmapBuffer
 #### Constuctor
 
 All parameters are optional.
