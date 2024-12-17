@@ -20,7 +20,9 @@ Given a pointer to pixel data, create a 2-D shape by adding `width` **or** `heig
 > 2. ptr, stride, height
 > 3. ptr, size, width
 > 4. ptr, size, height
-> 5. ptr, size, stride 
+> 5. ptr, size, stride
+
+> The `stride` property can be renamed `pitch`. 
 
 Full definition:
 
