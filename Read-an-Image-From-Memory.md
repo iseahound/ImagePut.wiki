@@ -144,6 +144,6 @@ Example showing how the pBitmap created via ImagePutBitmap is backed by user own
 
     ImagePutWindow(buf.pBitmap, "The clone has its memory managed by ImagePut")
     MsgBox "Danger! Use after free. Will throw as the backing memory is freed."
-    ImagePutWindow(pBitmap, "should not be shown")
+    ImagePutWindow(pBitmap, "This window never appears due to a memory access violation error")
     
 When in doubt, use ImagePutBuffer() as it will always copy the memory into itself.
