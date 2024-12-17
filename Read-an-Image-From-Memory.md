@@ -62,17 +62,19 @@ Use `buf.crop(0, 0, 1000, 200)` instead.
 
 > Internally, `ImagePut.BufferToBitmap(shape)` is called and creates a `pBitmap` from the given width, height, and stride. 
 
-#### Transfer ownership to ImagePut
+#### Create a copy of the memory
 
 `ImagePutBuffer` always creates a copy of the memory:
 
     buf := ImagePutBuffer({ptr: ptr, size: size, width: 300, height: 200, stride:300*4})
     MsgBox buf.pBitmap
 
-To directly give ownership of the pointer to ImagePut without copying:
+#### Borrow the pointer / Give read-only access to the memory:
 
     buf := ImagePut.BitmapBuffer(ptr, size, 300, 200) ; stride is calculated automatically
     buf.stride := 300*4                               ; if needed to be set manually
+
+> Obviously nothing prevents writing to the buffer such as `buf[0, 100] := 0xFF`. It's just good practice.
 
 Examples
 
