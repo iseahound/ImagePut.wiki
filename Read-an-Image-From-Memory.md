@@ -22,13 +22,16 @@ Given a pointer to pixel data, create a 2-D shape by adding `width` **or** `heig
 > 4. ptr, size, height
 > 5. ptr, size, stride
 
+> The `stride` property can be renamed `pitch`. 
+> 6. ptr, pitch, height
+> 7. ptr, pitch, stride
+
 Full definition:
 
     ; Shapes the buffer into an 300x200 image. The user defines ptr and size.
     shape := {ptr: ptr, size: size, width: 300, height: 200, stride:300*4}
     buf := ImagePutBuffer(shape)
 
-> The `stride` property can be renamed `pitch`. 
 
 #### Bottom-up bitmaps, Negative Height, Negative Stride, and Scan0 - Skip this section if you don't understand.
 
