@@ -102,7 +102,7 @@ Use `buf.crop(0, 0, 1000, 200)` instead.
 
 #### Transfer ownership of the pointer:
 
-Transfer ownership of a smart pointer such as an AutoHotkey Buffer object:
+Smart pointer:
 
     ; A white rectangle allocated by the user:
     obj := Buffer(240000, 0xFF) ; 4 * width * height ➡️ 4 × 300 × 200 = 240000
@@ -113,7 +113,7 @@ Transfer ownership of a smart pointer such as an AutoHotkey Buffer object:
     obj := ""      ; Delete the original buffer
     buf.show(1)
 
-Transfer ownership of a pointer:
+Normal pointer:
 
     ; Allocate global memory.
     size := 4 * 300 * 200
