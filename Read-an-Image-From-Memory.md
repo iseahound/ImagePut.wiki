@@ -54,6 +54,21 @@ It is possible to alter the width and height after the fact. This may lead to re
 
 Use `buf.crop(0, 0, 1000, 200)` instead.
 
+#### Constuctor
+
+All parameters are optional.
+
+    buf := ImagePut.BitmapBuffer(ptr?, size?, width?, height?)  ; stride calculated automatically
+    buf.stride := 4 * width                                     ; set stride manually if needed
+
+#### Prototype
+
+    buf := ImagePut.BitmapBuffer()
+    buf.ptr := obj.ptr
+    buf.size := obj.size
+    buf.width := 300
+    buf.height := 200
+
 ## Ownership
 
 #### IMPORTANT!
@@ -72,43 +87,40 @@ Use `buf.crop(0, 0, 1000, 200)` instead.
 #### Borrow the pointer / Give read-only access to the memory:
 
     buf := ImagePut.BitmapBuffer(ptr, size, 300, 200) ; stride is calculated automatically
-    buf.stride := 300*4                               ; if needed to be set manually
 
 > Obviously nothing prevents writing to the buffer such as `buf[0, 100] := 0xFF`. It's just good practice.
 
 #### Transfer ownership of the pointer:
 
-    ; A white rectangle allocated by the user:
-    obj := Buffer(240000, 0xFF) ; 4 * width * height = 4 × 300 × 200 = 240000
+Transfer ownership of a smart pointer such as an AutoHotkey Buffer object:
 
-    ; Method #1 - Prototype
-    buf := ImagePut.BitmapBuffer()
-    buf.ptr := obj.ptr
-    buf.size := obj.size
-    buf.width := 300
-    buf.height := 200
-    buf.reference := obj ; Doesn't matter what you name this property.
-    obj := ""            ; Delete the original object.
+    ; A white rectangle allocated by the user:
+    obj := Buffer(240000, 0xFF) ; 4 * width * height ➡️ 4 × 300 × 200 = 240000
+
+    ; Constructor - ImagePut.BitmapBuffer(ptr, size, width, height)
+    buf := ImagePut.BitmapBuffer(ptr, size, 300, 200)
+    buf.ref := obj ; Doesn't matter what this property name is!
+    obj := ""      ; Delete the original buffer
     buf.show(1)
 
-Another example using the constructor of `ImagePut.BitmapBuffer(ptr?, size?, width?, height?)`:
+Transfer ownership of a pointer:
 
     ; Allocate global memory.
     size := 4 * 300 * 200
     ptr := DllCall("GlobalAlloc", "uint", 0, "uptr", size, "ptr")
 
-    ; Method #2 - Constructor
+    ; Constructor - ImagePut.BitmapBuffer(ptr, size, width, height)
     buf := ImagePut.BitmapBuffer(ptr, size, 300, 200)
     buf.free := DllCall.Bind("GlobalFree", "ptr", ptr)
     buf.show(1)
 
-To add a function to free the underlying memory, use the following ways:
+Different ways to attach a cleanup function to ImagePut.BitmapBuffer:
 
-1. Define a function reference as `.free`
-2. Define an array of function references as `.free`
+1. Define a function reference as `.free` shown above.
+2. Define an array of function references as `.free` such as `buf.free := [callback1, callback2]`
 3. Create a `.Cleanup()` function.
 
-> Note: `.free` is a property with a function reference or an array of function references. `.Cleanup()` is a method.
+> `.Cleanup()` is a method. `.free` is a value: (1) a function reference or (2) an array of function references. 
 
 #### Demonstrating what happens when the pointer is freed before pBitmap. 
 
@@ -123,4 +135,4 @@ To add a function to free the underlying memory, use the following ways:
     MsgBox "Danger! Use after free. Will throw as the backing memory is freed."
     ImagePutWindow(pBitmap, "should not be shown")
     
-So, when in doubt make sure to use ImagePutBuffer() as it will always copy the memory into itself.
+When in doubt, use ImagePutBuffer() as it will always copy the memory into itself.
