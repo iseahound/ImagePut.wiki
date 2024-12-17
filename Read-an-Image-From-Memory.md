@@ -76,7 +76,7 @@ Use `buf.crop(0, 0, 1000, 200)` instead.
 
 > Obviously nothing prevents writing to the buffer such as `buf[0, 100] := 0xFF`. It's just good practice.
 
-Examples
+#### Transfer ownership of the pointer:
 
     ; A white rectangle allocated by the user:
     obj := Buffer(240000, 0xFF) ; 4 * width * height = 4 × 300 × 200 = 240000
