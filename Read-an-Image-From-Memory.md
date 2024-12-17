@@ -132,9 +132,10 @@ Different ways to attach a cleanup function to ImagePut.BitmapBuffer:
 
 > `.Cleanup()` is a method. `.free` is a value: (1) a function reference or (2) an array of function references. 
 
-#### Demonstrating what happens when the pointer is freed before pBitmap. 
+#### Demonstrating use-after-free memory error:
 
-    ; Example showing how the pBitmap created via ImagePutBitmap is backed by user owned memory.
+Example showing how the pBitmap created via ImagePutBitmap is backed by user owned memory.
+
     test := ImagePutBuffer("https://picsum.photos/1000")
     shape := {ptr: test.ptr, size: test.size, width: test.width, height: test.height}
     pBitmap := ImagePutBitmap(shape) ; Backed by user owned memory
