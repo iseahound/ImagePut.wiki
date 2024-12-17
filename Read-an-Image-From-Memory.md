@@ -56,12 +56,12 @@ Use `buf.crop(0, 0, 1000, 200)` instead.
 
 
 ## ImagePut.BitmapBuffer
+
 #### Constuctor
 
 All parameters are optional.
 
     buf := ImagePut.BitmapBuffer(ptr?, size?, width?, height?)  ; stride calculated automatically
-    buf.stride := 4 * width                                     ; set stride manually if needed
 
 #### Prototype
 
@@ -70,6 +70,10 @@ All parameters are optional.
     buf.size := obj.size
     buf.width := 300
     buf.height := 200
+
+#### Stride / Pitch
+
+    buf.stride := 4 * width  ; set stride manually if needed
 
 ## Ownership
 
