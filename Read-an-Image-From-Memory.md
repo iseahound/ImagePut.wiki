@@ -46,18 +46,6 @@ A Scan0 refers to the first scanline of the image. In a top-down bitmap, the ptr
 > 3. Case 3: (-) height (+) stride -> Use ptr only (bottom-up bitmap)
 > 4. Case 4: (-) height (-) stride -> Use Scan0 only (top-down bitmap)
 
-#### Changing width, height or stride after creation
-
-It is possible to alter the width and height after the fact. This may lead to read errors if the allocated memory is not big enough.
-
-    ; Reduces the height of the image to 200.
-    buf := ImagePutBuffer("cats.jpg")
-    buf.height := 200
-    buf.show()
-
-Use `buf.crop(0, 0, 1000, 200)` instead.
-
-
 ## ImagePut.BitmapBuffer
 
 #### Constuctor
@@ -79,6 +67,17 @@ All parameters are optional.
 The stride is always the number of bytes and never the number of bits.
 
     buf.stride := 4 * width  ; set stride manually if needed
+
+#### Changing width, height or stride after creation
+
+It is possible to alter the width and height after the fact. This may lead to read errors if the allocated memory is not big enough.
+
+    ; Reduces the height of the image to 200.
+    buf := ImagePutBuffer("cats.jpg")
+    buf.height := 200
+    buf.show()
+
+Use `buf.crop(0, 0, 1000, 200)` instead.
 
 ## Ownership
 
