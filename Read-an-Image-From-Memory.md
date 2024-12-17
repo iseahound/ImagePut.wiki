@@ -62,7 +62,7 @@ Use `buf.crop(0, 0, 1000, 200)` instead.
 
 > Internally, `ImagePut.BufferToBitmap(shape)` is called and creates a `pBitmap` from the given width, height, and stride. 
 
-#### Giving pointer ownership to ImagePut
+#### Transfer ownership to ImagePut
 
 `ImagePutBuffer` always creates a copy of the memory:
 
@@ -70,6 +70,11 @@ Use `buf.crop(0, 0, 1000, 200)` instead.
     MsgBox buf.pBitmap
 
 To directly give ownership of the pointer to ImagePut without copying:
+
+    buf := ImagePut.BitmapBuffer(ptr, size, 300, 200) ; stride is calculated automatically
+    buf.stride := 300*4                               ; if needed to be set manually
+
+Examples
 
     ; A white rectangle allocated by the user:
     obj := Buffer(240000, 0xFF) ; 4 * width * height = 4 × 300 × 200 = 240000
