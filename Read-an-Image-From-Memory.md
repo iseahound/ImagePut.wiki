@@ -62,7 +62,7 @@ Use `buf.crop(0, 0, 1000, 200)` instead.
 
 > Internally, `ImagePut.BufferToBitmap(shape)` is called and creates a `pBitmap` from the given width, height, and stride. 
 
-#### Create a copy of the memory
+#### Create a copy of the memory:
 
 `ImagePutBuffer` always creates a copy of the memory:
 
