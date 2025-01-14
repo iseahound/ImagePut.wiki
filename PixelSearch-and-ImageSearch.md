@@ -205,6 +205,8 @@ If the search image contains transparent pixels, they will be ignored and only f
     search := ImagePutBuffer("test_image.png")             ; Convert File -> Buffer
     search.TransColor(0xFFFFFF)                            ; Sets all white pixels to be transparent
 
+> Experimental: To add variation to the ImageSearch function, add it as the 2nd parameter: `ImageSearch(target_image, 3)`
+
 ## ImageSearchAll
 
 Returns an array of all matches in the form of `[[x, y], [x2, y2], [x3, y3]...]`. To get the number of matches, use the `.length` property of the returned array.
