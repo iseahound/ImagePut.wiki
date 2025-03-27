@@ -8,17 +8,16 @@ but rather some pointer `ptr` and its `size`.
 
 #### Summary
 
-This page covers how to read memory from a pointer with and without copying memory. 
-
 * Copying memory is slower 
 * Directly passing memory is faster
     * The user can either keep ownership
     * Or the user can transfer ownership to ImagePut
 
+Examples: 
 
-    buf := ImagePutBuffer({ptr: ptr, size: size, width: width, height: height}) ; Always copies memory
-    buf := ImagePut.BitmapBuffer(ptr?, size?, width?, height?)                  ; Never copies memory
-    buf.free := DllCall.Bind("GlobalFree", "ptr", ptr)                          ; (Optional) Gives ownership
+    buf := ImagePutBuffer({ptr: ptr, size: size, width: width, height: height}) ; (1) Always copies memory
+    buf := ImagePut.BitmapBuffer(ptr?, size?, width?, height?)                  ; (2) Never copies memory
+    buf.free := DllCall.Bind("GlobalFree", "ptr", ptr)                          ; (2) (Optional) Gives ownership
 
 #### Pointer to Pixel Data
 
