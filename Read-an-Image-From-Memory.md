@@ -6,6 +6,19 @@ Chances are, your pointer is **not**:
 
 but rather some pointer `ptr` and its `size`.
 
+#### Summary
+
+This page covers how to read memory from a pointer with and without copying memory. 
+
+* Copying memory is slower 
+* Directly passing memory is faster
+    * The user can either keep ownership
+    * Or the user can transfer ownership to ImagePut
+
+    buf := ImagePutBuffer({ptr: ptr, size: size, width: width, height: height}) ; Always copies memory
+    buf := ImagePut.BitmapBuffer(ptr?, size?, width?, height?)                  ; Never copies memory
+    buf.free := DllCall.Bind("GlobalFree", "ptr", ptr)                          ; (Optional) Gives ownership
+
 #### Pointer to Pixel Data
 
 Given a pointer to pixel data, create a 2-D shape by adding `width` **or** `height`. All pixels are assumed to be 32-bit ARGB by default in the format of `0xAARRGGBB`.
@@ -83,7 +96,7 @@ Use `buf.crop(0, 0, 1000, 200)` instead.
 
 #### IMPORTANT!
 
-`pBitmap := ImagePutBitmap(shape)` **is the only special function where the user owns the pointer**. In other words, if the user writes to the pointer, all changes are reflected on the pBitmap. Likewise, if the pointer is deleted the pBitmap becomes a dangling pointer referencing freed memory, also known as a bug.
+`pBitmap := ImagePutBitmap(shape)` **is the only special function where the user owns the pointer and its underlying memeory**. In other words, if the user writes to the pointer, all changes are reflected on the pBitmap. Likewise, if the pointer is deleted the pBitmap becomes a dangling pointer referencing freed memory, also known as a bug.
 
 > Internally, `ImagePut.BufferToBitmap(shape)` is called and creates a `pBitmap` from the given width, height, and stride. 
 
