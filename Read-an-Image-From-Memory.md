@@ -8,8 +8,8 @@ but rather some pointer `ptr` and its `size`.
 
 ### Summary
 
-1. Copying memory is slower 
-2. Directly passing memory is faster (Optional) Transfer ownership to the buffer.
+1. Copying memory is slower.
+2. Directly passing memory is faster. (Optional) Transfer ownership to the buffer.
 
 The built-in class `ImagePut.BitmapBuffer` and function `ImagePutBuffer` both return a [buffer object](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch).
 
