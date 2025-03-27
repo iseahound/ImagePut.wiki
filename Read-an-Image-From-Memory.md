@@ -10,10 +10,10 @@ but rather some pointer `ptr` and its `size`.
 
 1. Copying memory is slower 
 2. Directly passing memory is faster
-    1. The user can either keep ownership
-    2. Or the user can transfer ownership to ImagePut
+    * The user can either keep ownership
+    * Or the user can transfer ownership to ImagePut
 
-The built-in class `ImagePut.BitmapBuffer` and function `ImagePutBuffer` both return a [buffer object](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch)
+The built-in class `ImagePut.BitmapBuffer` and function `ImagePutBuffer` both return a [buffer object](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch).
 
     buf := ImagePutBuffer({ptr: ptr, size: size, width: width, height: height}) ; (1) Always copies memory
     buf := ImagePut.BitmapBuffer(ptr?, size?, width?, height?)                  ; (2) Never copies memory
