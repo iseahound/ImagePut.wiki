@@ -6,7 +6,7 @@ Chances are, your pointer is **not**:
 
 but rather some pointer `ptr` and its `size`.
 
-### Summary
+## Summary
 
 1. Copying memory is slower.
 2. Directly passing memory is faster. (Optional) Transfer ownership to the buffer.
@@ -19,7 +19,7 @@ The built-in class `ImagePut.BitmapBuffer` and function `ImagePutBuffer` both re
 
 > Transferring ownership means assigning the cleanup functions to be executed in the buffer's `__Delete` meta-function. See below for details. This allows advanced users the flexibility to take control of the built-in pixel search and image searching functions on any arbitrary memory block.
 
-#### Pointer to Pixel Data
+## (1) Copy memory with ImagePutBuffer
 
 Given a pointer to pixel data, create a 2-D shape by adding `width` **or** `height`. All pixels are assumed to be 32-bit ARGB by default in the format of `0xAARRGGBB`.
 
@@ -59,7 +59,7 @@ A Scan0 refers to the first scanline of the image. In a top-down bitmap, the ptr
 > 3. Case 3: (-) height (+) stride -> Use ptr only (bottom-up bitmap)
 > 4. Case 4: (-) height (-) stride -> Use Scan0 only (top-down bitmap)
 
-## ImagePut.BitmapBuffer
+## (2) Pass memory with ImagePut.BitmapBuffer
 
 #### Constuctor
 
@@ -92,11 +92,11 @@ It is possible to alter the width and height after the fact. This may lead to re
 
 Use `buf.crop(0, 0, 1000, 200)` instead.
 
-## Ownership
+## (Optional) Transfer Ownership
 
 #### IMPORTANT!
 
-`pBitmap := ImagePutBitmap(shape)` **is the only special function where the user owns the pointer and its underlying memeory**. In other words, if the user writes to the pointer, all changes are reflected on the pBitmap. Likewise, if the pointer is deleted the pBitmap becomes a dangling pointer referencing freed memory, also known as a bug.
+`pBitmap := ImagePutBitmap(shape)` **is the only special function where the user owns the pointer and its underlying memory**. In other words, if the user writes to the pointer, all changes are reflected on the pBitmap. Likewise, if the pointer is deleted the pBitmap becomes a dangling pointer referencing freed memory, also known as a bug.
 
 > Internally, `ImagePut.BufferToBitmap(shape)` is called and creates a `pBitmap` from the given width, height, and stride. 
 
