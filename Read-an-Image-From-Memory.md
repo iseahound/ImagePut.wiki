@@ -15,6 +15,7 @@ This page covers how to read memory from a pointer with and without copying memo
     * The user can either keep ownership
     * Or the user can transfer ownership to ImagePut
 
+
     buf := ImagePutBuffer({ptr: ptr, size: size, width: width, height: height}) ; Always copies memory
     buf := ImagePut.BitmapBuffer(ptr?, size?, width?, height?)                  ; Never copies memory
     buf.free := DllCall.Bind("GlobalFree", "ptr", ptr)                          ; (Optional) Gives ownership
