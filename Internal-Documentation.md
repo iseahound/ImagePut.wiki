@@ -1,4 +1,4 @@
-#### Basics
+### Basics
 
 If one wishes to convert from a url to a file, then the domain is `url` and the codomain is `file` respectively.
 
@@ -25,6 +25,19 @@ Finally, for any input or output: (using a bitmap intermediate because it handle
 Naturally this is all done by `image := ImagePut("file", "https://picsum.photos/1000")`
 
 > Don't worry about the terminology for now. It comes from linear algebra. As a brief guide, a coimage is kind like the image, except the coimage can be png or webp but the image is the same set of pixels for both formats. The domain can be thought of as the source context and the codomain as the destination context.
+
+### Error Values
+
+1. `""` → `""`
+    * The empty string is always returned as-is.
+    * Meaning - The conditions are not present, so the user should use an if-else block to provide an alternative.
+2. `unset` → `0` → error
+    * A value that was not processed in a function is unset and returned as zero.
+    * Meaning - The input was **not** processed and the calling function should use an if-else block to provide an alternative.
+    * If a `0` is received, try another function or throw an error.
+    * Meaning: The calling function has tried different functions. Because it **could not** process the input it must throw an error.
+    * An error is thrown so the calling function must use a try-catch block.
+    * Meaning: The function **failed** to process the input. In other words, it is insufficient.
 
 
 
