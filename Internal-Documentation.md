@@ -1,6 +1,47 @@
-Basics:
+#### Basics
 
-If you know your image domain then 
+If one wishes to convert from a url to a file, then the domain is `url` and the codomain is `file` respectively.
+
+    coimage := "https://picsum.photos/1000"
+    stream := ImagePut.URLToStream(coimage)
+    filepath := ImagePut.StreamToFile(stream)
+
+A more general question: What if any input image is to be converted into a file?
+
+    coimage := "https://picsum.photos/1000"
+    domain := ImageType(coimage)
+    stream := ImagePut.ImageToStream(domain, coimage)
+    filepath := ImagePut.StreamToFile(stream)
+
+Finally, for any input or output: (using a bitmap intermediate because it handles more domains)
+
+    codomain := "file"
+    coimage := "https://picsum.photos/1000"
+    domain := ImageType(coimage)
+    ImagePut.gdiplusStartup()
+    pBitmap := ImagePut.ImageToBitmap(domain, coimage)
+    image := ImagePut.BitmapToImage(codomain, pBitmap)
+
+Naturally this is all done by `image := ImagePut("file", "https://picsum.photos/1000")`
+
+> Don't worry about the terminology for now. It comes from linear algebra. As a brief guide, a coimage is kind like the image, except the coimage can be png or webp but the image is the same set of pixels for both formats. The domain can be thought of as the source context and the codomain as the destination context.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+> The domain refers to the space of the source. The codomain is the space of the destination. The part of the domain that is mapped into the codomain is called in image. The coimage refers to the 
+
+![linear mapping](https://external-preview.redd.it/vOACkDWSTlaK-PIPfgGyWoPS3l3rVkBG81ukGr1hBG8.jpg?width=640&crop=smart&auto=webp&s=71298b0170781bdda2d7dc694a6bb151a5357d74)
 
 y
 
