@@ -30,14 +30,14 @@ Naturally this is all done by `image := ImagePut("file", "https://picsum.photos/
 
 1. `""` → `""`
     * The empty string is always returned as-is.
-    * Meaning - The conditions are not present, so the user should use an if-else block to provide an alternative.
+    * _Meaning_: The conditions are not present, so the user should use an if-else block to provide an alternative.
 2. `unset` → `0` → error
     * A value that was not processed in a function is unset and returned as zero.
-    * Meaning - The input was **not** processed and the calling function should use an if-else block to provide an alternative.
+    * _Meaning_: The input was **not** processed and the calling function should use an if-else block to provide an alternative.
     * If a `0` is received, try another function or throw an error.
-    * Meaning: The calling function has tried different functions. Because it **could not** process the input it must throw an error.
+    * _Meaning_: The calling function has tried different functions. Because it **could not** process the input it must throw an error.
     * An error is thrown so the calling function must use a try-catch block.
-    * Meaning: The function **failed** to process the input. In other words, it is insufficient.
+    * _Meaning_: The function **failed** to process the input. In other words, it is insufficient.
 
 
 
