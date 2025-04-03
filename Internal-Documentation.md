@@ -1,3 +1,16 @@
+Basics:
+
+If you know your image domain then 
+
+y
+
+Now if you dont know
+
+x
+
+
+
+
 Calling `ImagePut("file", "cats.jpg")` is the same as calling `ImagePutFile("cats.jpg")`.
 
 There are 3 steps:
