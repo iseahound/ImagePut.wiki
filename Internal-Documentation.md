@@ -39,6 +39,8 @@ Naturally this is all done by `image := ImagePut("file", "https://picsum.photos/
     * An error is thrown so the calling function must use a try-catch block.
     * _Meaning_: The function **failed** to process the input. In other words, it is insufficient.
 
+> Imagine trying to catch fish with different nets. Some nets have wide or narrow rims. Some nets have tight or loose openings. Every net is kind of different as they're meant to catch different fish! If trying one net gets 3 fish, that's great! But sometimes the fish are too young, and they swim out of the loose openings. Here the fish remain **uncaught** (or `unset`), so the number of fish caught is `0`. Maybe another net will work. But what if, after trying all the nets, there are still no fish? Well, it stands to reason that it's a poor fishing spot. So one throws a fit (or an error), and gets up, and drives down the lake, or comes back at a different time of day. In other words, despite all the nets available, they were insufficient.
+
 
 
 
