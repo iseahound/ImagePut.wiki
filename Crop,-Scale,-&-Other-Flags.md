@@ -75,7 +75,7 @@ Sets the minimum or maximum dimensions of the image. Minsize will fill the image
 
 > Note 2: Writing `minsize: [250]` is the same as `minsize: [250, 250]`
 
-> Note 3: To specify a minimum width: `minsize: [854, ""]`
+> Note 3: To specify a minimum width or height omit the parameter: `minsize: [854, ""]`
 
 ### Decode
 
