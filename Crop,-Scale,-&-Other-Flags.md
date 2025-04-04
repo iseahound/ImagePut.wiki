@@ -71,7 +71,11 @@ Sets the minimum or maximum dimensions of the image. Minsize will fill the image
 
 > Note 1: You can combine `minsize` AND `maxsize` with one of the following: `upscale`, `downscale`, or `scale`.
 
-> Note 2: A single value such as `minsize: [250]` or `maxsize: [250]` will assume a 250 x 250 box.
+    ImagePutWindow({image: "cats.jpg", scale: 3.3, minsize: [300, 200], maxsize: [700, 800]})
+
+> Note 2: Writing `minsize: [250]` is the same as `minsize: [250, 250]`
+
+> Note 3: To specify a minimum width: `minsize: [854, ""]`
 
 ### Decode
 
