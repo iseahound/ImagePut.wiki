@@ -21,8 +21,14 @@ For all 20+ input types, see [here](https://github.com/iseahound/ImagePut/wiki/I
 * Get pixel: `color := pic[x, y]` Returns the **ARGB** value of the pixel.
 * Set pixel: `pic[x, y] := 0x00FF00` (RGB values are assumed to have an alpha of 255)
 
-#### Properties
+#### Enumerate
+* for color in pic - An ARGB unsigned 32-bit integer
+* for x, y in pic - The (x, y) coordinates of each pixel from 0 to 32,767
+* for x, y, color in pic - (x, y) coordinates and ARGB
+* for x, y, color, r, g, b - (x, y) coordinates, ARGB, red, green, blue (0 - 255)
+* for x, y, color, r, g, b, a - (x, y) coordinates, ARGB, red, green, blue, alpha (0 - 255)
 
+#### Properties
 * name - Use `ImagePutBuffer(name)` to open this buffer in another script  
 * ptr - The pointer to the byte array holding the image
 * size - The size of the byte array
