@@ -1,6 +1,7 @@
 ## Buffers
 
-Use ImagePutBuffer to create a pixel buffer. See details [here](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputbufferimage).
+Use [ImagePutBuffer](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputbufferimage) to create a pixel buffer. Reference: [All 20+ Input Types](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types).
+
 
     pic := ImagePutBuffer(0)   ; 0 = All, Monitor: 1,2,3...    ; Screen Capture
     pic := ImagePutBuffer([200, 200, 30, 50])                  ; Screenshot [x, y, w, h]
@@ -12,7 +13,6 @@ Use ImagePutBuffer to create a pixel buffer. See details [here](https://github.c
     pic := ImagePutBuffer([0, 0, 50, 50, "A"])                 ; Fast Window Capture + Faster Crop
 
 
-Reference: [All 20+ Input Types](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types). 
 
 Fast window capture requires all elements to be visible. Slow window capture can work with windows that are behind another.
 
