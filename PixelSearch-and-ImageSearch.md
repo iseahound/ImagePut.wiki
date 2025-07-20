@@ -12,7 +12,9 @@ Use ImagePutBuffer to create a pixel buffer. See details [here](https://github.c
     pic := ImagePutBuffer([0, 0, 50, 50, "A"])                 ; Fast Window Capture + Faster Crop
 
 
-Reference: [All 20+ Input Types](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types). Fast window capture requires all elements to be visible. Slow window capture can work with windows that are behind another.
+Reference: [All 20+ Input Types](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types). 
+
+Fast window capture requires all elements to be visible. Slow window capture can work with windows that are behind another.
 
 #### Delete
 * Auto deletes as it loses scope. To delete a buffer manually, such as when stored inside an object, use `pic := ""`
