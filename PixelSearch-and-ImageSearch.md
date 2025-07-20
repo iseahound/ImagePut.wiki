@@ -23,17 +23,18 @@ For all 20+ input types, see [here](https://github.com/iseahound/ImagePut/wiki/I
 
 #### Properties
 
-* ptr - The pointer to the byte array holding the image.
-* size - The size of the byte array.
-* width, height - Get the width and height of the image.
+* name - Use `ImagePutBuffer(name)` to open this buffer in another script  
+* ptr - The pointer to the byte array holding the image
+* size - The size of the byte array
+* width, height - Get the width and height of the image
 * stride, pitch - Calculates the scanline length using `size // height`
-* pBitmap - A GDI+ Bitmap reference to the byte array.
-* wicBitmap - Used to interface with Windows Imaging Codec.
-* SoftwareBitmap - Used to interface with UWP applications.
+* pBitmap - A GDI+ Bitmap reference to the byte array
+* wicBitmap - Used to interface with Windows Imaging Codec
+* SoftwareBitmap - Used to interface with UWP applications
 
 #### Basic Methods
-* crop(x, y, w, h) - Copies the cropped image into a new buffer.
-* clone() - Copies the image into a new buffer.
+* crop(x, y, w, h) - Copies the cropped image into a new buffer
+* clone() - Copies the image into a new buffer
 * save(filepath?, quality?) - Defaults to writing a 32-bit ARGB uncompressed .bmp file. Other extensions use [ImagePutFile](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputfileimage-filepath-quality).
 * show(title?, pos?, style?, styleEx?, parent?) - Set title for window borders. See [ImageShow](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent) for details.
 
