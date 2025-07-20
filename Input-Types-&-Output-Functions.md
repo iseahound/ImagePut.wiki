@@ -327,13 +327,15 @@ Returns the filepath of the image. Saves the image into the **most recent** expl
     * Creates all the folders in filepath.
     * If there is no directory, default to the current working directory.
     * If there is no filename, default to the current date and time.
-    * If there is no extension, default to the original encoding if available, else PNG.
+    * If there is no extension, default to the original encoding (if available), else PNG.
     * Supported extensions: bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png, heic, hif.
-    * For example, use `D:\Pictures\.gif` with no filename to save all images as GIFs.
-    * If the last token matches an extension such as bmp in `C:\Photos\bmp`, the output directory will be `C:\Photos\` and the file becomes `<Timestamp>.gif`.
-    * For convenience, if the filename is `0` or `1`, images will be saved as an ascending sequence of natural numbers.
-        * All other filenames except timestamps, `0`, and `1` will overwrite existing files of the same name.
-    * Linux style forward slashes are supported.
+    * Example: `D:\Pictures\.gif` save all images as `D:\Pictures\2024-06-18 00꞉20꞉18.gif`
+    * Another Example: `C:\Photos\bmp` becomes `C:\Photos\<Timestamp>.bmp`.
+    * `C:\Photos\*.bmp`, `C:\Photos\.bmp`, and `C:\Photos\bmp` are equivalent.
+    * For convenience, if the filepath is `0` or `1`, images will be saved as `0.png`, `1.png`, `2.png`...
+        * The only filenames that never overwrite existing files are: `<Timestamp>` or blank, `0`, and `1`.
+        * All other filenames will **overwrite** existing files by default.
+    * Linux style forward slashes `/` are automatically converted to backslashes `\`.
 * quality - For JPEG images, a value from 0-100 denoting the quality of the encoding.
 
 Returns the filepath.
@@ -565,6 +567,4 @@ Compares the pixel data of multiple images. Calling ImageEqual with one paramete
     ; Compares three things.
     ImageEqual(A_Cursor, "cats.jpg", [0,0,100,100])
 
-> Warning! When using ImageEqual to validate pointers, it is up to the user to ensure that they are valid! A critical error will be thrown for integer values outside of the range 0-4095 and 0-65535 for AutoHotkey v1 and v2 respectively. Using ImageEqual to check for valid monitor numbers is therefore safe.
-
-> Note: Calling ImageEqual on an transparent hBitmap may return False. This is because comparing pre-multiplied alpha values introduces floating point precision errors. Consider 136/255 * 138 = 73.6. Now round 73.6 to 74. From the equation 136/255 * x = 74 find x. The value of x becomes 138.75, and is rounded to 139. Is the original value of 138 equal to 139?
+> Note: Calling ImageEqual on a transparent hBitmap may return False. This is because comparing pre-multiplied alpha values introduces floating point precision errors. Consider 136/255 * 138 = 73.6. Now round 73.6 to 74. From the equation 136/255 * x = 74 find x. The value of x becomes 138.75, and is rounded to 139. Is the original value of 138 equal to 139?
