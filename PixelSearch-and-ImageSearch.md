@@ -50,6 +50,32 @@ Fast window capture requires all elements to be visible. Slow window capture can
 * SetAlpha(alpha) - Sets the alpha channel of the entire image. Range: 0-255.
 * TransColor(color?, alpha?) - Sets the alpha channel of a single RGB color. For example, if two RGB colors have different alpha values, they can be set the same. Default color is the top-left pixel.
 
+#### Sharing Across Processes
+
+<img width="1781" height="444" alt="image" src="https://github.com/user-attachments/assets/5b3ff914-c557-454e-b399-46906aede9a4" />
+
+Script 1
+
+    #include ImagePut.ahk
+    image := "https://raw.githubusercontent.com/iseahound/test_images/main/colors.bmp"
+    a := ImagePutBuffer(image)  ; Load image from URL
+    a.show(a.name,[0])          ; Display image and name (alice-400-400)
+    Persistent True             ; This script owns the buffer, so keep it open!
+    MsgBox "Use 1st script to change picture to blue?`nRun the 2nd script now."
+    for x, y in a
+        if y < a.height / 2
+            a[x, y] := 0x0ABAB5
+    MsgBox "The picture is now half blue.`nPress F1 to display changes on the second script!"
+    Esc:: ExitApp
+
+Script 2
+
+    #include ImagePut.ahk
+    b := ImagePutBuffer("alice-400-400") ; Each image has a unique name
+    b.show(b.name, [400])                ; Same name (alice-400-400)
+    F1:: b.show(b.name, [800])           ; Press F1 to show changes
+    Esc:: ExitApp
+
 ## PixelGetColor / PixelSetColor
 
 Get a color at [x, y]. Returns an ARGB value.
