@@ -52,7 +52,7 @@ Fast window capture requires all elements to be visible. Slow window capture can
 
 #### Sharing Across Processes
 
-<img width="1781" height="444" alt="image" src="https://github.com/user-attachments/assets/5b3ff914-c557-454e-b399-46906aede9a4" />
+The following scripts demonstrate how to share files between processes.
 
 Script 1
 
