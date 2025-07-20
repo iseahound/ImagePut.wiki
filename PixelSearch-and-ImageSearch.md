@@ -28,6 +28,8 @@ For all 20+ input types, see [here](https://github.com/iseahound/ImagePut/wiki/I
 * width, height - Get the width and height of the image.
 * stride, pitch - Calculates the scanline length using `size // height`
 * pBitmap - A GDI+ Bitmap reference to the byte array.
+* wicBitmap - Used to interface with Windows Imaging Codec.
+* SoftwareBitmap - Used to interface with UWP applications.
 
 #### Basic Methods
 * crop(x, y, w, h) - Copies the cropped image into a new buffer.
