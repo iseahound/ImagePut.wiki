@@ -54,27 +54,25 @@ Fast window capture requires all elements to be visible. Slow window capture can
 
 The following scripts demonstrate how to share files between processes.
 
-Script 1
-
-    #include ImagePut.ahk
+    #include ImagePut.ahk                                  ; (Script 2)
     image := "https://raw.githubusercontent.com/iseahound/test_images/main/colors.bmp"
-    a := ImagePutBuffer(image)  ; Load image from URL
-    a.show(a.name,[0])          ; Display image and name (alice-400-400)
-    Persistent True             ; This script owns the buffer, so keep it open!
-    MsgBox "Use 1st script to change picture to blue?`nRun the 2nd script now."
+    a := ImagePutBuffer(image)                             ; Load image from URL
+    a.show(a.name,[0])                                     ; Display image and name (alice-400-400)
+    Persistent True                                        ; This script owns the buffer, so keep it open!
+    MsgBox "Use 1st script to change picture to blue?"
+    . "`n" "Run the 2nd script now."
     for x, y in a
         if y < a.height / 2
             a[x, y] := 0x0ABAB5
-    MsgBox "The picture is now half blue.`nPress F1 to display changes on the second script!"
-    Esc:: ExitApp
+    MsgBox "The picture is now half blue.
+    . "`n" "Press F1 to show changes on the 2nd script!"
+    Esc:: ExitApp                                          ; Press Esc to ExitApp
 
-Script 2
-
-    #include ImagePut.ahk
-    b := ImagePutBuffer("alice-400-400") ; Each image has a unique name
-    b.show(b.name, [400])                ; Same name (alice-400-400)
-    F1:: b.show(b.name, [800])           ; Press F1 to show changes
-    Esc:: ExitApp
+    #include ImagePut.ahk                                  ; (Script 2)
+    b := ImagePutBuffer("alice-400-400")                   ; Each image has a unique name
+    b.show(b.name, [400])                                  ; Same name always (alice-400-400)
+    F1:: b.show(b.name, [800])                             ; Press F1 to show changes
+    Esc:: ExitApp                                          ; Press Esc to ExitApp
 
 ## PixelGetColor / PixelSetColor
 
