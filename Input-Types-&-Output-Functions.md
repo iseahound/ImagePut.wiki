@@ -148,7 +148,7 @@ To make the background of an image transparent such as when loading a sprite use
     ; Use object notation to add crop or scale:
     ImagePutWindow({screenshot: "ahk_class notepad", crop: [0, 0, 100, 100]})
 
-**SharedBuffer** - Should be created via `ImagePutSharedBuffer`. A global Windows name that denotes a file mapping object that is shared between processes. If you wish to create your own FileMapping prefix your global name with `ImagePut_` and omit the prefix when using ImagePut. The structure of an ImagePut specific FileMapping is the width and height as 32-bit unsigned integers followed by the image pixels. The stride or pitch can be interpreted from the size of the FileMapping and the height.
+**Name** - Can be created via `ImagePutBuffer(image, name)`. A global Windows name that denotes a file mapping object that is shared between processes. If you wish to create your own FileMapping prefix your global name with `ImagePut_` and omit the prefix when using ImagePut. The structure of an ImagePut specific FileMapping is the width and height as 32-bit unsigned integers followed by the image pixels. The stride or pitch can be interpreted from the size of the FileMapping and the height.
 
 **Stream** - Pointer to an IStream interface. This can be a memory stream, a file stream, an IWICStream, or anything that inherits from IStream.
 
@@ -422,34 +422,6 @@ Returns an `[x,y,w,h]` array. Copies the image directly onto the screen’s devi
 
     ; Temporarily show the image on the screen.
     ImagePutScreenshot("cats.jpg")
-
-### ImagePutSharedBuffer(image, name?)
-
-* name - A Windows-level global name for the FileMapping object.
-
-Returns a buffer object that can be opened in another process. See: [PixelSearch and ImageSearch](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch) for additional methods and properties. This function allows one script to communicate with another script using interprocess communication. Changes made to the image in one script will affect the other script.
-
-**Script 1**
-
-    #include ImagePut.ahk
-    a := ImagePutSharedBuffer("https://picsum.photos/800", "test123")
-    a.show(1, "Main Script") ; Don't close this window unless you make the script persistent.
-
-    MsgBox "change picture to blue?"
-    for x, y in a
-        a[x, y] := 0x0ABAB5
-    ; Re-run the worker script to see changes!
-
-**Script 2**
-
-    #include ImagePut.ahk
-
-    ; Read the shared memory only.
-    ImagePutWindow("test123", "Worker Script Test #1")
-
-    ; or if you need to open the buffer for two-way communication
-    b := ImagePutSharedBuffer("test123")
-    b.show(1, "Worker Script Test #2")
 
 ### ImagePutStream(image, extension?, quality?)
 
