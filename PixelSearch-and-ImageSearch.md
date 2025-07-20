@@ -34,8 +34,8 @@ Fast window capture requires all elements to be visible. Slow window capture can
 * width, height - Get the width and height of the image
 * stride, pitch - Calculates the scanline length using `size // height`
 * pBitmap - A GDI+ Bitmap reference to the byte array
-* wicBitmap - Used to interface with Windows Imaging Codec
-* SoftwareBitmap - Used to interface with UWP applications
+* wicBitmap - Interop with Windows Imaging Codec
+* SoftwareBitmap - Interop with modern Universal Windows Platform apps on Win 10+
 
 #### Basic Methods
 * crop(x, y, w, h) - Copies the cropped image into a new buffer
