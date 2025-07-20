@@ -54,7 +54,7 @@ Fast window capture requires all elements to be visible. Slow window capture can
 
 The following scripts demonstrate how to share files between processes.
 
-    #include ImagePut.ahk                                  ; (Script 2)
+    #include ImagePut.ahk                                  ; (Script 1)
     image := "https://raw.githubusercontent.com/iseahound/test_images/main/colors.bmp"
     a := ImagePutBuffer(image)                             ; Load image from URL
     a.show(a.name,[0])                                     ; Display image and name (alice-400-400)
@@ -67,6 +67,8 @@ The following scripts demonstrate how to share files between processes.
     MsgBox "The picture is now half blue.
     . "`n" "Press F1 to show changes on the 2nd script!"
     Esc:: ExitApp                                          ; Press Esc to ExitApp
+
+2nd script
 
     #include ImagePut.ahk                                  ; (Script 2)
     b := ImagePutBuffer("alice-400-400")                   ; Each image has a unique name
