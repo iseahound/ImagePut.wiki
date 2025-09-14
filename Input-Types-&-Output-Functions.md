@@ -63,11 +63,11 @@ To open up every page of a PDF document use:
     ImagePutWindow("document.pdf")
 
     ; Using a page number.
-    ImagePutWindow({pdf:"document.pdf", index:2}) ; page 2.
+    ImagePutWindow({file:"document.pdf", index:2}) ; page 2.
 
     ; Process every page.
     loop
-        try ImagePutWindow({pdf:"document.pdf", index:A_Index})
+        try ImagePutWindow({file:"document.pdf", index:A_Index})
         catch
             break
 
