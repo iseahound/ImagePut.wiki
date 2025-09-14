@@ -38,6 +38,8 @@ Sometimes you do want to specify the input type, such as when the input may be a
 
 ## Supported Formats
 
+All formats are supported in any image type or "container", such as inside a buffer or a stream, and more.
+
 * bmp, dib, rle
 * jpg, jpeg, jpe, jfif
 * gif (supports animations)
