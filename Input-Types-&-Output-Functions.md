@@ -326,10 +326,10 @@ Returns the filepath of the image. Saves the image into the **most recent** expl
 ### ImagePutFile(image, filepath?, quality?)
 
 * filepath - Can be a filename `D:\Pictures\photo.png` or a folder `D:\Pictures\`. ⬅️ Note the ending backslash for folders.
-    * Creates all the folders in filepath.
     * If there is no directory, default to the current working directory.
     * If there is no filename, default to the current date and time.
     * If there is no extension, default to the original encoding (if available), else PNG.
+    * Creates all the folders in filepath.
     * Supported extensions: bmp, dib, rle, jpg, jpeg, jpe, jfif, gif, tif, tiff, png, heic, hif.
     * Example: `D:\Pictures\.gif` save all images as `D:\Pictures\2024-06-18 00꞉20꞉18.gif`
     * Another Example: `C:\Photos\bmp` becomes `C:\Photos\<Timestamp>.bmp`.
