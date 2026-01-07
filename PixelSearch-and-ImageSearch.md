@@ -62,7 +62,7 @@ The following scripts demonstrate how to share files between processes.
     for x, y in a
         if y < a.height / 2
             a[x, y] := 0x0ABAB5
-    MsgBox "The picture is now half blue.
+    MsgBox "The picture is now half blue."
     . "`n" "Press F1 to show changes on the 2nd script!"
     Esc:: ExitApp                                          ; Press Esc to ExitApp
 
