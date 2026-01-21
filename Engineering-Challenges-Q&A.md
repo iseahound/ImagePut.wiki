@@ -99,13 +99,13 @@ A: Call `GdipImageForceValidation` immediately after bitmap creation. This opera
 
 The following code will fail silently. All `DllCall`s return 0 indicating success. This outcome will not change even if sleeps are added between lines, or asynchronous non-blocking timers are used.
 
-    ImagePut.gdiplusStartup()
+    ImagePut.gdiplusStartup() ; Calling BitmapToWindow() directly avoids cloning the bitmap
     stream := ImagePutStream("https://picsum.photos/800")
     DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", stream, "ptr*", &pBitmap1:=0)
     DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", stream, "ptr*", &pBitmap2:=0)
     DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap1)
     DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap2)
-    hwnd1 := ImagePut.BitmapToWindow(pBitmap1, "(1) Normal")  ; Calling ImagePut.BitmapToWindow() directly avoids cloning the bitmap.
+    hwnd1 := ImagePut.BitmapToWindow(pBitmap1, "(1) Normal")
     hwnd2 := ImagePut.BitmapToWindow(pBitmap2, "(2) Blurred")
     MsgBox "Are these images equal? " (ImageEqual(hwnd1, hwnd2) ? "YES" : "NO")
 
@@ -116,7 +116,7 @@ The following code will fail silently. All `DllCall`s return 0 indicating succes
     DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap3)
     DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", stream, "ptr*", &pBitmap4:=0)
     DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap4)
-    hwnd3 := ImagePut.BitmapToWindow(pBitmap3, "(3) Validated")  ; Calling ImagePut.BitmapToWindow() directly avoids cloning the bitmap.
+    hwnd3 := ImagePut.BitmapToWindow(pBitmap3, "(3) Validated")
     hwnd4 := ImagePut.BitmapToWindow(pBitmap4, "(4) Validated")
     MsgBox "Are these images equal? " (ImageEqual(hwnd3, hwnd4) ? "YES" : "NO")
 
