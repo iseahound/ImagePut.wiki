@@ -57,13 +57,13 @@ The following scripts demonstrate how to share files between processes.
     a := ImagePutBuffer(image)                             ; Load image from URL
     a.show(a.name,[0])                                     ; Display image and name (alice-400-400)
     Persistent True                                        ; This script owns the buffer, so keep it open!
-    MsgBox "Use 1st script to change picture to blue?"
-    . "`n" "Run the 2nd script now."
+    MsgBox "Run the 2nd script. Then press OK."
+    . "`n" "Use 1st script to change picture to blue?"
     for x, y in a
         if y < a.height / 2
             a[x, y] := 0x0ABAB5
-    MsgBox "The picture is now half blue."
-    . "`n" "Press F1 to show changes on the 2nd script!"
+    MsgBox "Press F1 to show changes on the 2nd script!"
+    . "`n" "The picture is now half blue."
     Esc:: ExitApp                                          ; Press Esc to ExitApp
 
 2nd script
