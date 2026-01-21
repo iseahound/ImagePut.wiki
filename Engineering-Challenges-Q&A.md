@@ -49,19 +49,19 @@ A: No. Although it cannot be retrieved via `GetStockObject`, it can be retrieved
 
 ### Q: What is the smallest image accepted by GDI+?
 
-A: At least when using the `CloneImage` and `CreateBitmapFromScan0` functions, the smallest valid bitmap is 1x1 or else it returns 0 as the pointer.
+A: The smallest valid bitmap is 1x1. `CloneImage` and `CreateBitmapFromScan0` return a pointer value of 0 otherwise.
 
 
 ### Q: What is an image and what is a bitmap?
 
-A: Within the context of GDI+, an image is either a metafile or a bitmap. Under the Liskov substitution principle, all image functions work on bitmaps.
+A: An image is a metafile or a bitmap. Because an image can be a bitmap or a metafile, under the Liskov substitution principle, all image functions work on bitmaps. But not all bitmap functions will work on images.
 
 
 ### Q: Can a DC or a BITMAP be retrieved from a Graphics object?
 
-A: Yes, but they will be write-only as a graphics object is write-only. Any drawn pixels cannot be retrieved.
+A: Yes, but they will be write-only as a graphics object is write-only. Any drawn pixels cannot be retrieved (unless the Graphics object was created from a device context).
 
-For a special case where this is not true, I believe that if you already have access to the device context, then create a graphics object on top of it, and retrieve the device context from the graphics object, the two handles to the device context should be identical. This becomes a mechanism whereby passing the graphics object is equivalent to passing the device context itself. This can be done by calling the following functions in order: CreateCompatibleDC, CreateDIBSection (hbm), and SelectObject to put the hbm on the hdc. In other words, passing a `pGraphics` from the hdc or just the `hdc` (and creating a pGraphics later) is the same thing.
+For the special case, take the device context, and create a graphics object. When the device context is retrieved from the graphics object, the two handles to the device context are identical.
 
 
 ### Q: How to clone a bitmap?
@@ -71,12 +71,16 @@ A: Call `CloneImageArea` on the bitmap to preserve the original image pixel form
 
 ### Q: Can I clone a bitmap clone?
 
-A: Yes! In fact, clones of clones reference the original backing source such as a stream.
+A: Yes! A bitmap clone will always reference the original source. 
+
+Pro: Cloning a bitmap will remove any negative stride, converting all bottom-up images to top-down images.
+
+Con: In the case where a stream is the original source, there is only one seek head, so having multiple bitmap clones referencing the same stream may cause corruption. To avoid corruption, only one bitmap clone should be reading or writing at a time.
 
 
 ### Q: Can the original bitmap be deleted before the clone?
 
-A: Yes! This isn't C#, where there is a lock on the original bitmap.
+A: Mostly yes! This isn't C#, where there is a lock on the original bitmap.
 
     ImagePut.gdiplusStartup()
     DllCall("gdiplus\GdipCreateBitmapFromFile", "wstr", "cats.jpg", "ptr*", pBitmap:=0)
@@ -84,11 +88,10 @@ A: Yes! This isn't C#, where there is a lock on the original bitmap.
     DllCall("gdiplus\GdipDisposeImage", "ptr", pBitmap)
     ImagePut.Show(pBitmapClone)
 
-**No**! If you're using `GdipCreateBitmapFromScan0`, you have to maintain the integrity of the original buffer. The code below fails because the bitmap was disposed.
+**Exception**! If you're using `GdipCreateBitmapFromScan0`, you have to maintain the integrity of the original buffer. The code below fails because the bitmap was disposed.
 
-    x := ImagePutBuffer("24.jpg")
-    DllCall("gdiplus\GdipCreateBitmapFromScan0"
-    , "int", x.width, "int", x.height, "int", 0, "int", 0x26200A, "ptr", x.ptr, "ptr*", &p:=0)
+    x := ImagePutBuffer(FileSelect())
+    DllCall("gdiplus\GdipCreateBitmapFromScan0", "int", x.width, "int", x.height, "int", 0, "int", 0x26200A, "ptr", x.ptr, "ptr*", &p:=0)
     DllCall("gdiplus\GdipCloneImage", "ptr", p, "ptr*", &s:=0)
     DllCall("gdiplus\GdipDisposeImage", "ptr", p)
     ImageShow(s)
