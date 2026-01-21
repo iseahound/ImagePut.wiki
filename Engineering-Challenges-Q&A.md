@@ -80,21 +80,13 @@ Con: In the case where a stream is the original source, there is only one seek h
 
 ### Q: Can the original bitmap be deleted before the clone?
 
-A: Mostly yes! This isn't C#, where there is a lock on the original bitmap.
+A: Yes! This isn't C#, where there is a lock on the original bitmap.
 
     ImagePut.gdiplusStartup()
     DllCall("gdiplus\GdipCreateBitmapFromFile", "wstr", "cats.jpg", "ptr*", pBitmap:=0)
     DllCall("gdiplus\GdipCloneImage", "ptr", pBitmap, "ptr*", pBitmapClone:=0)
     DllCall("gdiplus\GdipDisposeImage", "ptr", pBitmap)
     ImagePut.Show(pBitmapClone)
-
-**Exception**! If you're using `GdipCreateBitmapFromScan0`, you have to maintain the integrity of the original buffer. The code below fails because the bitmap was disposed.
-
-    x := ImagePutBuffer(FileSelect())
-    DllCall("gdiplus\GdipCreateBitmapFromScan0", "int", x.width, "int", x.height, "int", 0, "int", 0x26200A, "ptr", x.ptr, "ptr*", &p:=0)
-    DllCall("gdiplus\GdipCloneImage", "ptr", p, "ptr*", &s:=0)
-    DllCall("gdiplus\GdipDisposeImage", "ptr", p)
-    ImageShow(s)
 
 ### Q: Does cloning a bitmap change its pixel format?
 
