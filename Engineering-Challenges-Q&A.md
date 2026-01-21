@@ -99,24 +99,26 @@ A: Call `GdipImageForceValidation` immediately after bitmap creation. This opera
 
 The following code will fail silently. All `DllCall`s return 0 indicating success. This outcome will not change even if sleeps are added between lines, or asynchronous non-blocking timers are used.
 
-    ; Incorrect code.
-    pStream := ImagePutStream("https://picsum.photos/500")
-    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap1:=0)
-    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap2:=0)
+    ImagePut.gdiplusStartup()
+    stream := ImagePutStream("https://picsum.photos/800")
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", stream, "ptr*", &pBitmap1:=0)
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", stream, "ptr*", &pBitmap2:=0)
     DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap1)
     DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap2)
-    ImagePut.Show(pBitmap1, "1") ; ImagePut.Show() does not clone the bitmap.
-    ImagePut.Show(pBitmap2, "2") ; This image is corrupted or blurred.
+    hwnd1 := ImagePut.BitmapToWindow(pBitmap1, "(1) Normal")  ; Calling ImagePut.BitmapToWindow() directly avoids cloning the bitmap.
+    hwnd2 := ImagePut.BitmapToWindow(pBitmap2, "(2) Blurred")
+    MsgBox "Are these images equal? " (ImageEqual(hwnd1, hwnd2) ? "YES" : "NO")
 
-Correct. Validation must be collated to each creation of the bitmap.
 
-    pStream := ImagePutStream("https://picsum.photos/500")
-    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap1:=0)
-    DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap1)
-    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", pStream, "ptr*", pBitmap2:=0)
-    DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap2)
-    ImagePut.Show(pBitmap1, "1") ; ImagePut.Show() does not clone the bitmap.
-    ImagePut.Show(pBitmap2, "2")
+    ; Validating the image immediately after creation will fix the corruption
+
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", stream, "ptr*", &pBitmap3:=0)
+    DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap3)
+    DllCall("gdiplus\GdipCreateBitmapFromStream", "ptr", stream, "ptr*", &pBitmap4:=0)
+    DllCall("gdiplus\GdipImageForceValidation", "ptr", pBitmap4)
+    hwnd3 := ImagePut.BitmapToWindow(pBitmap3, "(3) Validated")  ; Calling ImagePut.BitmapToWindow() directly avoids cloning the bitmap.
+    hwnd4 := ImagePut.BitmapToWindow(pBitmap4, "(4) Validated")
+    MsgBox "Are these images equal? " (ImageEqual(hwnd3, hwnd4) ? "YES" : "NO")
 
 Note that the second bitmap is corrupted / blurred. This implies that the first bitmap has the superior lock (?). It is unknown why the first bitmap is not corrupted, as I expected. (The use of ImagePut.Show() over ImagePutShow() bypasses the use of `CloneImage` on the input bitmap.)
 
