@@ -40,6 +40,8 @@ Fast window capture requires all elements to be visible. Slow window capture can
 * clone() - Copies the image into a new buffer
 * save(filepath?, quality?) - Defaults to writing a 32-bit ARGB uncompressed .bmp file. Other extensions use [ImagePutFile](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputfileimage-filepath-quality).
 * show(title?, pos?, style?, styleEx?, parent?) - Set title for window borders. See [ImageShow](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent) for details.
+
+#### Intermediate Methods
 * update() - Recapture new pixels on buffers created with `ImagePut.DesktopDuplicationToBuffer(1)` and `ImagePutBuffer([x, y, w, h]`
 
 #### Advanced Methods
