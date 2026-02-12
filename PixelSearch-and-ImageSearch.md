@@ -42,7 +42,7 @@ Fast window capture requires all elements to be visible. Slow window capture can
 * show(title?, pos?, style?, styleEx?, parent?) - Set title for window borders. See [ImageShow](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#imageputwindowimage-title-pos-style-styleex-parent) for details.
 
 #### Intermediate Methods
-* update() - Recapture new pixels on buffers created with `ImagePut.DesktopDuplicationToBuffer(1)` and `ImagePutBuffer([x, y, w, h]`
+* update() - Recapture new pixels on buffers created with `ImagePut.DesktopDuplicationToBuffer(1)` and `ImagePutBuffer([x, y, w, h])`
 
 #### Advanced Methods
 * [PixelSearch(color, variation?)](https://github.com/iseahound/ImagePut/wiki/PixelSearch-and-ImageSearch#pixelsearch)
