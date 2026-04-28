@@ -43,6 +43,13 @@ Sometimes the input can be ambiguous, for example a file called `cats.jpg` and a
         MsgBox("Did something bad happen?")
 ```
 
+Basically you are fine doing this:
+
+    if ImagePutExplorer(ClipboardAll)
+        MsgBox "Success!"
+    else
+        MshBox "Fail!"
+
 ## Supported Formats
 
 All formats are supported in any image type or "container", such as inside a buffer or a stream, and more.
