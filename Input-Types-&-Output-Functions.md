@@ -36,7 +36,7 @@ Sometimes the input can be ambiguous, for example a file called `cats.jpg` and a
     ; The try-catch block is FOR EXAMPLE PURPOSES ONLY, please remove it in actual code.
     try switch ImageCheckSafe(A_Clipboard) {
         case 0: MsgBox("The input likely isn't an image")
-        case "": MsgBox("Some condition probably wasn't met such as the clipboard can't be opened")
+        case "": MsgBox("Some activation condition could not be met such as the clipboard can't be opened")
         default: MsgBox("It worked out!")
     }
     catch
