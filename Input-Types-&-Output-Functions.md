@@ -1,40 +1,34 @@
 ## Usage
 
-The following examples use `"cats.jpg"`. Rename one of your own JPEGs or download one with ImagePut.
+Download example image as `cats.jpg`
 
-    #Include *i ImagePut.ahk
-    #Include *i ImagePut (for v1).ahk
-    ImagePutFile({url: "https://picsum.photos/500"}, "cats.jpg")         ; Download "cats.jpg"
+    #Include *i ImagePut.ahk                                             ; AutoHotkey v2
+    ImagePutFile({url: "https://picsum.photos/500"}, "cats.jpg")         ; Convert url → file
 
-Examples
+Infer `cats.jpg` as a file
 
-    ImagePutWindow("cats.jpg")                                           ; Simple call
-    ImagePutWindow("cats.jpg", "This is a cute cat!")                    ; Title: This is a cute cat!
-    ImagePutWindow("cats.jpg", "This is a cute cat!", [0, 0])            ; Pos: Top left corner of screen
+    ImagePutWindow("cats.jpg")                                           ; Convert file → window
+    ImagePutWindow("cats.jpg", "This is a cute cat!")                    ; Add title
+    ImagePutWindow("cats.jpg", "This is a cute cat!", [0, 0])            ; Position top-left corner of screen
+
+Assume `cats.jpg` is a file
 
     ImagePutWindow({file: "cats.jpg"})                                   ; Explicit input type "file"
     ImagePutWindow({file: "cats.jpg", scale: 2})                         ; Scale 2x
     ImagePutWindow({file: "cats.jpg", scale: 2, crop: [0, 0, 300, 300]}) ; Crop to 300 x 300
 
-    ImagePutWindow({file: "cats.jpg", scale: 2}, "This is a cute cat!")  ; Keyword + Positional Parameters
-    ImagePutWindow({file: "cats.jpg", scale: 2, crop: [0, 0, 300, 300]}, "This is a cute cat!", [0, 0])
-
-If the input type is not known use `image` as the type.
+Guess input type but add [flags](https://github.com/iseahound/ImagePut/wiki/Crop,-Scale,-&-Other-Flags)
 
     ImagePutWindow({image: "cats.jpg", scale: 2}, "🐈🐈‍⬛🐈")            ; Unknown input type + keyword parameters
 
-The description of `ImagePutWindow(image, title, pos, style, styleEx, parent)` contains:
-* `image` - Either a [input](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types) such as `"cats.jpg"` or a wrapper object like `{file: "cats.jpg"}` which specifies the input type to be a file or `{image: "cats.jpg"}` where `image` is a generic [type](https://github.com/iseahound/ImagePut/wiki/Input-Types-&-Output-Functions#input-types).
-* `title` - a custom title shown on the caption bar
-* `pos` - a rectangle array [x, y, w, h]
-* `style` - window style (rarely used)
-* `styleEx` - extended window style (rarely used)
-* `parent` - handle to the parent window (Your AutoHotkey script's main window by default)
+Sometimes the input can be ambiguous, for example a file called `cats.jpg` and a window open titled `cats.jpg`.
 
-Sometimes you do want to specify the input type, such as when the input may be ambiguous:
+    ; Normally a file will always take precedence over a window. Specify window to exclude other types.
+    ImagePutWindow({window: "cats.jpg"}, "❤️")
 
-    ; Pretend I have an image viewer open with the title "cats.jpg"
-    ImagePutWindow({window: "cats.jpg"}, "❤️") ; In this case that window takes precedence over any files.
+## Error Values
+
+e
 
 ## Supported Formats
 
