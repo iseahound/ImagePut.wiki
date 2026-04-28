@@ -48,7 +48,7 @@ Basically you are fine doing this:
     if ImagePutExplorer(ClipboardAll)
         MsgBox "Success!"
     else
-        MshBox "Fail!"
+        MsgBox "Fail!"  ; If Clipboard is empty/busy or explorer window not active 
 
 ## Supported Formats
 
