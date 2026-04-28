@@ -32,6 +32,7 @@ Sometimes the input can be ambiguous, for example a file called `cats.jpg` and a
 * `0` - Returning false or 0 signifies exclusion. Because every function is a filter, the inputs that are untouched return 0. The outer function will then throw an exception. So if you get a false or 0 value, it means the outermost function could not process your input.
 * exception - Adding to the above, getting an exception means an inner function failed. There is no need to catch exceptions so please do not wrap your code in try. An exception being thrown usually means something went badly wrong...
 
+```
     ; Note: The try-catch block is for example purposes only, please remove it in actual code.
     try switch ImageCheckSafe(A_Clipboard) {
         case 0: MsgBox("The input likely isn't an image")
@@ -40,6 +41,7 @@ Sometimes the input can be ambiguous, for example a file called `cats.jpg` and a
     }
     catch
         MsgBox("Did something bad happen?")
+```
 
 ## Supported Formats
 
