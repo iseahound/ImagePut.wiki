@@ -23,8 +23,7 @@ Guess input type but add [flags](https://github.com/iseahound/ImagePut/wiki/Crop
 
 Sometimes the input can be ambiguous, for example a file called `cats.jpg` and a window open titled `cats.jpg`.
 
-    ; Normally a file will always take precedence over a window. Specify window to exclude other types.
-    ImagePutWindow({window: "cats.jpg"}, "❤️")
+    ImagePutWindow({window: "cats.jpg"}, "❤️")                          ; Specify window to exclude other types
 
 ## Error Values
 
