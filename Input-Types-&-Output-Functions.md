@@ -33,7 +33,7 @@ Sometimes the input can be ambiguous, for example a file called `cats.jpg` and a
 * exception - Adding to the above, getting an exception means an inner function failed. There is no need to catch exceptions so please do not wrap your code in `try`. An exception being thrown usually means something went badly wrong...
 
 ```
-    ; The try-catch block is FOR EXAMPLE PURPOSES ONLY, please remove it in actual code.
+    ; The try-catch block is FOR EXAMPLE PURPOSES ONLY, please remove try in actual code.
     try switch ImageCheckSafe(A_Clipboard) {
         case 0: MsgBox("The input likely isn't an image")
         case "": MsgBox("Some activation condition could not be met such as the clipboard can't be opened")
